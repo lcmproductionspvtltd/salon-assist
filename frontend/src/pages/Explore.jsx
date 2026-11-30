@@ -226,13 +226,13 @@ export default function Explore() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <Banner
-          image="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1920"
+          image="/images/photo-1560066984-138dadb4c035.jpg"
           title="Demand appointment"
           text="Imagine: you wake up in the morning, radiating freshness and readiness for new adventures, knowing that today you have a meeting with your personal master."
           onClick={() => navigate('/salons')}
         />
         <Banner
-          image="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=1920"
+          image="/images/photo-1522337660859-02fbefca4702.jpg"
           title="For business"
           text="Welcome to the world of comfort – welcome to our master booking service"
           onClick={() => navigate('/partner')}

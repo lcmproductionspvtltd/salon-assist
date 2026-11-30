@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
+// No plugins: Vite's built-in esbuild handles JSX with React's automatic runtime.
 export default defineConfig({
-  plugins: [react()],
+  esbuild: { jsx: 'automatic' },
   server: { port: 5173 },
+  build: { assetsInlineLimit: 0 },
 });

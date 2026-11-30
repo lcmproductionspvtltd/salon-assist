@@ -1,6 +1,7 @@
 import { ChevronUp, Sparkles } from '../icons';
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import StoreBadges from './StoreBadges';
 
 const SECTIONS = [
   { id: 'info', title: 'Information', links: ['About company', 'Work for us', 'Contact us'] },
@@ -55,14 +56,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#" onClick={(e) => { e.preventDefault(); showToast('Redirecting to App Store...'); }} className="block transition hover:scale-105">
-            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" className="h-12 w-auto" />
-          </a>
-          <a href="#" onClick={(e) => { e.preventDefault(); showToast('Redirecting to Google Play...'); }} className="block transition hover:scale-105">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" className="h-12 w-auto" />
-          </a>
-        </div>
+        <StoreBadges onSelect={showToast} />
 
         <div className="pt-6 border-t border-white/10 text-xs font-semibold text-white/50">Salon Assist © {new Date().getFullYear()}</div>
       </div>

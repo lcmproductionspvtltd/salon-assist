@@ -6,7 +6,7 @@ import { fileToDataUrl } from '../../lib/utils';
 import Modal from './Modal';
 
 const CATEGORIES = [['Hair Style', 'Hair Style'], ['Beard Style', 'Beard Style'], ['Nail Color', 'Nail Color'], ['Hair & Beard', 'Both Combo']];
-const DEFAULT_PHOTO = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400';
+const DEFAULT_PHOTO = '/images/photo-1534528741775-53994a69daeb.jpg';
 
 async function download(url, name) {
   try {

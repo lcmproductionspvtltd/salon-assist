@@ -6,6 +6,7 @@ Runs automatically on first start when the vendors table is empty.
 Run by hand with:  python -m app.seed
 """
 import random
+import re
 from datetime import date, time, timedelta
 
 from sqlalchemy import select
@@ -13,17 +14,24 @@ from sqlalchemy.orm import Session
 
 from .database import Base, SessionLocal, engine, ensure_schema
 from .models import (
-    Booking, BookingItem, Brand, Freelancer, FreelancerService, Product, Review, Service, Staff, User, Vendor, WishlistItem,
+    Booking, BookingItem, Brand, CartItem, Freelancer, FreelancerService, OrderItem, Product, Review, Service, Staff, User,
+    Vendor, WishlistItem,
 )
 from .security import hash_password
 from .services.hours import hours_for, now_local
 
-U = "https://images.unsplash.com/"
+# Photos live in the frontend's public/images folder and are served by the website
+# itself. Three originals no longer exist upstream, so they map to local stand-ins.
+MISSING = {
+    "photo-1512496015851-a1c8ce8b1086": "/images/photo-1604654894610-df63bc536371.jpg",
+    "photo-1632345031435-8727f6c97d34": "/images/photo-1604654894610-df63bc536371.jpg",
+    "photo-1607860108855-64b2dc796713": "/images/auto-detailing.svg",
+}
 SOCIALS = {"instagram": "https://instagram.com", "facebook": "https://facebook.com", "twitter": "https://twitter.com"}
 
 
-def img(photo: str, w: int = 800) -> str:
-    return f"{U}{photo}?auto=format&fit=crop&q=80&w={w}"
+def img(photo: str, w: int = 800) -> str:  # w kept for call-site readability
+    return MISSING.get(photo, f"/images/{photo}.jpg")
 
 
 def week(mon_thu: str, fri_sat: str, sun: str = "Closed") -> dict:
@@ -157,6 +165,37 @@ PRODUCTS = [
          description="Chip-resistant professional gel polish set featuring 6 timeless shades and ultra-glossy top coat.",
          benefits=["Up to 21 days wear", "LED/UV curing", "Easy soak-off removal"]),
 ]
+
+
+_REMOTE_PHOTO = re.compile(r"https://images\.unsplash\.com/(photo-[0-9a-f]+-[0-9a-f]+)[^\s\"']*")
+
+
+def _localize(value):
+    """Rewrite any old remote photo URL (string or list) to its self-hosted path."""
+    if isinstance(value, str):
+        return _REMOTE_PHOTO.sub(lambda m: img(m.group(1)), value)
+    if isinstance(value, list):
+        return [_localize(v) for v in value]
+    return value
+
+
+def localize_images(db: Session) -> None:
+    """One-off upgrade for databases seeded before photos were self-hosted. Idempotent."""
+    targets = [
+        (Vendor, ["image", "images"]), (Staff, ["image"]), (Freelancer, ["image"]), (Brand, ["logo"]),
+        (Product, ["images"]), (CartItem, ["image"]), (OrderItem, ["image"]),
+    ]
+    changed = False
+    for model, fields in targets:
+        for row in db.scalars(select(model)):
+            for field in fields:
+                old = getattr(row, field)
+                new = _localize(old)
+                if new != old:
+                    setattr(row, field, new)
+                    changed = True
+    if changed:
+        db.commit()
 
 
 def _add_minutes(t: time, minutes: int) -> time:

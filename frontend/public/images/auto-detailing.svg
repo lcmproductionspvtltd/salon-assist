@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 933" preserveAspectRatio="xMidYMid slice">
+  <!-- Original illustration for Elite Auto Spa & Detailing (self-made, no external source). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.65" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="0.45" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#334155" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="933" fill="url(#bg)"/>
+  <rect width="1400" height="933" fill="url(#spot)"/>
+
+  <!-- ceiling light bars -->
+  <g fill="#f8fafc" opacity="0.85">
+    <rect x="260" y="90" width="260" height="10" rx="5"/>
+    <rect x="570" y="90" width="260" height="10" rx="5"/>
+    <rect x="880" y="90" width="260" height="10" rx="5"/>
+  </g>
+
+  <!-- floor -->
+  <rect y="690" width="1400" height="243" fill="url(#floor)"/>
+  <ellipse cx="700" cy="720" rx="470" ry="38" fill="#020617" opacity="0.7"/>
+
+  <!-- car body -->
+  <path d="M260 640 C262 590 300 560 360 548 L470 528 C520 470 590 420 690 410 L860 408 C950 410 1010 450 1070 520 L1130 540 C1180 552 1150 600 1150 640 Z" fill="url(#body)"/>
+  <path d="M500 528 C540 478 600 448 690 442 L840 440 C910 442 960 470 1010 528 Z" fill="url(#glass)"/>
+  <rect x="742" y="440" width="12" height="90" fill="#881337"/>
+  <!-- shine streaks -->
+  <path d="M340 566 C520 540 820 528 1080 540" stroke="#fff" stroke-opacity="0.55" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M560 470 L620 452" stroke="#fff" stroke-opacity="0.8" stroke-width="8" stroke-linecap="round"/>
+  <!-- lights -->
+  <rect x="1104" y="566" width="40" height="16" rx="8" fill="#fde68a"/>
+  <rect x="268" y="574" width="34" height="14" rx="7" fill="#fecdd3"/>
+
+  <!-- wheels -->
+  <g>
+    <circle cx="420" cy="640" r="70" fill="#0f172a"/>
+    <circle cx="420" cy="640" r="40" fill="#94a3b8"/>
+    <circle cx="420" cy="640" r="14" fill="#1e293b"/>
+    <circle cx="980" cy="640" r="70" fill="#0f172a"/>
+    <circle cx="980" cy="640" r="40" fill="#94a3b8"/>
+    <circle cx="980" cy="640" r="14" fill="#1e293b"/>
+  </g>
+
+  <!-- foam bubbles -->
+  <g fill="#ffffff">
+    <circle cx="300" cy="520" r="26" opacity="0.85"/>
+    <circle cx="340" cy="498" r="16" opacity="0.7"/>
+    <circle cx="1130" cy="500" r="22" opacity="0.8"/>
+    <circle cx="1170" cy="470" r="13" opacity="0.65"/>
+    <circle cx="640" cy="388" r="14" opacity="0.6"/>
+    <circle cx="880" cy="380" r="18" opacity="0.6"/>
+    <circle cx="920" cy="352" r="9" opacity="0.5"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#fde68a">
+    <path d="M1180 300 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10z"/>
+    <path d="M230 360 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z"/>
+  </g>
+</svg>

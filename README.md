@@ -1,6 +1,26 @@
 # Salon Assist
 
-Multi-vendor salon & service booking platform: **React (Vite + Tailwind) frontend**, **FastAPI backend**, **PostgreSQL database**. Converted from the original single-file HTML with the same design, icons (Lucide) and sections.
+Multi-vendor salon & service booking platform: **React frontend**, **FastAPI backend**, **PostgreSQL database**. Converted from the original single-file HTML with the same design, icons and sections.
+
+## Fully self-contained
+
+Nothing is loaded from a CDN or third-party server when someone uses the app:
+
+| What | Where it lives |
+|---|---|
+| Photos (20) + car illustration | `frontend/public/images/` |
+| Font: Plus Jakarta Sans (OFL) | `frontend/public/fonts/` |
+| Icons (50, Lucide shapes, ISC) | `frontend/src/icons/` — own `<Icon>` component, no icon library |
+| Styles | `frontend/src/styles/app.css` — plain compiled CSS (source: `tailwind.src.css` + `tailwind.config.js`) |
+| Router | `frontend/src/router/` — own History-API router |
+| App Store / Play badges, favicon, Google/Apple logos | inline SVG in the code |
+| Login tokens (JWT), password hashing, AI HTTP calls | Python standard library (`backend/app/security.py`, `routers/ai.py`) |
+
+Dependencies are only the framework layer: **React + React DOM** (runtime), **Vite** (build), and **FastAPI, Uvicorn, SQLAlchemy, psycopg, Pydantic** (backend).
+
+The only outbound things left are ordinary links the user clicks (Instagram/Facebook/Twitter, "Open in Google Maps") and the optional Gemini AI call made by the server when `GEMINI_API_KEY` is set.
+
+`scripts/fetch_assets.sh` + the **Build static assets** GitHub Action re-download photos/font and recompile `app.css` whenever classes in `frontend/src` change.
 
 ```
 salon-assist/
@@ -12,7 +32,7 @@ salon-assist/
 │   │   ├── models.py        tables
 │   │   ├── schemas.py       request validation
 │   │   ├── serializers.py   JSON shapes for the UI
-│   │   ├── security.py      PBKDF2 password hashing, JWT auth, role guards
+│   │   ├── security.py      PBKDF2 password hashing, stdlib JWT, role guards
 │   │   ├── seed.py          demo data (salons, masters, products, history)
 │   │   ├── services/        the algorithms
 │   │   │   ├── availability.py   live slot engine, staff auto-assignment
@@ -25,10 +45,15 @@ salon-assist/
 │   ├── src/
 │   │   ├── api/client.js    fetch wrapper + JWT
 │   │   ├── context/         global state (user, cart, favorites, modals, toast, dark mode)
+│   │   ├── icons/           SVG icon set + <Icon> component
+│   │   ├── router/          History-API router (Routes, Link, NavLink, hooks)
+│   │   ├── styles/          tailwind.src.css (source) → app.css (compiled, shipped)
 │   │   ├── components/      Header, Footer, cards, modals (booking, payment, receipt, filters, AI try-on…)
 │   │   ├── pages/           Explore, Salons, Salon detail, Masters, Products, Product detail, Bookings, Partner, Login
 │   │   └── lib/utils.js
-│   └── tailwind.config.js   same brand/accent palette as the original
+│   ├── public/          images/, fonts/, favicon.svg (served by the site itself)
+│   └── tailwind.config.js   design tokens, used only to compile app.css
+├── scripts/             fetch_assets.sh + images.txt (asset provenance)
 ├── database/schema.sql      PostgreSQL structure (also auto-created by the API)
 ├── render.yaml              Render Blueprint (DB + API + static site)
 └── docker-compose.yml       local Postgres

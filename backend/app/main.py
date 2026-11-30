@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .database import Base, SessionLocal, engine, ensure_schema
 from .routers import ai, auth, bookings, catalog, partner, shop
-from .seed import seed
+from .seed import localize_images, seed
 
 
 @asynccontextmanager
@@ -15,6 +15,7 @@ async def lifespan(_: FastAPI):
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         seed(db)
+        localize_images(db)
     yield
 
 

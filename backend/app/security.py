@@ -1,11 +1,11 @@
-"""Password hashing (PBKDF2-SHA256 from the standard library) and JWT helpers."""
+"""Password hashing (PBKDF2-SHA256) and signed tokens (JWT, HS256), standard library only."""
 import base64
 import hashlib
 import hmac
+import json
 import secrets
-from datetime import datetime, timedelta, timezone
+import time
 
-import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
@@ -33,18 +33,48 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
+def _b64url_decode(text: str) -> bytes:
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def _sign(message: bytes) -> str:
+    return _b64url(hmac.new(settings.SECRET_KEY.encode(), message, hashlib.sha256).digest())
+
+
 def create_token(user: User) -> str:
-    now = datetime.now(timezone.utc)
-    payload = {"sub": str(user.id), "role": user.role, "iat": now, "exp": now + timedelta(hours=settings.TOKEN_TTL_HOURS)}
-    return jwt.encode(payload, settings.SECRET_KEY, algorithm="HS256")
+    """Standard JWT (header.payload.signature) signed with HMAC-SHA256."""
+    now = int(time.time())
+    header = _b64url(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+    payload = _b64url(json.dumps(
+        {"sub": str(user.id), "role": user.role, "iat": now, "exp": now + settings.TOKEN_TTL_HOURS * 3600},
+        separators=(",", ":"),
+    ).encode())
+    return f"{header}.{payload}.{_sign(f'{header}.{payload}'.encode())}"
+
+
+def decode_token(token: str) -> dict | None:
+    """Returns the payload when the signature is valid and the token has not expired."""
+    try:
+        header, payload, signature = token.split(".")
+        if not hmac.compare_digest(signature, _sign(f"{header}.{payload}".encode())):
+            return None
+        if json.loads(_b64url_decode(header)).get("alg") != "HS256":
+            return None
+        data = json.loads(_b64url_decode(payload))
+    except (ValueError, json.JSONDecodeError):
+        return None
+    return data if data.get("exp", 0) > time.time() else None
 
 
 def _user_from_credentials(creds: HTTPAuthorizationCredentials | None, db: Session) -> User | None:
     if not creds:
         return None
-    try:
-        payload = jwt.decode(creds.credentials, settings.SECRET_KEY, algorithms=["HS256"])
-    except jwt.PyJWTError:
+    payload = decode_token(creds.credentials)
+    if not payload or not str(payload.get("sub", "")).isdigit():
         return None
     return db.get(User, int(payload["sub"]))
 

@@ -1,4 +1,8 @@
-/** Same theme as the original single-file design. */
+/**
+ * Design tokens (same theme as the original single-file design).
+ * Used only by the CI step that compiles src/styles/app.css; the app does not
+ * depend on Tailwind at runtime or build time.
+ */
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],

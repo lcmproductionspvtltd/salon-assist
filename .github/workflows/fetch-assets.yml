@@ -1,29 +1,44 @@
-# Downloads photos + font into the repo (see scripts/fetch_assets.sh) and commits them.
-name: Fetch static assets
+# Keeps the app fully self-hosted:
+#  1. downloads photos + font into frontend/public (scripts/fetch_assets.sh)
+#  2. compiles the utility classes used in the code into one plain CSS file
+#     (frontend/src/styles/app.css) with Tailwind v3, the same engine as the
+#     original design. The app itself has no Tailwind dependency.
+name: Build static assets
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - scripts/images.txt
-      - scripts/fetch_assets.sh
+      - scripts/**
       - .github/workflows/fetch-assets.yml
+      - frontend/index.html
+      - frontend/tailwind.config.js
+      - frontend/src/**
+      - "!frontend/src/styles/app.css"
 permissions:
   contents: write
+concurrency:
+  group: static-assets
+  cancel-in-progress: false
 jobs:
-  fetch:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: ./scripts/fetch_assets.sh
-      - name: Commit assets
+      - name: Download photos and font
+        run: ./scripts/fetch_assets.sh
+      - name: Compile CSS
+        working-directory: frontend
+        run: npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/styles/tailwind.src.css -o src/styles/app.css --minify
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public
+          git add frontend/public frontend/src/styles/app.css
           git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -m "Add self-hosted photos and font"
+          git commit -m "Build self-hosted assets and compiled CSS"
+          git pull --rebase origin main
           git push

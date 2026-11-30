@@ -20,10 +20,10 @@ OTP_MAX_ATTEMPTS = 5
 
 DEFAULT_HOURS = {d: "09:00 AM - 09:00 PM" for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]} | {"Sunday": "Closed"}
 TYPE_IMAGES = {
-    "Salon": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800",
-    "Spa": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800",
-    "Automotive": "https://images.unsplash.com/photo-1607860108855-64b2dc796713?auto=format&fit=crop&q=80&w=800",
-    "Nails": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=800",
+    "Salon": "/images/photo-1560066984-138dadb4c035.jpg",
+    "Spa": "/images/photo-1540555700478-4be289fbecef.jpg",
+    "Automotive": "/images/auto-detailing.svg",
+    "Nails": "/images/photo-1604654894610-df63bc536371.jpg",
 }
 
 
