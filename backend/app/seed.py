@@ -11,7 +11,7 @@ from datetime import date, time, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .database import Base, SessionLocal, engine
+from .database import Base, SessionLocal, engine, ensure_schema
 from .models import (
     Booking, BookingItem, Brand, Freelancer, FreelancerService, Product, Review, Service, Staff, User, Vendor, WishlistItem,
 )
@@ -247,6 +247,7 @@ def seed(db: Session) -> None:
 
 
 if __name__ == "__main__":
+    ensure_schema()
     Base.metadata.create_all(engine)
     with SessionLocal() as session:
         seed(session)

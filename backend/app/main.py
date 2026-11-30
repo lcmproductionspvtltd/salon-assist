@@ -4,13 +4,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
-from .database import Base, SessionLocal, engine
+from .database import Base, SessionLocal, engine, ensure_schema
 from .routers import ai, auth, bookings, catalog, partner, shop
 from .seed import seed
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    ensure_schema()
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         seed(db)

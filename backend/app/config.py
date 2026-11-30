@@ -17,6 +17,8 @@ def _database_url() -> str:
 
 class Settings:
     DATABASE_URL: str = _database_url()
+    # Postgres schema for this app's tables; empty = default "public".
+    DB_SCHEMA: str = "".join(c for c in os.getenv("DB_SCHEMA", "") if c.isalnum() or c == "_")
     SECRET_KEY: str = os.getenv("SECRET_KEY", "change-me-in-production-please")
     TOKEN_TTL_HOURS: int = int(os.getenv("TOKEN_TTL_HOURS", "72"))
 
