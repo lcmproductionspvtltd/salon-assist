@@ -1,6 +1,6 @@
-import { Check, ShoppingBag } from 'lucide-react';
+import { Check, ShoppingBag } from '../../icons';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../../router';
 import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';
 import { todayISO } from '../../lib/utils';

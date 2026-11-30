@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowRight, Briefcase, Loader2, Lock, Mail, UserPlus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Briefcase, Loader2, Lock, Mail, UserPlus } from '../icons';
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '../router';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { fileToDataUrl } from '../lib/utils';

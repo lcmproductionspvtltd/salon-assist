@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from './router';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Toast from './components/Toast';

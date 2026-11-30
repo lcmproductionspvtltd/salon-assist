@@ -1,6 +1,6 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from '../icons';
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from '../router';
 import { api } from '../api/client';
 import { EmptyState, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';

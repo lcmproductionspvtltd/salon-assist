@@ -1,4 +1,4 @@
-import { ChevronUp, Sparkles } from 'lucide-react';
+import { ChevronUp, Sparkles } from '../icons';
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 

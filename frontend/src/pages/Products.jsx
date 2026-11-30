@@ -1,4 +1,4 @@
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, Search } from '../icons';
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import { EmptyState, ProductCard, SkeletonCards } from '../components/Cards';

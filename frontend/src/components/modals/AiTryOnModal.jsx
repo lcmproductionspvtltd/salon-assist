@@ -1,4 +1,4 @@
-import { Download, Loader2, Send, Sparkles } from 'lucide-react';
+import { Download, Loader2, Send, Sparkles } from '../../icons';
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';

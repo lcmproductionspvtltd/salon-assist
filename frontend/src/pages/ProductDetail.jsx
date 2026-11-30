@@ -1,6 +1,6 @@
-import { ArrowLeft, CheckCircle2, Heart, ShoppingBag, Star, Zap } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Heart, ShoppingBag, Star, Zap } from '../icons';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from '../router';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 

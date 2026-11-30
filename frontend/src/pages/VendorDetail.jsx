@@ -1,6 +1,6 @@
-import { ArrowLeft, Clock, Facebook, Instagram, MapPin, Share2, Sparkles, Star, Twitter } from 'lucide-react';
+import { ArrowLeft, Clock, Facebook, Instagram, MapPin, Share2, Sparkles, Star, Twitter } from '../icons';
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from '../router';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 

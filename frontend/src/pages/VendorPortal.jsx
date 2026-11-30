@@ -1,6 +1,6 @@
-import { Calendar, DollarSign, Plus, Scissors, Star, Trash2, TrendingDown, TrendingUp } from 'lucide-react';
+import { Calendar, DollarSign, Plus, Scissors, Star, Trash2, TrendingDown, TrendingUp } from '../icons';
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../router';
 import { api } from '../api/client';
 import AddServiceModal from '../components/modals/AddServiceModal';
 import { useApp } from '../context/AppContext';

@@ -1,4 +1,4 @@
-import { Banknote, CreditCard, Loader2, Smartphone } from 'lucide-react';
+import { Banknote, CreditCard, Loader2, Smartphone } from '../../icons';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import Modal from './Modal';

@@ -1,6 +1,6 @@
-import { Heart } from 'lucide-react';
+import { Heart } from '../../icons';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../../router';
 import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';
 import Modal from './Modal';

@@ -1,6 +1,6 @@
-import { Calendar, Car, Clock, Flower2, Heart, Home, MapPin, Scissors, Search, Sparkles } from 'lucide-react';
+import { Calendar, Car, Clock, Flower2, Heart, Home, MapPin, Scissors, Search, Sparkles } from '../icons';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../router';
 import { api } from '../api/client';
 import { MasterCard, ProductCard, SectionHeader, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';

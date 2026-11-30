@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { X } from '../../icons';
 import { useEffect } from 'react';
 
 /** Shared overlay + card used by every modal, matching the original look. */

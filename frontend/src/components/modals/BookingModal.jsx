@@ -1,6 +1,6 @@
-import { Check } from 'lucide-react';
+import { Check } from '../../icons';
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../../router';
 import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';
 import { eligibleStaff, todayISO } from '../../lib/utils';

@@ -1,5 +1,5 @@
-import { Check, Download } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Check, Download } from '../../icons';
+import { useNavigate } from '../../router';
 import { useApp } from '../../context/AppContext';
 import { printReceipt } from '../../lib/utils';
 import Modal from './Modal';

@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from '../icons';
 import { useApp } from '../context/AppContext';
 
 export default function Toast() {

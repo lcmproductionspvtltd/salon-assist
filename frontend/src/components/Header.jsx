@@ -1,6 +1,6 @@
-import { Briefcase, CalendarCheck, Compass, Heart, LogOut, Menu, Moon, Package, ShoppingBag, Sparkles, Store, Sun, User } from 'lucide-react';
+import { Briefcase, CalendarCheck, Compass, Heart, LogOut, Menu, Moon, Package, ShoppingBag, Sparkles, Store, Sun, User } from '../icons';
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from '../router';
 import { useApp } from '../context/AppContext';
 
 const navClass = ({ isActive }) =>

@@ -1,5 +1,5 @@
-import { ArrowRight, Heart, MapPin, ShoppingBag, Star, Zap } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Heart, MapPin, ShoppingBag, Star, Zap } from '../icons';
+import { useNavigate } from '../router';
 import { useApp } from '../context/AppContext';
 
 export function SectionHeader({ title, subtitle, actionLabel = 'View All', onAction, big = false }) {

@@ -14,8 +14,12 @@ while read -r id; do
   [ -z "$id" ] && continue
   out="$IMG_DIR/$id.jpg"
   [ -s "$out" ] && continue
-  curl -fsSL --retry 3 "https://images.unsplash.com/$id?auto=format&fit=crop&q=75&w=1400&fm=jpg" -o "$out"
-  echo "downloaded $out"
+  if curl -fsSL --retry 3 "https://images.unsplash.com/$id?auto=format&fit=crop&q=75&w=1400&fm=jpg" -o "$out"; then
+    echo "downloaded $out"
+  else
+    rm -f "$out"
+    echo "MISSING $id (no longer on Unsplash)" | tee -a "$IMG_DIR/MISSING.txt"
+  fi
 done < scripts/images.txt
 
 # Font (SIL Open Font License), variable weight 200-800, latin subset.
