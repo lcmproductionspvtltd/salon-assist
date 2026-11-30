@@ -2,8 +2,12 @@
 
 function resolveBase() {
   let base = (import.meta.env.VITE_API_URL || 'http://localhost:8000').trim();
-  // Render's blueprint hands us a bare host name ("salon-assist-api.onrender.com").
-  if (!/^https?:\/\//.test(base)) base = `https://${base}`;
+  // Render's blueprint hands us a bare service name ("salon-assist-api-xyz"),
+  // which is only resolvable inside Render. Turn it into the public URL.
+  if (!/^https?:\/\//.test(base)) {
+    if (!base.includes('.')) base = `${base}.onrender.com`;
+    base = `https://${base}`;
+  }
   return base.replace(/\/+$/, '');
 }
 
