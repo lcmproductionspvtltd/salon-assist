@@ -1,0 +1,108 @@
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { api } from '../api/client';
+import { EmptyState, SkeletonCards, VendorCard } from '../components/Cards';
+import { useApp } from '../context/AppContext';
+
+export function DirectoryHeader({ title, subtitle, value, onChange, placeholder, onFilters }) {
+  return (
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm">
+      <div>
+        <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white">{title}</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="relative w-full md:w-auto">
+          <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+          <input
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            className="pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:border-brand-500 w-full md:w-64 bg-transparent text-gray-900 dark:text-white"
+          />
+        </div>
+        <button onClick={onFilters} className="p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 hover:bg-gray-50 transition shadow-sm flex items-center gap-2" title="Filter & Sort">
+          <SlidersHorizontal className="w-4 h-4 text-brand-500" />
+          <span className="text-xs font-bold hidden sm:inline">Filters</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Debounce a value so we don't hit the API on every keystroke. */
+export function useDebounced(value, delay = 250) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(id);
+  }, [value, delay]);
+  return debounced;
+}
+
+export default function Vendors() {
+  const [params, setParams] = useSearchParams();
+  const { filters, setFilterOpen, showToast } = useApp();
+  const [query, setQuery] = useState(params.get('q') || '');
+  const [list, setList] = useState(null);
+  const q = useDebounced(query);
+  const location = params.get('location') || '';
+  const date = params.get('date') || '';
+  const time = params.get('time') || '';
+
+  useEffect(() => setQuery(params.get('q') || ''), [params]);
+
+  useEffect(() => {
+    let alive = true;
+    setList(null);
+    api
+      .get('/api/vendors', { q, location, date, time_window: time, sort: filters.sort, max_price: filters.maxPrice })
+      .then((rows) => alive && setList(rows))
+      .catch((e) => { showToast(e.message); alive && setList([]); });
+    return () => { alive = false; };
+  }, [q, location, date, time, filters.sort, filters.maxPrice, showToast]);
+
+  const updateQuery = (value) => {
+    setQuery(value);
+    const next = new URLSearchParams(params);
+    value ? next.set('q', value) : next.delete('q');
+    setParams(next, { replace: true });
+  };
+
+  const chips = [location && `Near ${location}`, date && `On ${date}`, time && time !== 'Any Time' && time].filter(Boolean);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
+      <DirectoryHeader
+        title="Salons & Service Directory"
+        subtitle="Browse verified vendors, compare prices, and book instantly."
+        value={query}
+        onChange={updateQuery}
+        placeholder="Search salon name..."
+        onFilters={() => setFilterOpen(true)}
+      />
+
+      {chips.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          {chips.map((c) => (
+            <span key={c} className="px-3 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 text-xs font-bold">{c}</span>
+          ))}
+          <button onClick={() => setParams(query ? { q: query } : {})} className="flex items-center gap-1 text-xs font-bold text-gray-500 hover:text-brand-600">
+            <X className="w-3.5 h-3.5" /> Clear
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {!list && <SkeletonCards />}
+        {list && list.length === 0 && (
+          <EmptyState text="No salons match your search yet.">
+            <Link to="/masters" className="inline-block text-xs font-bold text-brand-600 hover:underline">Try our independent masters instead →</Link>
+          </EmptyState>
+        )}
+        {list && list.map((v) => <VendorCard key={v.id} v={v} />)}
+      </div>
+    </div>
+  );
+}
