@@ -39,6 +39,14 @@ async function measure(page) {
         pad: cs.padding, letter: cs.letterSpacing,
       };
     }
+    out.sections = [...document.querySelectorAll('main section')].map((sec) => {
+      const r = sec.getBoundingClientRect();
+      const h2 = sec.querySelector('h1,h2');
+      const kids = sec.querySelectorAll('.grid > *, .overflow-x-auto > *');
+      const first = kids[0]?.getBoundingClientRect();
+      return { title: (h2?.textContent || '').trim().slice(0, 30), y: Math.round(r.y + scrollY), h: Math.round(r.height),
+        items: kids.length, itemH: first ? Math.round(first.height) : null, itemW: first ? Math.round(first.width) : null };
+    });
     out.rootFontSize = getComputedStyle(document.documentElement).fontSize;
     out.docHeight = document.documentElement.scrollHeight;
     out.fontsLoaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`);
