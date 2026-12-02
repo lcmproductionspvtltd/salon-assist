@@ -32,7 +32,7 @@ jobs:
         run: (npx vite preview --port 5173 --strictPort &) && sleep 5
       - name: Screenshot + measure
         run: |
-          npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npm init -y >/dev/null && npm install playwright@latest >/dev/null
           npx playwright install --with-deps chromium webkit >/dev/null
           node scripts/visual_compare.mjs
       - name: Publish screenshots to the visual-results branch
