@@ -185,12 +185,12 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="The best masters" subtitle="Independent freelance experts available for direct booking & service orders" actionLabel="See all" onAction={() => navigate('/masters')} />
+        <SectionHeader plain title="The best masters" subtitle="Independent freelance experts available for direct booking & service orders" actionLabel="See all" onAction={() => navigate('/masters')} />
         <div className={slider}>{masters ? masters.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="Brands" subtitle="Partnered with industry-leading beauty and wellness brands" actionLabel="See all" onAction={() => navigate('/products')} />
+        <SectionHeader plain title="Brands" subtitle="Partnered with industry-leading beauty and wellness brands" actionLabel="See all" onAction={() => navigate('/products')} />
         <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory">
           {(brands || []).map((b) => (
             <div key={b.id} onClick={() => showToast(`Showing authorized partners for ${b.name}`)} className="shrink-0 w-60 sm:w-64 bg-white dark:bg-slate-900 rounded-[2rem] p-4 border border-gray-100 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-xl transition group cursor-pointer snap-center">

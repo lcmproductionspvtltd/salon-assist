@@ -2,10 +2,12 @@ import { ArrowRight, Heart, MapPin, ShoppingBag, Star, Zap } from '../icons';
 import { useNavigate } from '../router';
 import { useApp } from '../context/AppContext';
 
-export function SectionHeader({ title, subtitle, actionLabel = 'View All', onAction, big = false }) {
+// `plain` reproduces the simpler header markup the original used for the
+// "best masters" and "Brands" rows (no gap, title block not forced to shrink).
+export function SectionHeader({ title, subtitle, actionLabel = 'View All', onAction, big = false, plain = false }) {
   return (
-    <div className={`flex items-center justify-between ${big ? 'mb-8' : 'mb-6'} gap-4`}>
-      <div className="flex-1 min-w-0">
+    <div className={plain ? 'flex items-center justify-between mb-6' : `flex items-center justify-between ${big ? 'mb-8' : 'mb-6'} gap-4`}>
+      <div className={plain ? undefined : 'flex-1 min-w-0'}>
         <h2 className={`${big ? 'text-2xl sm:text-4xl' : 'text-2xl sm:text-3xl'} font-black bg-gradient-to-r from-rose-600 via-pink-600 to-accent-600 bg-clip-text text-transparent pb-1 inline-block animate-gradient max-w-full leading-tight`}>
           {title}
         </h2>
