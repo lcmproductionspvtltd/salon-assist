@@ -1,0 +1,38 @@
+# Renders the original HTML and the React app side by side and uploads
+# screenshots + measurements (artifact "visual-compare").
+name: Visual compare
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/visual_compare.mjs
+      - .github/workflows/visual-compare.yml
+      - design/**
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wake the API
+        run: for i in $(seq 1 12); do curl -sf https://salon-assist-api-sj52.onrender.com/api/health && break; sleep 10; done
+      - name: Build app
+        working-directory: frontend
+        env:
+          VITE_API_URL: https://salon-assist-api-sj52.onrender.com
+        run: npm install && npm run build
+      - name: Serve app
+        working-directory: frontend
+        run: (npx vite preview --port 5173 --strictPort &) && sleep 5
+      - name: Screenshot + measure
+        run: |
+          npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node scripts/visual_compare.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-compare
+          path: visual-out

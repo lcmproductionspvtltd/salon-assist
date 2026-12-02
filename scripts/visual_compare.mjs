@@ -1,0 +1,65 @@
+// Screenshots the original single-file design and the React app at the same
+// viewport, and prints measured sizes of key elements so they can be compared.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const ORIGINAL = `file://${process.cwd()}/design/original.html`;
+const APP = 'http://localhost:5173/';
+const OUT = 'visual-out';
+fs.mkdirSync(OUT, { recursive: true });
+
+const probes = {
+  header: 'header > div',
+  logoText: 'header span',
+  navLink: 'header nav > *',
+  heroSection: 'main section',
+  eyebrow: 'main section h1 ~ p, main section .tracking-\\[0\\.2em\\]',
+  h1: 'main h1',
+  heroP: 'main section p.text-gray-600',
+  searchCard: 'main section .grid.grid-cols-1',
+  searchField: 'main section .grid.grid-cols-1 > div',
+  searchButton: 'main section button.w-full',
+  sectionH2: 'main h2',
+  categoryCard: 'main .grid-cols-2 > div',
+  vendorCard: 'main .lg\\:grid-cols-3 > div',
+  footer: 'footer',
+};
+
+async function measure(page) {
+  return page.evaluate((probes) => {
+    const out = {};
+    for (const [name, sel] of Object.entries(probes)) {
+      const el = document.querySelector(sel);
+      if (!el) { out[name] = null; continue; }
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      out[name] = {
+        x: Math.round(r.x), y: Math.round(r.y + scrollY), w: Math.round(r.width), h: Math.round(r.height),
+        font: `${cs.fontSize}/${cs.lineHeight} ${cs.fontWeight} ${cs.fontFamily.split(',')[0]}`,
+        pad: cs.padding, letter: cs.letterSpacing,
+      };
+    }
+    out.rootFontSize = getComputedStyle(document.documentElement).fontSize;
+    out.docHeight = document.documentElement.scrollHeight;
+    out.fontsLoaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`);
+    return out;
+  }, probes);
+}
+
+const browser = await chromium.launch();
+const report = {};
+for (const [label, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile', 390, 844, 3]]) {
+  for (const [name, url] of [['original', ORIGINAL], ['app', APP]]) {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `${OUT}/${label}-${name}-top.png` });
+    await page.screenshot({ path: `${OUT}/${label}-${name}-full.png`, fullPage: true });
+    report[`${label}-${name}`] = await measure(page);
+    await page.close();
+  }
+}
+await browser.close();
+fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));
