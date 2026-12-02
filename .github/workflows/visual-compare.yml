@@ -9,6 +9,9 @@ on:
       - scripts/visual_compare.mjs
       - .github/workflows/visual-compare.yml
       - design/**
+      - frontend/src/**
+permissions:
+  contents: write
 jobs:
   compare:
     runs-on: ubuntu-latest
@@ -30,9 +33,13 @@ jobs:
       - name: Screenshot + measure
         run: |
           npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+          npx playwright install --with-deps chromium webkit >/dev/null
           node scripts/visual_compare.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: visual-compare
-          path: visual-out
+      - name: Publish screenshots to the visual-results branch
+        run: |
+          cd visual-out
+          git init -q -b visual-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Visual compare ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" visual-results

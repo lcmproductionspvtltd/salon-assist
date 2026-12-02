@@ -1,6 +1,6 @@
 // Screenshots the original single-file design and the React app at the same
 // viewport, and prints measured sizes of key elements so they can be compared.
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import fs from 'node:fs';
 
 const ORIGINAL = `file://${process.cwd()}/design/original.html`;
@@ -54,20 +54,23 @@ async function measure(page) {
   }, probes);
 }
 
-const browser = await chromium.launch();
 const report = {};
-for (const [label, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile', 390, 844, 3]]) {
+for (const [engine, launcher] of [['chrome', chromium], ['safari', webkit]]) {
+const browser = await launcher.launch();
+for (const [dev, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile', 390, 844, 3]]) {
+  const label = `${engine}-${dev}`;
   for (const [name, url] of [['original', ORIGINAL], ['app', APP]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
     await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {});
     await page.waitForTimeout(4000);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `${OUT}/${label}-${name}-top.png` });
-    await page.screenshot({ path: `${OUT}/${label}-${name}-full.png`, fullPage: true });
+    await page.screenshot({ path: `${OUT}/${label}-${name}-top.jpg`, type: 'jpeg', quality: 70, scale: 'css' });
+    await page.screenshot({ path: `${OUT}/${label}-${name}-full.jpg`, fullPage: true, type: 'jpeg', quality: 60, scale: 'css' });
     report[`${label}-${name}`] = await measure(page);
     await page.close();
   }
 }
 await browser.close();
+}
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));

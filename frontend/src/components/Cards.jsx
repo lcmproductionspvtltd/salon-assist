@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 
 export function SectionHeader({ title, subtitle, actionLabel = 'View All', onAction, big = false }) {
   return (
-    <div className="flex items-center justify-between mb-6 gap-4">
+    <div className={`flex items-center justify-between ${big ? 'mb-8' : 'mb-6'} gap-4`}>
       <div className="flex-1 min-w-0">
         <h2 className={`${big ? 'text-2xl sm:text-4xl' : 'text-2xl sm:text-3xl'} font-black bg-gradient-to-r from-rose-600 via-pink-600 to-accent-600 bg-clip-text text-transparent pb-1 inline-block animate-gradient max-w-full leading-tight`}>
           {title}
@@ -60,10 +60,7 @@ export function VendorCard({ v }) {
       </div>
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">{v.type}</span>
-            <span className={`text-[10px] font-bold ${v.is_open ? 'text-emerald-600' : 'text-rose-500'}`}>• {v.is_open ? 'Open now' : 'Closed'}</span>
-          </div>
+          <span className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">{v.type}</span>
           <h3 className="text-lg font-extrabold text-gray-900 dark:text-white group-hover:text-brand-600 transition">{v.name}</h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-gray-400" /> {v.address}</p>
         </div>
