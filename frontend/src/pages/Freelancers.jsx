@@ -17,7 +17,9 @@ export default function Freelancers() {
   const qParam = params.get('q') || '';
   const placeParam = params.get('place') || '';
   const minRating = Number(params.get('rating') || 0);
-  useEffect(() => setQuery(qParam), [qParam]);
+  useEffect(() => {
+    setQuery(qParam);
+  }, [qParam]);
 
   const pickCategory = (value) => {
     const next = new URLSearchParams(params);

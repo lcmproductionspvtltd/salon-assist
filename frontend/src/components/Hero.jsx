@@ -145,7 +145,9 @@ function HeroBackground({ word }) {
   const src = SCENE_FOR[word] || HERO_BG;
   // Keep every photo shown so far mounted, so going back to one is an instant cross-fade.
   const [shown, setShown] = useState([HERO_BG]);
-  useEffect(() => setShown((list) => (list.includes(src) ? list : [...list, src])), [src]);
+  useEffect(() => {
+    setShown((list) => (list.includes(src) ? list : [...list, src]));
+  }, [src]);
 
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] bg-slate-900">
@@ -155,7 +157,7 @@ function HeroBackground({ word }) {
           src={url}
           onError={url === HERO_BG ? (e) => { if (!e.currentTarget.src.endsWith(HERO_BG_FALLBACK)) e.currentTarget.src = HERO_BG_FALLBACK; } : undefined}
           alt=""
-          fetchpriority={url === HERO_BG ? 'high' : 'low'}
+          fetchPriority={url === HERO_BG ? 'high' : 'low'}
           decoding="async"
           style={{ opacity: url === src ? 1 : 0, transition: 'opacity 1200ms ease-in-out' }}
           className={`absolute inset-0 w-full h-full object-cover object-center ${url === src ? 'hero-kenburns' : ''}`}
@@ -294,7 +296,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
             tabIndex={0}
             onClick={() => onOpen(spot)}
             onKeyDown={(e) => e.key === 'Enter' && onOpen(spot)}
-            className="absolute right-0 top-8 w-[340px] rounded-[2rem] bg-white/75 dark:bg-white/10 backdrop-blur-xl border border-white dark:border-white/20 p-3 shadow-[0_30px_80px_rgba(190,18,60,0.18)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.5)] text-left animate-float transition hover:bg-white dark:hover:bg-white/15 cursor-pointer"
+            className="absolute right-0 top-8 w-[340px] rounded-[2rem] bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl border border-white dark:border-white/10 p-3 shadow-[0_30px_80px_rgba(190,18,60,0.18)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.5)] text-left animate-float transition hover:bg-white dark:hover:bg-white/15 cursor-pointer"
           >
             <div className="relative h-48 rounded-[1.5rem] overflow-hidden">
               <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
@@ -394,7 +396,9 @@ export default function Hero({ vendors, masters }) {
     return () => clearInterval(id);
   }, [paused, spotlights.length]);
 
-  useEffect(() => setActive(0), [loaded]);
+  useEffect(() => {
+    setActive(0);
+  }, [loaded]);
 
   const openSpot = (spot) => (spot.kind === 'vendor' ? navigate(`/salons/${spot.provider.id}`) : openMaster(spot.provider.id));
   const bookSpot = async (spot, booking) => {

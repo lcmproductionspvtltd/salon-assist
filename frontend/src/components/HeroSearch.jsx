@@ -86,8 +86,20 @@ function useOutside(ref, onOutside) {
 }
 
 /** One segment of the search bar: icon, small label, value, and its dropdown. */
+/** Desktop: drop-ups into the hero (room above). Phones: drop-downs scrolled into view. */
+const POP = 'absolute z-50 top-full mt-3 lg:top-auto lg:mt-0 lg:bottom-full lg:mb-3';
+
+function useRevealOnPhone(ref, active) {
+  useEffect(() => {
+    if (!active || !ref.current || window.innerWidth >= 1024) return;
+    ref.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [ref, active]);
+}
+
 function Field({ id, open, setOpen, Icon, label, value, placeholder, className = '', align = 'left', width = 'w-[22rem]', children }) {
   const active = open === id;
+  const pop = useRef(null);
+  useRevealOnPhone(pop, active);
   return (
     <div className={`relative min-w-0 ${className}`}>
       <button
@@ -113,7 +125,8 @@ function Field({ id, open, setOpen, Icon, label, value, placeholder, className =
 
       {active && (
         <div
-          className={`absolute top-full mt-3 z-50 ${width} max-w-[calc(100vw-2rem)] ${align === 'right' ? 'right-0' : 'left-0'} rounded-3xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-[0_30px_80px_rgba(2,6,23,0.35)] p-2 slider-text-animate`}
+          ref={pop}
+          className={`${POP} ${width} max-w-[calc(100vw-2rem)] ${align === 'right' ? 'right-0' : 'left-0'} rounded-3xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-[0_30px_80px_rgba(2,6,23,0.35)] p-2 slider-text-animate`}
         >
           {children}
         </div>
@@ -145,6 +158,8 @@ export default function HeroSearch({ vendors, masters }) {
   const isMaster = form.mode === 'master';
   const [locating, setLocating] = useState(false);
   const [typed, setTyped] = useState('');
+  const filtersPop = useRef(null);
+  useRevealOnPhone(filtersPop, open === 'filters');
 
   /* Options built from live data */
   const areas = useMemo(() => {
@@ -437,7 +452,7 @@ export default function HeroSearch({ vendors, masters }) {
             {filterCount > 0 && <span className="ml-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-brand-600 text-white text-[10px] font-black flex items-center justify-center">{filterCount}</span>}
           </button>
           {open === 'filters' && (
-            <div className="absolute right-0 top-full mt-3 z-50 w-[20rem] max-w-[calc(100vw-2rem)] rounded-3xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-[0_30px_80px_rgba(2,6,23,0.35)] p-4 space-y-4 slider-text-animate">
+            <div ref={filtersPop} className={`${POP} right-0 w-[20rem] max-w-[calc(100vw-2rem)] rounded-3xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-[0_30px_80px_rgba(2,6,23,0.35)] p-4 space-y-4 slider-text-animate`}>
               <div>
                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Budget per service</p>
                 <div className="grid grid-cols-2 gap-1.5">

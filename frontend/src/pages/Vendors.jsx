@@ -57,7 +57,9 @@ export default function Vendors() {
   const openNow = params.get('open') === '1';
   const minRating = Number(params.get('rating') || 0);
 
-  useEffect(() => setQuery(params.get('q') || ''), [params]);
+  useEffect(() => {
+    setQuery(params.get('q') || '');
+  }, [params]);
 
   useEffect(() => {
     let alive = true;

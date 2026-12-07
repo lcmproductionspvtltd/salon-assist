@@ -23,7 +23,10 @@ import Vendors from './pages/Vendors';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: 'smooth' }), [pathname]);
+  useEffect(() => {
+    // Block body on purpose: newer browsers return a Promise from scrollTo.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
   return null;
 }
 
