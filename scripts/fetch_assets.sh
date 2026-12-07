@@ -22,6 +22,13 @@ while read -r id; do
   fi
 done < scripts/images.txt
 
+# Large hero background so it stays sharp on Retina / 4K screens.
+HERO_OUT="$IMG_DIR/hero-salon-2400.jpg"
+if [ ! -s "$HERO_OUT" ]; then
+  curl -fsSL --retry 3 "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&q=78&w=2400&fm=jpg" -o "$HERO_OUT" \
+    && echo "downloaded $HERO_OUT" || rm -f "$HERO_OUT"
+fi
+
 # Font (SIL Open Font License), variable weight 200-800, latin subset.
 if [ ! -s "$FONT_DIR/plus-jakarta-sans-latin-wght-normal.woff2" ]; then
   tmp=$(mktemp -d)

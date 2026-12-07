@@ -3,13 +3,10 @@
 name: Visual compare
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/visual_compare.mjs
-      - .github/workflows/visual-compare.yml
-      - design/**
-      - frontend/src/**
+  # Run after CSS + assets are rebuilt, so screenshots use the fresh stylesheet.
+  workflow_run:
+    workflows: ["Build static assets"]
+    types: [completed]
 permissions:
   contents: write
 jobs:
@@ -17,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20

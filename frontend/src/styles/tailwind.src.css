@@ -55,11 +55,15 @@
 }
 .modal-in { animation: modalIn 0.2s ease-out; }
 
-.hero-bg-soft {
-  background: linear-gradient(135deg, rgba(253, 232, 243, 0.70) 0%, rgba(255, 255, 255, 0.85) 100%),
-    url('/images/photo-1522337660859-02fbefca4702.jpg') center/cover no-repeat;
+
+/* Hero: slow Ken Burns drift on the background photo + staggered floating cards */
+@keyframes kenburns {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
 }
-.dark .hero-bg-soft {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 6, 23, 0.92) 100%),
-    url('/images/photo-1522337660859-02fbefca4702.jpg') center/cover no-repeat;
+.hero-kenburns { animation: kenburns 28s ease-in-out infinite alternate; will-change: transform; }
+.animate-float-delayed { animation: floatSlow 7s ease-in-out 1.2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns, .animate-float, .animate-float-delayed, .animate-glow, .animate-gradient, .slider-text-animate { animation: none !important; }
 }
