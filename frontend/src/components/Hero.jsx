@@ -119,7 +119,7 @@ const SCENE_FOR = {
  * light photos get dark text, dark photos get white text. No overlay needed.
  */
 const LIGHT_SCENES = new Set(['Hair Stylists', 'Spa Therapists', 'Barbers', 'Pet Groomers']);
-export const sceneTone = (word) => (LIGHT_SCENES.has(word) ? 'light' : 'dark');
+export const sceneTone = () => 'dark';
 
 const TONE = {
   light: {
@@ -131,9 +131,9 @@ const TONE = {
     ring: 'ring-white',
   },
   dark: {
-    title: 'text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]',
+    title: 'text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]',
     word: 'from-rose-300 via-pink-300 to-fuchsia-300 drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]',
-    body: 'text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,0.7)]',
+    body: 'text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]',
     mark: 'text-rose-200',
     meta: 'text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]',
     ring: 'ring-slate-900',
@@ -160,6 +160,9 @@ function HeroBackground({ word }) {
           className={`absolute inset-0 w-full h-full object-cover object-center ${url === src ? 'hero-kenburns' : ''}`}
         />
       ))}
+      {/* Readability: darken only the text side; the right side stays clear */}
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/25 lg:via-slate-950/45 lg:to-transparent lg:w-[72%]" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/50 to-transparent" />
     </div>
   );
 }
