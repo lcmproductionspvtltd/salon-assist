@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
-import { ArrowRight, Calendar, Clock, MapPin, Search, Sparkles, Star, Zap } from '../icons';
+import { ArrowRight, Calendar, Clock, MapPin, Search, Sparkles, Star, Store, Users, Zap } from '../icons';
 import { HERO_SPOTLIGHTS, SERVICE_CATEGORIES, placeLabel, todayISO } from '../lib/utils';
 import { useNavigate } from '../router';
 
@@ -148,7 +148,7 @@ function HeroBackground({ word }) {
 function ServiceChips({ spotlights, onGo }) {
   const chips = spotlights.filter((s) => s.chip);
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex gap-2 overflow-x-auto hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
       {chips.map((s) => {
         const soon = s.count === 0;
         return (
@@ -158,7 +158,7 @@ function ServiceChips({ spotlights, onGo }) {
             disabled={soon}
             onClick={() => onGo(s.to)}
             title={soon ? 'Providers joining soon' : `${s.count ?? ''} providers`}
-            className={`inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
+            className={`shrink-0 inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
               s.primary
                 ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
                 : soon
@@ -356,7 +356,7 @@ export default function Hero({ vendors, masters }) {
   const { showToast, openBooking, openMaster } = useApp();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [form, setForm] = useState({ q: '', location: 'Downtown', date: todayISO(), time: 'Any Time' });
+  const [form, setForm] = useState({ mode: 'business', q: '', location: '', date: todayISO(), time: 'Any Time' });
 
   const all = useMemo(() => resolveSpotlights(vendors, masters), [vendors, masters]);
   const loaded = Boolean(vendors && masters);
@@ -389,11 +389,19 @@ export default function Hero({ vendors, masters }) {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const search = () => {
+    const { mode, ...rest } = form;
+    if (mode === 'master') {
+      showToast(`Finding masters for "${form.q || 'any job'}"...`);
+      navigate(form.q ? `/masters?q=${encodeURIComponent(form.q)}` : '/masters');
+      return;
+    }
     showToast(`Searching for "${form.q || 'All services'}" in ${form.location || 'all areas'}...`);
     const params = new URLSearchParams();
-    Object.entries(form).forEach(([k, v]) => v && params.set(k, v));
+    Object.entries(rest).forEach(([k, v]) => v && params.set(k, v));
     navigate(`/salons?${params}`);
   };
+  const tomorrow = addDays(todayISO(), 1);
+  const isMaster = form.mode === 'master';
 
   const suggestions = useMemo(() => {
     const names = new Set(SERVICE_CATEGORIES);
@@ -401,31 +409,34 @@ export default function Hero({ vendors, masters }) {
     (masters || []).forEach((m) => names.add(m.role));
     return [...names];
   }, [vendors, masters]);
+  const trades = useMemo(() => [...new Set((masters || []).map((m) => m.role))].slice(0, 6), [masters]);
   const areas = useMemo(() => {
     const found = new Set();
     (vendors || []).forEach((v) => { const area = (v.address || '').split(',')[0].trim(); if (area) found.add(area); });
     return [...found];
   }, [vendors]);
 
-  const cell = 'group flex items-center gap-3 px-4 py-3 rounded-[1.25rem] hover:bg-gray-50 dark:hover:bg-slate-800 focus-within:bg-brand-50/60 dark:focus-within:bg-slate-800 transition min-w-0 cursor-text';
-  const bubble = 'w-11 h-11 rounded-full bg-gradient-to-br from-brand-50 to-accent-50 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center shrink-0 transition group-hover:scale-105 group-focus-within:from-brand-600 group-focus-within:to-accent-600';
-  const icon = 'w-[18px] h-[18px] text-brand-600 transition group-focus-within:text-white';
+  const cell = 'group flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-gray-50/80 lg:bg-transparent dark:bg-slate-800/60 lg:dark:bg-transparent hover:bg-gray-50 dark:hover:bg-slate-800 focus-within:bg-brand-50/70 dark:focus-within:bg-slate-800 transition min-w-0 cursor-text';
+  const bubble = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white lg:bg-gradient-to-br lg:from-brand-50 lg:to-accent-50 dark:bg-slate-700 lg:dark:from-slate-800 lg:dark:to-slate-800 shadow-sm lg:shadow-none flex items-center justify-center shrink-0 transition group-focus-within:bg-gradient-to-br group-focus-within:from-brand-600 group-focus-within:to-accent-600';
+  const icon = 'w-4 h-4 text-brand-600 transition group-focus-within:text-white';
   const label = 'block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest';
   const input = 'w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none placeholder:text-gray-400 placeholder:font-semibold';
   const divider = 'hidden lg:block w-px h-10 bg-gray-100 dark:bg-slate-700 self-center';
+  const quick = (on) => `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition ${on ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900' : 'bg-white dark:bg-slate-700 text-gray-600 dark:text-gray-200 border border-gray-200 dark:border-slate-600 hover:border-gray-400'}`;
+  const tab = (on) => `flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold transition ${on ? 'bg-white text-gray-900 shadow-md' : 'text-white/85 hover:text-white hover:bg-white/10'}`;
 
   return (
-    <div className="relative">
-      <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] pt-32 sm:pt-44 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-10 shadow-2xl shadow-slate-900/20">
+    <div className="relative px-2 sm:px-3 pt-2 sm:pt-3">
+      <section className="relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] ring-1 ring-white/10 pt-28 sm:pt-36 lg:pt-40 pb-32 sm:pb-40 px-4 sm:px-8 lg:px-12 shadow-2xl shadow-slate-900/25">
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-7 text-left">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-black text-white/90 uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5 text-rose-300" /> Salons &amp; services on demand
             </div>
 
-            <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+            <h1 className="text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
               Book Top <br />
               <span key={current?.word} className="bg-gradient-to-r from-rose-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
                 {current?.word}
@@ -434,7 +445,7 @@ export default function Hero({ vendors, masters }) {
               Near You.
             </h1>
 
-            <p className="text-white/80 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
+            <p className="text-white/80 text-[15px] sm:text-base 2xl:text-lg font-medium max-w-xl leading-relaxed">
               Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians,
               mechanics and more. Book any appointment in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
             </p>
@@ -456,56 +467,96 @@ export default function Hero({ vendors, masters }) {
 
       </section>
 
-      {/* Search: glass frame around a white bar, sitting across the hero's bottom edge */}
-      <div className="relative z-10 -mt-14 sm:-mt-16 px-4 sm:px-6 lg:px-10">
+      {/* Search: glass frame across the hero's bottom edge */}
+      <div className="relative z-10 -mt-24 sm:-mt-28 px-3 sm:px-8 lg:px-12">
         <form
           onSubmit={(e) => { e.preventDefault(); search(); }}
-          className="max-w-[1500px] mx-auto rounded-[2rem] p-2 bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/60 dark:border-slate-700/60 shadow-[0_30px_80px_rgba(2,6,23,0.25)]"
+          className="max-w-[1400px] mx-auto rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/15 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/30 dark:border-slate-700/60 shadow-[0_30px_80px_rgba(2,6,23,0.30)]"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center gap-1 bg-white dark:bg-slate-900 rounded-[1.6rem] p-2">
-            <label className={`${cell} lg:flex-[1.5]`}>
+          {/* Who to book */}
+          <div className="flex items-center justify-between gap-3 px-1.5 sm:px-2 pt-0.5 pb-2">
+            <div className="flex items-center gap-1 p-1 rounded-full bg-black/20" role="tablist" aria-label="Search type">
+              <button type="button" role="tab" aria-selected={!isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'business' }))} className={tab(!isMaster)}>
+                <Store className="w-3.5 h-3.5" /> Businesses
+              </button>
+              <button type="button" role="tab" aria-selected={isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'master' }))} className={tab(isMaster)}>
+                <Users className="w-3.5 h-3.5" /> Masters
+              </button>
+            </div>
+            <p className="hidden md:block text-xs font-semibold text-white/80 truncate">
+              {isMaster ? 'Independent pros who come to you or work from their studio' : 'Salons, spas, garages and service companies with live slots'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:flex lg:items-center gap-1.5 lg:gap-1 bg-white dark:bg-slate-900 rounded-[1.4rem] sm:rounded-[1.6rem] p-1.5 sm:p-2">
+            <label className={`${cell} col-span-2 lg:flex-[1.4]`}>
               <span className={bubble}><Search className={icon} /></span>
               <span className="w-full min-w-0">
-                <span className={label}>What are you booking?</span>
-                <input value={form.q} onChange={set('q')} list="hero-what" placeholder="Haircut, massage, plumber, car wash" className={input} />
-                <datalist id="hero-what">{suggestions.map((n) => <option key={n} value={n} />)}</datalist>
+                <span className={label}>{isMaster ? 'What do you need done?' : 'What are you booking?'}</span>
+                <input
+                  value={form.q}
+                  onChange={set('q')}
+                  list="hero-what"
+                  placeholder={isMaster ? 'Plumber, electrician, barber' : 'Haircut, massage, car wash'}
+                  className={input}
+                />
+                <datalist id="hero-what">{(isMaster ? trades : suggestions).map((n) => <option key={n} value={n} />)}</datalist>
               </span>
             </label>
-            <span className={divider} />
-            <label className={`${cell} lg:flex-1`}>
-              <span className={bubble}><MapPin className={icon} /></span>
-              <span className="w-full min-w-0">
-                <span className={label}>Where</span>
-                <input value={form.location} onChange={set('location')} list="hero-where" placeholder="Area or city" className={input} />
-                <datalist id="hero-where">{areas.map((n) => <option key={n} value={n} />)}</datalist>
-              </span>
-            </label>
-            <span className={divider} />
-            <label className={`${cell} lg:flex-1`}>
-              <span className={bubble}><Calendar className={icon} /></span>
-              <span className="w-full min-w-0">
-                <span className={label}>Date</span>
-                <input type="date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
-              </span>
-            </label>
-            <span className={divider} />
-            <label className={`${cell} lg:flex-1`}>
-              <span className={bubble}><Clock className={icon} /></span>
-              <span className="w-full min-w-0">
-                <span className={label}>Time</span>
-                <select value={form.time} onChange={set('time')} className={`${input} cursor-pointer -ml-1 [&>option]:bg-white [&>option]:dark:bg-slate-900`}>
-                  <option>Any Time</option>
-                  <option>Morning (9AM - 12PM)</option>
-                  <option>Afternoon (12PM - 4PM)</option>
-                  <option>Evening (4PM - 9PM)</option>
-                </select>
-              </span>
-            </label>
+
+            {isMaster ? (
+              <div className="col-span-2 lg:flex-[1.6] flex items-center gap-2 overflow-x-auto hide-scrollbar px-3 sm:px-4 py-2.5">
+                <span className={`${label} shrink-0`}>Popular</span>
+                {trades.map((t) => (
+                  <button key={t} type="button" onClick={() => setForm((f) => ({ ...f, q: t }))} className={`${quick(form.q === t)} shrink-0 !text-xs !py-1.5 !px-3`}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <>
+                <span className={divider} />
+                <label className={`${cell} col-span-2 lg:flex-1`}>
+                  <span className={bubble}><MapPin className={icon} /></span>
+                  <span className="w-full min-w-0">
+                    <span className={label}>Where</span>
+                    <input value={form.location} onChange={set('location')} list="hero-where" placeholder="Any area" className={input} />
+                    <datalist id="hero-where">{areas.map((n) => <option key={n} value={n} />)}</datalist>
+                  </span>
+                </label>
+                <span className={divider} />
+                <div className={`${cell} col-span-2 sm:col-span-1 lg:flex-[1.15]`}>
+                  <span className={bubble}><Calendar className={icon} /></span>
+                  <span className="w-full min-w-0">
+                    <span className="flex items-center gap-1.5">
+                      <span className={label}>When</span>
+                      <button type="button" onClick={() => setForm((f) => ({ ...f, date: todayISO() }))} className={quick(form.date === todayISO())}>Today</button>
+                      <button type="button" onClick={() => setForm((f) => ({ ...f, date: tomorrow }))} className={quick(form.date === tomorrow)}>Tomorrow</button>
+                    </span>
+                    <input type="date" aria-label="Date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
+                  </span>
+                </div>
+                <span className={divider} />
+                <label className={`${cell} col-span-2 sm:col-span-1 lg:flex-[0.9]`}>
+                  <span className={bubble}><Clock className={icon} /></span>
+                  <span className="w-full min-w-0">
+                    <span className={label}>Time</span>
+                    <select value={form.time} onChange={set('time')} className={`${input} cursor-pointer -ml-1 [&>option]:bg-white [&>option]:dark:bg-slate-900`}>
+                      <option value="Any Time">Any time</option>
+                      <option value="Morning (9AM - 12PM)">Morning · 9–12</option>
+                      <option value="Afternoon (12PM - 4PM)">Afternoon · 12–4</option>
+                      <option value="Evening (4PM - 9PM)">Evening · 4–9</option>
+                    </select>
+                  </span>
+                </label>
+              </>
+            )}
+
             <button
               type="submit"
-              className="group lg:ml-1 h-14 px-8 rounded-[1.25rem] bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-base shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
+              className="group col-span-2 lg:ml-1 h-12 sm:h-14 px-7 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-sm sm:text-base shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <Search className="w-5 h-5" /> Search
+              <Search className="w-5 h-5" /> {isMaster ? 'Find masters' : 'Search'}
               <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />
             </button>
           </div>

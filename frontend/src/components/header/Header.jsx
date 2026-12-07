@@ -17,7 +17,7 @@ const NAV = [
 ];
 
 const navClass = ({ isActive }) =>
-  `relative flex items-center gap-1.5 px-3 py-2 rounded-xl transition ${
+  `relative flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl transition ${
     isActive
       ? 'text-brand-600 dark:text-brand-400 bg-brand-50/80 dark:bg-brand-500/10'
       : 'text-gray-800 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-gray-50/80 dark:hover:bg-slate-800/60'
@@ -69,20 +69,20 @@ export default function Header() {
 
   return (
     <header className="fixed top-3 left-2 right-2 sm:left-6 sm:right-6 max-w-[1600px] mx-auto z-40">
-      <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/90 dark:border-slate-800/90 rounded-[2.5rem] shadow-2xl px-3 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2 transition-all duration-300">
+      <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/90 dark:border-slate-800/90 rounded-[1.75rem] sm:rounded-[2rem] shadow-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 transition-all duration-300">
         {/* Brand */}
         <button type="button" className="flex items-center gap-1.5 shrink-0 min-w-0 text-left" onClick={() => go('/')} aria-label="Salon Assist home">
-          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/40 shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[0.9rem] bg-gradient-to-tr from-brand-600 via-rose-500 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/40 shrink-0">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div className="truncate">
-            <span className="text-xs sm:text-base font-extrabold bg-gradient-to-r from-gray-900 via-brand-600 to-accent-600 dark:from-white dark:via-brand-400 dark:to-accent-400 bg-clip-text text-transparent truncate block">Salon Assist</span>
+            <span className="text-sm sm:text-[15px] font-extrabold bg-gradient-to-r from-gray-900 via-brand-600 to-accent-600 dark:from-white dark:via-brand-400 dark:to-accent-400 bg-clip-text text-transparent truncate block">Salon Assist</span>
             <span className="block text-[8px] sm:text-[9px] font-extrabold text-gray-500 dark:text-gray-400 tracking-wider uppercase truncate">Salons &amp; Services</span>
           </div>
         </button>
 
         {/* Primary navigation */}
-        <nav className="hidden lg:flex items-center gap-1 font-semibold text-sm" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 font-semibold text-[13px] 2xl:text-sm" aria-label="Main">
           {NAV.map(({ to, label, Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end} className={navClass}>
               <Icon className="w-4 h-4" /> {label}
@@ -136,10 +136,10 @@ export default function Header() {
             </div>
           ) : (
             <>
-              <button onClick={() => go('/login')} className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold text-gray-800 dark:text-gray-100 hover:text-brand-600 hover:bg-gray-50/80 dark:hover:bg-slate-800/60 transition">
+              <button onClick={() => go('/login')} className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-bold text-gray-800 dark:text-gray-100 hover:text-brand-600 hover:bg-gray-50/80 dark:hover:bg-slate-800/60 transition">
                 <LogIn className="w-4 h-4" /> Sign in
               </button>
-              <button onClick={() => go('/login?mode=register')} className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 via-rose-500 to-accent-600 animate-gradient text-white text-xs font-extrabold shadow-lg shadow-brand-500/30 hover:opacity-95 transition">
+              <button onClick={() => go('/login?mode=register')} className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 via-rose-500 to-accent-600 animate-gradient text-white text-[13px] font-bold shadow-lg shadow-brand-500/30 hover:opacity-95 transition">
                 <UserPlus className="w-4 h-4" /> <span className="hidden sm:inline">Sign up</span>
               </button>
             </>
