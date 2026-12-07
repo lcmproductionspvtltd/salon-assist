@@ -30,7 +30,7 @@ export default function UserMenu({ onClose }) {
           <p className="text-sm font-extrabold text-gray-900 dark:text-white truncate">{user.name}</p>
           <p className="text-[11px] text-gray-500 truncate">{user.email}</p>
           <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-[9px] font-black uppercase tracking-wider text-brand-600">
-            {isBusiness ? 'Salon partner' : 'Customer'}
+            {isBusiness ? 'Business partner' : 'Customer'}
           </span>
         </div>
       </div>

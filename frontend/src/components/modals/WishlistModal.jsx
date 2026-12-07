@@ -39,8 +39,8 @@ export default function WishlistModal() {
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950 text-rose-600 flex items-center justify-center"><Heart className="w-5 h-5 fill-rose-500" /></div>
         <div>
-          <h3 className="text-2xl font-extrabold text-gray-900 dark:text-white">My Favorite Salons</h3>
-          <p className="text-xs text-gray-500">Quick access to your saved beauty &amp; spa destinations</p>
+          <h3 className="text-2xl font-extrabold text-gray-900 dark:text-white">My Favorites</h3>
+          <p className="text-xs text-gray-500">Saved businesses, masters and products</p>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export default function WishlistModal() {
         ) : empty ? (
           <div className="text-center py-10 space-y-3">
             <div className="w-12 h-12 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-gray-400"><Heart className="w-6 h-6" /></div>
-            <p className="text-sm font-semibold text-gray-500">{data ? 'No favorite salons saved yet.' : 'Loading...'}</p>
+            <p className="text-sm font-semibold text-gray-500">{data ? 'No favorites saved yet. Tap the heart on any business, master or product.' : 'Loading...'}</p>
           </div>
         ) : (
           <>

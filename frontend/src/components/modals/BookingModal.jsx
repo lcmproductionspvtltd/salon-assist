@@ -7,7 +7,8 @@ import { eligibleStaff, todayISO } from '../../lib/utils';
 import Modal from './Modal';
 import SlotPicker from './SlotPicker';
 
-const CATS = [['all', 'All'], ['Hair Styling', 'Hair'], ['Skincare', 'Skin'], ['Nails & Beauty', 'Nails'], ['Spa & Massage', 'Spa'], ['Car Care', 'Car']];
+// Short tab labels for known categories; any other category shows its own name.
+const SHORT = { 'Hair Styling': 'Hair', Skincare: 'Skin', 'Nails & Beauty': 'Nails', 'Spa & Massage': 'Spa', 'Car Care': 'Car', 'Home Services': 'Home', 'Pet Grooming': 'Pets' };
 const TITLES = { 1: 'Select Services', 2: 'Select Staff Members', 3: 'Select Date & Time' };
 
 function CheckBox({ on }) {
@@ -49,7 +50,7 @@ export default function BookingModal() {
 
   if (!vendor) return null;
 
-  const visibleCats = CATS.filter(([key]) => key === 'all' || vendor.services.some((s) => s.category === key));
+  const visibleCats = [['all', 'All'], ...[...new Set(vendor.services.map((s) => s.category))].map((c) => [c, SHORT[c] || c])];
   const list = category === 'all' ? vendor.services : vendor.services.filter((s) => s.category === category);
   const toggle = (setter) => (id) => setter((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
@@ -94,7 +95,7 @@ export default function BookingModal() {
       {step === 1 && (
         <div className="space-y-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-2">
-            {visibleCats.map(([key, label]) => (
+            {visibleCats.length > 2 && visibleCats.map(([key, label]) => (
               <button key={key} onClick={() => setCategory(key)} className={`px-4 py-2 rounded-xl text-xs shrink-0 ${category === key ? 'font-bold bg-brand-600 text-white shadow' : 'font-semibold bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300'}`}>
                 {label}
               </button>

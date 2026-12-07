@@ -133,7 +133,7 @@ function CustomerLogin({ onSwitch, onDone }) {
   );
 }
 
-const PREFS = [['Hair Styling', 'Hair Styling & Blowdry'], ['Spa & Massage', 'Spa & Massage'], ['Skincare', 'Skincare & Facial'], ['Nails & Beauty', 'Nails & Pedicure'], ['Car Care', 'Car Care & Detailing']];
+const PREFS = [['Hair Styling', 'Hair & Styling'], ['Nails & Beauty', 'Nails & Beauty'], ['Skincare', 'Skincare & Facial'], ['Spa & Massage', 'Spa & Massage'], ['Car Care', 'Car Care'], ['Home Services', 'Home Services'], ['Pet Grooming', 'Pet Grooming']];
 
 function CustomerRegister({ onSwitch, onDone }) {
   const { showToast } = useApp();
@@ -280,8 +280,8 @@ function BusinessLogin({ onSwitch, onDone }) {
     <form onSubmit={submit} className="space-y-4">
       <div className="space-y-1.5 text-center sm:text-left">
         <span className="px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-950 text-accent-600 text-[10px] font-black uppercase tracking-wider">Business Portal</span>
-        <h3 className={heading}>Salon Partner.</h3>
-        <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Access salon management, schedule slots, and revenue metrics.</p>
+        <h3 className={heading}>Business Partner.</h3>
+        <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Manage bookings, services, staff, slots and revenue for your business.</p>
       </div>
       <div className="space-y-4 pt-1">
         <Field text="Enter your business email">
@@ -299,8 +299,8 @@ function BusinessLogin({ onSwitch, onDone }) {
         </button>
         <SocialButtons role="business" onDone={onDone} />
         <div className="text-center pt-3">
-          <span className="text-xs text-gray-500 font-medium">Don’t have a salon partner account? </span>
-          <button type="button" onClick={onSwitch} className="text-xs font-black text-brand-600 dark:text-brand-400 hover:underline">Register Salon</button>
+          <span className="text-xs text-gray-500 font-medium">Don’t have a business account? </span>
+          <button type="button" onClick={onSwitch} className="text-xs font-black text-brand-600 dark:text-brand-400 hover:underline">Register Business</button>
         </div>
       </div>
     </form>
@@ -342,7 +342,7 @@ function BusinessRegister({ onSwitch, onDone }) {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5 text-center sm:text-left">
-        <h3 className={heading}>Register Salon.</h3>
+        <h3 className={heading}>Register Business.</h3>
         <p className="text-xs text-gray-500 dark:text-gray-400 font-medium flex items-center justify-between">
           <span>{step === 1 ? 'Step 1: Business Details' : 'Step 2: Location & Verification'}</span>
           <span className="font-black text-brand-600 bg-brand-50 dark:bg-brand-950 px-2.5 py-0.5 rounded-full">{step} of 2</span>
@@ -351,7 +351,7 @@ function BusinessRegister({ onSwitch, onDone }) {
 
       {step === 1 ? (
         <div className="space-y-3.5 pt-1">
-          <Field text="Business / Salon Name (Required)"><input value={f.business_name} onChange={set('business_name')} placeholder="Luxe Glow Studio" className={input} /></Field>
+          <Field text="Business Name (Required)"><input value={f.business_name} onChange={set('business_name')} placeholder="Luxe Glow Studio" className={input} /></Field>
           <Field text="Business Email (Required)"><input type="email" value={f.email} onChange={set('email')} placeholder="partner@example.com" className={input} /></Field>
           <Field text="Mobile Number (Required)"><input type="tel" value={f.phone} onChange={set('phone')} placeholder="+971 50 123 4567" className={input} /></Field>
           <div className="grid grid-cols-2 gap-3">
@@ -369,16 +369,19 @@ function BusinessRegister({ onSwitch, onDone }) {
           <Field text="Business Type">
             <select value={f.business_type} onChange={set('business_type')} className={`${input} text-xs px-3.5 cursor-pointer`}>
               <option value="Salon">Salon &amp; Hair Studio</option>
-              <option value="Spa">Spa &amp; Wellness Center</option>
-              <option value="Automotive">Car Care &amp; Auto Detailing</option>
               <option value="Nails">Nail Bar &amp; Beauty Studio</option>
+              <option value="Spa">Spa &amp; Wellness Center</option>
+              <option value="Automotive">Car Care &amp; Garage</option>
+              <option value="Home Services">Home Services (plumbing, electrical, AC, cleaning)</option>
+              <option value="Pet Grooming">Pet Grooming</option>
+              <option value="Other">Other Appointment Business</option>
             </select>
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field text="Location / City *"><input value={f.city} onChange={set('city')} placeholder="Dubai" className={input} /></Field>
             <Field text="Area / Pincode"><input value={f.pincode} onChange={set('pincode')} placeholder="Postal" className={input} /></Field>
           </div>
-          <Field text="Profile / Salon Photo">
+          <Field text="Business Photo">
             <input type="file" accept="image/*" className={fileInput} onChange={async (e) => { const file = e.target.files[0]; if (file) { const url = await fileToDataUrl(file, 1024); setF((s) => ({ ...s, photo_url: url })); } }} />
           </Field>
           <OtpBox phone={f.phone} value={f.otp} onChange={(v) => setF((s) => ({ ...s, otp: v }))} devHint={otp.dev} onResend={async () => { const c = await otp.send(f.phone); if (c) setF((s) => ({ ...s, otp: c })); }} />

@@ -93,7 +93,7 @@ export default function Bookings() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white">My Appointments &amp; Cart</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Track and manage your upcoming salon visits and product orders.</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Track and manage your upcoming appointments and product orders.</p>
         </div>
         <button onClick={() => navigate('/')} className="px-4 py-2 bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold rounded-xl text-sm hover:bg-brand-100 transition shrink-0">+ Book New Service</button>
       </div>

@@ -1,4 +1,4 @@
-import { Car, Flower2, Heart, Home, Scissors, Sparkles } from '../icons';
+import { Car, Flower2, PawPrint, Scissors, Sparkles, Wrench } from '../icons';
 import { useEffect, useState } from 'react';
 import { useNavigate } from '../router';
 import { api } from '../api/client';
@@ -7,7 +7,7 @@ import { MasterCard, ProductCard, SectionHeader, SkeletonCards, VendorCard } fro
 import { useApp } from '../context/AppContext';
 import { CATEGORIES } from '../lib/utils';
 
-const CATEGORY_ICONS = { Scissors, Flower2, Car, Sparkles, Home, Heart };
+const CATEGORY_ICONS = { Scissors, Flower2, Car, Sparkles, Wrench, PawPrint };
 
 function useHomeData(user) {
   const [data, setData] = useState({ vendors: null, recommended: null, masters: null, brands: null, products: null });
@@ -59,14 +59,14 @@ export default function Explore() {
       <Hero vendors={vendors} masters={masters} />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <SectionHeader big title="Explore Services" subtitle="Select a category to find top professionals" onAction={() => navigate('/salons')} />
+        <SectionHeader big title="Explore Services" subtitle="Salons first, plus every kind of appointment: pick a category" onAction={() => navigate('/salons')} />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
           {CATEGORIES.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.icon] || Sparkles;
             return (
               <div
                 key={cat.name}
-                onClick={() => navigate(cat.name === 'Home Cleaning' ? '/masters?q=clean' : `/salons?q=${encodeURIComponent(cat.name)}`)}
+                onClick={() => navigate(cat.to)}
                 className={`group cursor-pointer ${cat.bgGradient} p-6 rounded-[2.5rem] shadow-xl ${cat.glowColor} border ${cat.borderColor} hover:scale-105 transition-all duration-300 transform flex flex-col items-center text-center space-y-3 text-white relative overflow-hidden`}
               >
                 <div className="absolute -right-6 -bottom-6 w-28 h-28 bg-white/20 rounded-full blur-2xl pointer-events-none" />
@@ -81,21 +81,21 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader title="Top Rated Salons & Professionals" subtitle="Handpicked multi-vendor spots with live slot scheduling" onAction={() => navigate('/salons')} />
+        <SectionHeader title="Top Rated Salons & Businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
         <div className={grid}>{vendors ? vendors.map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Recommended For You"
-          subtitle={user ? `Personalized beauty & wellness picks for ${user.name.split(' ')[0]}` : 'Personalized beauty & wellness picks based on your style'}
+          subtitle={user ? `Personalized picks for ${user.name.split(' ')[0]}, based on the services you book` : 'Personalized picks based on the services you book'}
           onAction={() => navigate('/salons')}
         />
         <div className={grid}>{recommended ? recommended.map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader plain title="The best masters" subtitle="Independent freelance experts available for direct booking & service orders" actionLabel="See all" onAction={() => navigate('/masters')} />
+        <SectionHeader plain title="The best masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" actionLabel="See all" onAction={() => navigate('/masters')} />
         <div className={slider}>{masters ? masters.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
@@ -114,7 +114,7 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="New Salons" subtitle="Recently joined partner studios and wellness spaces" onAction={() => navigate('/salons')} />
+        <SectionHeader title="New on Salon Assist" subtitle="Recently joined salons and service businesses" onAction={() => navigate('/salons')} />
         <div className={grid}>
           {vendors ? vendors.filter((v) => v.badge === 'New Addition').map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards count={2} />}
         </div>
@@ -126,7 +126,7 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="All Shops" subtitle="Explore all verified partner shops and studios" onAction={() => navigate('/salons')} />
+        <SectionHeader title="All Businesses" subtitle="Every verified salon, studio, garage and service business" onAction={() => navigate('/salons')} />
         <div className={slider}>
           {(vendors || []).map((v) => (
             <div key={v.id} className="shrink-0 w-72 sm:w-80 snap-center"><VendorCard v={v} /></div>
@@ -144,7 +144,7 @@ export default function Explore() {
         <Banner
           image="/images/photo-1522337660859-02fbefca4702.jpg"
           title="For business"
-          text="Welcome to the world of comfort – welcome to our master booking service"
+          text="Salons, spas, garages, pet groomers and independent masters: take appointments online with live slots, staff scheduling and payments."
           onClick={() => navigate('/partner')}
         />
       </section>

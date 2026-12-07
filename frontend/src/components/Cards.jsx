@@ -153,7 +153,10 @@ export function MasterCard({ m, slider = false }) {
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {m.rating}
             </span>
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{m.role}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+            {m.role}
+            {m.category && <span className="ml-1.5 px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 text-[9px] font-black uppercase tracking-wider">{m.category === 'Hair Styling' ? 'Hair & Beauty' : m.category}</span>}
+          </p>
         </div>
         <div className="pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
           <div>

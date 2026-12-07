@@ -4,7 +4,8 @@ import { Link, useNavigate, useParams } from '../router';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 
-const FILTERS = ['all', 'Hair Styling', 'Skincare', 'Nails & Beauty'];
+// AI style try-on only makes sense for hair / nail / beauty businesses.
+const TRY_ON_CATEGORIES = ['Hair Styling', 'Nails & Beauty', 'Skincare'];
 const ACTIVE = 'bg-brand-600 text-white shadow font-bold';
 const IDLE = 'bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 font-semibold';
 
@@ -80,6 +81,9 @@ export default function VendorDetail() {
   }
 
   const services = category === 'all' ? v.services : v.services.filter((s) => s.category === category);
+  // Filter tabs come from this business's own services (a garage gets "Car Care", a groomer "Pet Grooming").
+  const filters = ['all', ...new Set(v.services.map((s) => s.category))];
+  const offersTryOn = v.services.some((s) => TRY_ON_CATEGORIES.includes(s.category));
   const card = 'bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-xl space-y-4';
 
   return (
@@ -117,6 +121,7 @@ export default function VendorDetail() {
           )}
         </div>
 
+        {offersTryOn && (
         <div className="bg-gradient-to-r from-rose-500 via-pink-600 to-accent-600 p-4 sm:p-5 rounded-3xl text-white shadow-lg flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0"><Sparkles className="w-5 h-5 text-white" /></div>
@@ -127,11 +132,12 @@ export default function VendorDetail() {
           </div>
           <button onClick={() => openAi(v)} className="px-5 py-2.5 bg-white text-gray-900 font-extrabold text-xs rounded-xl shadow hover:bg-gray-100 transition shrink-0">Open Try-On</button>
         </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <div className="bg-white dark:bg-slate-900 p-8 rounded-[2.5rem] border border-gray-100 dark:border-slate-800 shadow-xl space-y-4">
-              <h3 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2"><MapPin className="w-5 h-5 text-brand-500" /> Salon Location Map</h3>
+              <h3 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2"><MapPin className="w-5 h-5 text-brand-500" /> Location</h3>
               <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.address}, ${v.city}`)}`} target="_blank" rel="noreferrer" className="h-48 rounded-2xl overflow-hidden bg-gray-200 dark:bg-slate-800 relative border border-gray-200 dark:border-slate-700 flex items-center justify-center">
                 <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#f43f5e_1px,transparent_1px)] [background-size:16px_16px]" />
                 <div className="relative z-10 flex flex-col items-center gap-2 text-center p-4">
@@ -146,7 +152,7 @@ export default function VendorDetail() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Available Services</h2>
                 <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
-                  {FILTERS.map((f) => (
+                  {filters.length > 2 && filters.map((f) => (
                     <button key={f} onClick={() => setCategory(f)} className={`px-4 py-2 rounded-xl text-xs shrink-0 ${category === f ? ACTIVE : IDLE}`}>{f === 'all' ? 'All Services' : f}</button>
                   ))}
                 </div>

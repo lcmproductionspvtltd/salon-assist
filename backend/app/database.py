@@ -24,6 +24,16 @@ def ensure_schema() -> None:
             conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{settings.DB_SCHEMA}"'))
 
 
+def upgrade_schema() -> None:
+    """Additive column changes for databases created by an older version.
+    (create_all() makes new tables but never alters existing ones.)"""
+    if not settings.DATABASE_URL.startswith("postgresql"):
+        return
+    with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE freelancers ADD COLUMN IF NOT EXISTS category VARCHAR(60)"))
+        conn.execute(text("CREATE INDEX IF NOT EXISTS ix_freelancers_category ON freelancers (category)"))
+
+
 def get_db():
     """FastAPI dependency: one session per request, always closed."""
     db = SessionLocal()

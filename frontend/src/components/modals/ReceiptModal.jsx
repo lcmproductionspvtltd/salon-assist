@@ -20,7 +20,7 @@ export default function ReceiptModal() {
         <h3 className="text-2xl font-black text-gray-900 dark:text-white">Payment Receipt</h3>
         <p className="text-xs text-gray-400">Transaction ID: {rec.id}</p>
         <div className="bg-gray-50 dark:bg-slate-800/60 p-4 rounded-2xl text-left space-y-2.5 text-sm mt-4 border border-gray-100 dark:border-slate-700">
-          {row('Service / Salon:', rec.vendor_name)}
+          {row('Provider:', rec.vendor_name)}
           {row('Booked Service:', rec.service_name)}
           {row('Date & Time:', `${rec.date}${rec.time ? ` at ${rec.time}` : ''}`)}
           {row('Payment Method:', `${rec.payment_method}${rec.card_last4 ? ` •••• ${rec.card_last4}` : ''}`, 'font-bold text-emerald-600 text-right')}

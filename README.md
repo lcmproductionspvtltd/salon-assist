@@ -1,6 +1,6 @@
 # Salon Assist
 
-Multi-vendor salon & service booking platform: **React frontend**, **FastAPI backend**, **PostgreSQL database**. Converted from the original single-file HTML with the same design, icons and sections.
+Appointment booking for **every kind of service business**, with salons first: salons, spas, nail studios, garages, pet groomers, plus independent **masters** (freelance pros such as stylists, barbers, plumbers, electricians, mechanics, AC technicians, cleaners). Built as a **React frontend**, **FastAPI backend**, **PostgreSQL database**. Converted from the original single-file HTML with the same design, icons and sections.
 
 ## Fully self-contained
 

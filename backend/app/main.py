@@ -4,17 +4,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
-from .database import Base, SessionLocal, engine, ensure_schema
+from .database import Base, SessionLocal, engine, ensure_schema, upgrade_schema
 from .routers import ai, auth, bookings, catalog, partner, shop
-from .seed import localize_images, seed
+from .seed import localize_images, seed, upgrade_catalog
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     ensure_schema()
     Base.metadata.create_all(engine)
+    upgrade_schema()
     with SessionLocal() as db:
         seed(db)
+        upgrade_catalog(db)
         localize_images(db)
     yield
 

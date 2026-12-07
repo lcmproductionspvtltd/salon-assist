@@ -80,7 +80,8 @@ VENDORS = [
     ),
     dict(
         name="Elite Auto Spa & Detailing", type="Automotive", rating=4.7, reviews_count=210, address="88 Expressway Blvd, Sector 4",
-        image=img("photo-1607860108855-64b2dc796713"), badge="Top Car Care", images=[img("photo-1607860108855-64b2dc796713")],
+        image=img("photo-1487754180451-c456f719a1fc"), badge="Top Car Care",
+        images=[img("photo-1487754180451-c456f719a1fc"), img("photo-1530046339160-ce3e530c7d2f"), img("photo-1619642751034-765dfdf7c58e")],
         hours=week("08:00 AM - 07:00 PM", "08:00 AM - 07:00 PM"),
         team=[("Tom Hardy", "Lead Detailer", "photo-1472099645785-5658abf4ff4e", "Male", ["Car Care"])],
         reviews=[("Kevin L.", 5, 3, "My car looks brand new after the ceramic coating!")],
@@ -117,26 +118,67 @@ VENDORS = [
         reviews=[("Jessica T.", 5, 4, "Stunning gel nails!")],
         services=[("Luxury Gel Extensions", "Nails & Beauty", 90, 85)],
     ),
+    dict(
+        name="PetPals Grooming Studio", type="Pet Grooming", rating=4.8, reviews_count=63, address="7 Palm Park Road, Jumeirah",
+        image=img("photo-1516734212186-a967f81ad0d7"), badge="New Addition",
+        images=[img("photo-1516734212186-a967f81ad0d7"), img("photo-1548199973-03cce0bbc87b"), img("photo-1583337130417-3346a1be7dee")],
+        hours=week("09:00 AM - 07:00 PM", "09:00 AM - 08:00 PM", "10:00 AM - 04:00 PM"),
+        team=[
+            ("Nadia", "Senior Pet Groomer", "photo-1544005313-94ddf0286df2", "Female", ["Pet Grooming"]),
+            ("Karim", "Pet Stylist", "photo-1535713875002-d1d0cf377fde", "Male", ["Pet Grooming"]),
+        ],
+        reviews=[("Laura M.", 5, 2, "My golden retriever came back fluffy and happy. Gentle, patient team!")],
+        services=[
+            ("Full Groom: Bath, Cut & Blow-dry", "Pet Grooming", 90, 150),
+            ("Puppy Spa & Nail Trim", "Pet Grooming", 45, 70),
+            ("De-shedding Treatment", "Pet Grooming", 60, 110),
+        ],
+    ),
 ]
 
 FREELANCERS = [
-    dict(name="Amelia", role="Housekeeper", gender="Female", rating=5, place="Offline Out", photo="photo-1573496359142-b8d87734a5a2",
+    dict(name="Amelia", role="Housekeeper", category="Home Services", gender="Female", rating=5, place="Offline Out", photo="photo-1573496359142-b8d87734a5a2",
          hours=week("08:00 AM - 06:00 PM", "08:00 AM - 06:00 PM"), pay="Cash, Credit Card, Apple Pay",
          bio="Independent professional cleaner with 7+ years of experience in residential and commercial sanitation.",
          services=[("Full Residence Deep Clean", 180, 150), ("Kitchen & Bath Sanitization", 90, 90)]),
-    dict(name="Cavin", role="House Cleaner", gender="Male", rating=4.9, place="Offline Out", photo="photo-1507003211169-0a1dd7228f2d",
+    dict(name="Cavin", role="House Cleaner", category="Home Services", gender="Male", rating=4.9, place="Offline Out", photo="photo-1507003211169-0a1dd7228f2d",
          hours=week("09:00 AM - 07:00 PM", "09:00 AM - 07:00 PM", "09:00 AM - 07:00 PM"), pay="Cash, Bank Transfer, Online",
          bio="Freelance home maintenance and deep cleaning expert dedicated to pristine results.",
          services=[("Deep Home Sanitation", 240, 250), ("Carpet & Upholstery Steam Clean", 120, 180)]),
-    dict(name="Sophia", role="Master Hair Colorist", gender="Female", rating=5, place="Offline in", photo="photo-1580489944761-15a19d654956",
+    dict(name="Sophia", role="Master Hair Colorist", category="Hair Styling", gender="Female", rating=5, place="Offline in", photo="photo-1580489944761-15a19d654956",
          hours={"Monday": "Closed", **{d: "10:00 AM - 08:00 PM" for d in ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]}, "Sunday": "Closed"},
          pay="Credit Card, Cash, Online",
          bio="Freelance color specialist bringing bespoke hair treatments and modern styling directly to clients.",
          services=[("Bespoke Balayage & Cut", 120, 180), ("Keratin Smooth Treatment", 90, 140)]),
-    dict(name="Liam", role="Senior Barber", gender="Male", rating=4.8, place="Online", photo="photo-1500648767791-00dcc994a43e",
+    dict(name="Liam", role="Senior Barber", category="Hair Styling", gender="Male", rating=4.8, place="Online", photo="photo-1500648767791-00dcc994a43e",
          hours=week("09:00 AM - 09:00 PM", "09:00 AM - 09:00 PM"), pay="Apple Pay, Credit Card, Cash",
          bio="Expert freelance grooming artist specializing in precision cuts, beard styling, and consults.",
          services=[("Precision Fade & Beard Sculpt", 45, 120)]),
+    dict(name="Ravi", role="Licensed Plumber", category="Home Services", gender="Male", rating=4.9, place="Offline Out",
+         photo="photo-1607472586893-edb57bdc0e39", hours=week("08:00 AM - 08:00 PM", "08:00 AM - 06:00 PM"),
+         pay="Cash, Credit Card, Online",
+         bio="Fixes leaks, blockages and bathroom fittings the same day. 10 years of residential plumbing.",
+         services=[("Leak & Pipe Repair", 60, 120), ("Drain Unblocking", 45, 95), ("Bathroom Fitting Installation", 120, 260)]),
+    dict(name="Omar", role="Certified Electrician", category="Home Services", gender="Male", rating=4.8, place="Offline Out",
+         photo="photo-1621905251189-08b45d6a269e", hours=week("08:00 AM - 07:00 PM", "09:00 AM - 05:00 PM"),
+         pay="Cash, Apple Pay, Credit Card",
+         bio="Safe, certified electrical work: wiring faults, sockets, lighting and fan installation.",
+         services=[("Wiring & Socket Repair", 60, 110), ("Light & Fan Installation", 45, 90), ("Full Home Safety Check", 90, 180)]),
+    dict(name="Arjun", role="AC & Appliance Technician", category="Home Services", gender="Male", rating=4.7, place="Offline Out",
+         photo="photo-1581244277943-fe4a9c777189", hours=week("08:00 AM - 09:00 PM", "08:00 AM - 09:00 PM", "10:00 AM - 06:00 PM"),
+         pay="Cash, Credit Card",
+         bio="AC servicing, gas top-ups and appliance repairs. Beat the heat with a same-day visit.",
+         services=[("AC Deep Service", 90, 150), ("AC Gas Top-up & Leak Fix", 60, 180), ("Washing Machine Repair", 60, 130)]),
+    dict(name="Mike", role="Mobile Auto Mechanic", category="Auto Repair", gender="Male", rating=4.9, place="Offline Out",
+         photo="photo-1619642751034-765dfdf7c58e", hours=week("07:00 AM - 07:00 PM", "08:00 AM - 06:00 PM"),
+         pay="Cash, Credit Card, Online",
+         bio="Doorstep car servicing and diagnostics: oil change, batteries, brakes, without a trip to the garage.",
+         services=[("Doorstep Oil & Filter Service", 60, 160), ("Battery Test & Replacement", 45, 90), ("Brake Inspection & Pads", 90, 220)]),
+    dict(name="Daniel", role="Carpenter & Handyman", category="Home Services", gender="Male", rating=4.8, place="Offline Out",
+         photo="photo-1558618666-fcd25c85cd64", hours=week("09:00 AM - 06:00 PM", "09:00 AM - 04:00 PM"),
+         pay="Cash, Bank Transfer",
+         bio="Furniture assembly, door and cabinet repairs, shelving and all the small jobs around the house.",
+         services=[("Furniture Assembly", 60, 100), ("Door & Cabinet Repair", 90, 140), ("Shelf & TV Mounting", 60, 120)]),
 ]
 
 BRANDS = [
@@ -237,6 +279,58 @@ def _booking_history(db: Session, vendor: Vendor, rng: random.Random, customer: 
     ))
 
 
+def _build_vendor(data: dict, owner: User | None = None) -> Vendor:
+    v = Vendor(
+        owner=owner, name=data["name"], type=data["type"], rating=data["rating"],
+        reviews_count=data["reviews_count"], address=data["address"], city="Dubai", image=data["image"],
+        images=data["images"], badge=data["badge"], working_hours=data["hours"], socials=SOCIALS,
+    )
+    v.team = [Staff(name=n, role=r, image=img(p, 400), gender=g, categories=c) for n, r, p, g, c in data["team"]]
+    v.services = [Service(name=n, category=c, duration_minutes=d, price=p) for n, c, d, p in data["services"]]
+    v.reviews = [
+        Review(author=a, rating=r, comment=c, created_at=now_local() - timedelta(days=ago)) for a, r, ago, c in data["reviews"]
+    ]
+    return v
+
+
+def _build_freelancer(data: dict) -> Freelancer:
+    f = Freelancer(
+        name=data["name"], role=data["role"], category=data["category"], gender=data["gender"], rating=data["rating"],
+        service_place=data["place"], image=img(data["photo"]), working_hours=data["hours"], payment_options=data["pay"],
+        bio=data["bio"],
+    )
+    f.services = [FreelancerService(name=n, duration_minutes=d, price=p) for n, d, p in data["services"]]
+    return f
+
+
+def upgrade_catalog(db: Session) -> None:
+    """Bring an existing database up to the current demo catalog. Idempotent:
+    adds missing businesses/masters by name, fills master categories and swaps
+    the old car illustration for real photos. Never deletes anything."""
+    if not db.scalar(select(Vendor.id).limit(1)):
+        return  # empty database: seed() handles everything
+    changed = False
+    by_name = {v.name: v for v in db.scalars(select(Vendor))}
+    for data in VENDORS:
+        if data["name"] not in by_name:
+            db.add(_build_vendor(data))
+            changed = True
+        elif by_name[data["name"]].image.endswith("auto-detailing.svg"):
+            by_name[data["name"]].image, by_name[data["name"]].images = data["image"], data["images"]
+            changed = True
+    masters = {f.name: f for f in db.scalars(select(Freelancer))}
+    for data in FREELANCERS:
+        existing = masters.get(data["name"])
+        if not existing:
+            db.add(_build_freelancer(data))
+            changed = True
+        elif not existing.category:
+            existing.category = data["category"]
+            changed = True
+    if changed:
+        db.commit()
+
+
 def seed(db: Session) -> None:
     if db.scalar(select(Vendor.id).limit(1)):
         return
@@ -248,28 +342,9 @@ def seed(db: Session) -> None:
                    password_hash=hash_password("partner123"), role="business", city="Dubai")
     db.add_all([alex, partner])
 
-    vendors = []
-    for i, data in enumerate(VENDORS):
-        v = Vendor(
-            owner=partner if i == 0 else None, name=data["name"], type=data["type"], rating=data["rating"],
-            reviews_count=data["reviews_count"], address=data["address"], city="Dubai", image=data["image"],
-            images=data["images"], badge=data["badge"], working_hours=data["hours"], socials=SOCIALS,
-        )
-        v.team = [Staff(name=n, role=r, image=img(p, 400), gender=g, categories=c) for n, r, p, g, c in data["team"]]
-        v.services = [Service(name=n, category=c, duration_minutes=d, price=p) for n, c, d, p in data["services"]]
-        v.reviews = [
-            Review(author=a, rating=r, comment=c, created_at=now_local() - timedelta(days=ago)) for a, r, ago, c in data["reviews"]
-        ]
-        vendors.append(v)
+    vendors = [_build_vendor(data, owner=partner if i == 0 else None) for i, data in enumerate(VENDORS)]
     db.add_all(vendors)
-
-    for data in FREELANCERS:
-        f = Freelancer(
-            name=data["name"], role=data["role"], gender=data["gender"], rating=data["rating"], service_place=data["place"],
-            image=img(data["photo"]), working_hours=data["hours"], payment_options=data["pay"], bio=data["bio"],
-        )
-        f.services = [FreelancerService(name=n, duration_minutes=d, price=p) for n, d, p in data["services"]]
-        db.add(f)
+    db.add_all([_build_freelancer(data) for data in FREELANCERS])
 
     db.add_all([Brand(name=n, logo=img(p, 200)) for n, p in BRANDS])
     db.add_all([

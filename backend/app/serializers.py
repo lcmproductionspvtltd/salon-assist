@@ -64,6 +64,7 @@ def freelancer(f: Freelancer) -> dict:
         "id": f.id,
         "name": f.name,
         "role": f.role,
+        "category": f.category,
         "gender": f.gender,
         "rating": f.rating,
         "price": min((money(s.price) for s in f.services), default=0),

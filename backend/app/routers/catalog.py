@@ -133,12 +133,19 @@ def add_review(vendor_id: int, body: ReviewIn, user: User = Depends(current_user
 
 @router.get("/freelancers")
 def list_freelancers(
-    q: str = "", place: str = "", gender: str = "", max_price: float | None = None, sort: str = "", db: Session = Depends(get_db)
+    q: str = "", category: str = "", place: str = "", gender: str = "", max_price: float | None = None, sort: str = "",
+    db: Session = Depends(get_db),
 ):
     items = [freelancer(f) for f in db.scalars(select(Freelancer).options(selectinload(Freelancer.services)))]
+    if category:
+        items = [f for f in items if (f["category"] or "").lower() == category.lower()]
     ql = q.strip().lower()
     if ql:
-        items = [f for f in items if ql in f["name"].lower() or ql in f["role"].lower() or any(ql in s["name"].lower() for s in f["services"])]
+        items = [
+            f for f in items
+            if ql in f["name"].lower() or ql in f["role"].lower() or ql in (f["category"] or "").lower()
+            or any(ql in s["name"].lower() for s in f["services"])
+        ]
     if place:
         items = [f for f in items if f["service_place"].lower() == place.lower()]
     if gender:

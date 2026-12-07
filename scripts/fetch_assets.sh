@@ -8,12 +8,13 @@ cd "$(dirname "$0")/.."
 IMG_DIR=frontend/public/images
 FONT_DIR=frontend/public/fonts
 mkdir -p "$IMG_DIR" "$FONT_DIR"
+: > "$IMG_DIR/MISSING.txt"
 
 # Photos (Unsplash license: free to use, no attribution required).
 while read -r id; do
   [ -z "$id" ] && continue
   out="$IMG_DIR/$id.jpg"
-  [ -s "$out" ] && continue
+  if [ -s "$out" ]; then continue; fi
   if curl -fsSL --retry 3 "https://images.unsplash.com/$id?auto=format&fit=crop&q=75&w=1400&fm=jpg" -o "$out"; then
     echo "downloaded $out"
   else

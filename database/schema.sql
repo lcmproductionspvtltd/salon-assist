@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS freelancers (
     id              SERIAL PRIMARY KEY,
     name            VARCHAR(120) NOT NULL,
     role            VARCHAR(120) NOT NULL,
+    category        VARCHAR(60),                         -- Hair Styling | Home Services | Auto Repair ...
     gender          VARCHAR(16)  NOT NULL,
     rating          DOUBLE PRECISION NOT NULL DEFAULT 5,
     service_place   VARCHAR(20)  NOT NULL,               -- Offline in | Offline Out | Online
@@ -94,6 +95,7 @@ CREATE TABLE IF NOT EXISTS freelancers (
     payment_options VARCHAR(160) NOT NULL,
     bio             TEXT         NOT NULL
 );
+CREATE INDEX IF NOT EXISTS ix_freelancers_category ON freelancers (category);
 
 CREATE TABLE IF NOT EXISTS freelancer_services (
     id               SERIAL PRIMARY KEY,

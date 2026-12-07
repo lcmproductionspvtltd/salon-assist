@@ -99,7 +99,7 @@ export function AppProvider({ children }) {
           saved ? next.add(`${type}:${id}`) : next.delete(`${type}:${id}`);
           return next;
         });
-        const label = { vendor: 'favorite salons', product: 'wishlist', freelancer: 'favorites' }[type];
+        const label = { vendor: 'favorites', product: 'wishlist', freelancer: 'favorites' }[type];
         showToast(saved ? `Added to your ${label}` : `Removed from ${label}`);
       } catch (e) {
         showToast(e.message);

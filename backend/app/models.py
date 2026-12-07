@@ -117,6 +117,8 @@ class Freelancer(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120))
     role: Mapped[str] = mapped_column(String(120))
+    # Hair Styling | Home Services | Auto Repair | ... (any service trade)
+    category: Mapped[str | None] = mapped_column(String(60), index=True)
     gender: Mapped[str] = mapped_column(String(16))
     rating: Mapped[float] = mapped_column(Float, default=5)
     service_place: Mapped[str] = mapped_column(String(20))  # Offline in | Offline Out | Online

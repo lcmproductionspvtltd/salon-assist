@@ -42,7 +42,8 @@ function resolveSpotlights(vendors, masters) {
       pool = inCategory.filter((v) => !spot.name || spot.name.test(v.name)).sort((a, b) => quality(b) - quality(a));
     } else {
       pool = (masters || []).filter((m) => spot.role.test(m.role)).sort((a, b) => b.rating - a.rating);
-      count = masters ? pool.length : null;
+      const inTrade = spot.category ? (masters || []).filter((m) => m.category === spot.category) : pool;
+      count = masters ? inTrade.length : null;
     }
     // Prefer a provider not already featured by an earlier spotlight.
     const provider = pool.find((p) => !used.has(`${spot.kind}:${p.id}`)) || pool[0] || null;
@@ -168,7 +169,7 @@ function TrustRow({ vendors, masters }) {
           {avg && <span className="text-xs font-black text-white">{avg} avg</span>}
         </div>
         <p className="text-xs font-semibold text-white/70">
-          {ready ? `${vendors.length} verified salons · ${masters.length} independent pros` : 'Verified salons & independent pros'}
+          {ready ? `${vendors.length} verified businesses · ${masters.length} independent masters` : 'Verified businesses & independent masters'}
         </p>
       </div>
     </div>
@@ -387,8 +388,8 @@ export default function Hero({ vendors, masters }) {
           </h1>
 
           <p className="text-white/80 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
-            Salons and beauty experts first, plus spa, nails, car care, home cleaning and pet grooming. Compare verified
-            providers and book in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
+            Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians,
+            mechanics and more. Book any appointment in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
           </p>
 
           <ServiceChips spotlights={all} onGo={navigate} />
@@ -414,8 +415,8 @@ export default function Hero({ vendors, masters }) {
           <div className={field}>
             <div className={bubble}><Search className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
             <div className="w-full">
-              <label className={label}>Service or Salon</label>
-              <input value={form.q} onChange={set('q')} placeholder="Haircut, Spa, Car wash..." className={input} />
+              <label className={label}>Service or Business</label>
+              <input value={form.q} onChange={set('q')} placeholder="Haircut, Plumber, Car service..." className={input} />
             </div>
           </div>
           <div className={field}>

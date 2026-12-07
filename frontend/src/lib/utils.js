@@ -1,10 +1,20 @@
+// Home-page service tiles, salon & beauty first. `to` is where each tile leads:
+// salon-type services list businesses, trades list independent masters.
 export const CATEGORIES = [
-  { name: 'Hair Styling', icon: 'Scissors', bgGradient: 'bg-gradient-to-br from-rose-500 via-pink-600 to-red-600', glowColor: 'shadow-rose-500/50', borderColor: 'border-rose-300/60' },
-  { name: 'Spa & Massage', icon: 'Flower2', bgGradient: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600', glowColor: 'shadow-emerald-500/50', borderColor: 'border-emerald-300/60' },
-  { name: 'Car Care', icon: 'Car', bgGradient: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600', glowColor: 'shadow-amber-500/50', borderColor: 'border-amber-300/60' },
-  { name: 'Nails & Beauty', icon: 'Sparkles', bgGradient: 'bg-gradient-to-br from-purple-500 via-fuchsia-600 to-pink-600', glowColor: 'shadow-purple-500/50', borderColor: 'border-purple-300/60' },
-  { name: 'Home Cleaning', icon: 'Home', bgGradient: 'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600', glowColor: 'shadow-blue-500/50', borderColor: 'border-blue-300/60' },
-  { name: 'Pet Grooming', icon: 'Heart', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/50', borderColor: 'border-pink-300/60' },
+  { name: 'Hair Styling', icon: 'Scissors', to: '/salons?q=Hair%20Styling', bgGradient: 'bg-gradient-to-br from-rose-500 via-pink-600 to-red-600', glowColor: 'shadow-rose-500/50', borderColor: 'border-rose-300/60' },
+  { name: 'Nails & Beauty', icon: 'Sparkles', to: '/salons?q=Nails%20%26%20Beauty', bgGradient: 'bg-gradient-to-br from-purple-500 via-fuchsia-600 to-pink-600', glowColor: 'shadow-purple-500/50', borderColor: 'border-purple-300/60' },
+  { name: 'Spa & Massage', icon: 'Flower2', to: '/salons?q=Spa%20%26%20Massage', bgGradient: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600', glowColor: 'shadow-emerald-500/50', borderColor: 'border-emerald-300/60' },
+  { name: 'Car Care & Repair', icon: 'Car', to: '/salons?q=Car%20Care', bgGradient: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600', glowColor: 'shadow-amber-500/50', borderColor: 'border-amber-300/60' },
+  { name: 'Home Services', icon: 'Wrench', to: '/masters?category=Home%20Services', bgGradient: 'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600', glowColor: 'shadow-blue-500/50', borderColor: 'border-blue-300/60' },
+  { name: 'Pet Grooming', icon: 'PawPrint', to: '/salons?q=Pet%20Grooming', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/50', borderColor: 'border-pink-300/60' },
+];
+
+// Trades a master (independent freelancer) can belong to.
+export const MASTER_CATEGORIES = [
+  { value: '', label: 'All masters' },
+  { value: 'Hair Styling', label: 'Hair & Beauty' },
+  { value: 'Home Services', label: 'Home Services' },
+  { value: 'Auto Repair', label: 'Auto Repair' },
 ];
 
 // Hero spotlights: the rotating headline word, the provider card shown beside it
@@ -17,13 +27,17 @@ export const HERO_SPOTLIGHTS = [
   { word: 'Nail Artists', kind: 'vendor', category: 'Nails & Beauty', name: /nail/i, chip: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
   { word: 'Barbers', kind: 'master', role: /barber/i },
   { word: 'Car Detailers', kind: 'vendor', category: 'Car Care', chip: 'Car Care', to: '/salons?q=Car%20Care' },
-  { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, chip: 'Cleaning', to: '/masters?q=clean' },
-  { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pets', to: '/salons?q=Pet' },
+  { word: 'Mechanics', kind: 'master', role: /mechanic/i, category: 'Auto Repair' },
+  { word: 'Plumbers', kind: 'master', role: /plumb/i, category: 'Home Services', chip: 'Home Pros', to: '/masters?category=Home%20Services' },
+  { word: 'Electricians', kind: 'master', role: /electric/i, category: 'Home Services' },
+  { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, category: 'Home Services' },
+  { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pets', to: '/salons?q=Pet%20Grooming' },
 ];
 
 export const PRODUCT_CATEGORIES = ['all', 'Hair Care', 'Skincare', 'Styling Tools', 'Nails'];
 
-export const SERVICE_CATEGORIES = ['Hair Styling', 'Spa & Massage', 'Skincare', 'Nails & Beauty', 'Car Care'];
+// Categories a business can file its services under (partner dashboard).
+export const SERVICE_CATEGORIES = ['Hair Styling', 'Nails & Beauty', 'Skincare', 'Spa & Massage', 'Car Care', 'Home Services', 'Pet Grooming', 'Wellness', 'General'];
 
 /** YYYY-MM-DD in the visitor's own timezone (toISOString would give UTC). */
 export function todayISO() {

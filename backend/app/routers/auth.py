@@ -22,8 +22,21 @@ DEFAULT_HOURS = {d: "09:00 AM - 09:00 PM" for d in ["Monday", "Tuesday", "Wednes
 TYPE_IMAGES = {
     "Salon": "/images/photo-1560066984-138dadb4c035.jpg",
     "Spa": "/images/photo-1540555700478-4be289fbecef.jpg",
-    "Automotive": "/images/auto-detailing.svg",
     "Nails": "/images/photo-1604654894610-df63bc536371.jpg",
+    "Automotive": "/images/photo-1487754180451-c456f719a1fc.jpg",
+    "Home Services": "/images/photo-1621905251189-08b45d6a269e.jpg",
+    "Pet Grooming": "/images/photo-1516734212186-a967f81ad0d7.jpg",
+    "Other": "/images/photo-1521590832167-7bcbfaa6381f.jpg",
+}
+# First service a new business gets, in its own category, so it is bookable right away.
+TYPE_STARTER_SERVICE = {
+    "Salon": ("Consultation & Style Advice", "Hair Styling"),
+    "Spa": ("Wellness Consultation", "Spa & Massage"),
+    "Nails": ("Nail Consultation", "Nails & Beauty"),
+    "Automotive": ("Vehicle Inspection", "Car Care"),
+    "Home Services": ("Site Visit & Quote", "Home Services"),
+    "Pet Grooming": ("Pet Grooming Consultation", "Pet Grooming"),
+    "Other": ("Consultation", "General"),
 }
 
 
@@ -134,11 +147,12 @@ def register_business(body: BusinessRegisterIn, db: Session = Depends(get_db)):
         city=body.city.strip(),
         pincode=body.pincode,
     )
-    image = body.photo_url or TYPE_IMAGES.get(body.business_type, TYPE_IMAGES["Salon"])
+    business_type = body.business_type if body.business_type in TYPE_IMAGES else "Other"
+    image = body.photo_url or TYPE_IMAGES[business_type]
     vendor = Vendor(
         owner=user,
         name=body.business_name.strip(),
-        type=body.business_type,
+        type=business_type,
         address=f"{body.pincode + ', ' if body.pincode else ''}{body.city.strip()}",
         city=body.city.strip(),
         image=image,
@@ -148,7 +162,9 @@ def register_business(body: BusinessRegisterIn, db: Session = Depends(get_db)):
         socials={"instagram": "https://instagram.com", "facebook": "https://facebook.com", "twitter": "https://twitter.com"},
     )
     vendor.team.append(Staff(name=body.business_name.strip().split()[0] + " Team", role="Owner", image=image, categories=[]))
-    vendor.services.append(Service(name="Consultation", category="Hair Styling", duration_minutes=30, price=50))
+    starter_name, starter_category = TYPE_STARTER_SERVICE[business_type]
+    vendor.team[0].categories = [starter_category]
+    vendor.services.append(Service(name=starter_name, category=starter_category, duration_minutes=30, price=50))
     db.add_all([user, vendor])
     db.commit()
     db.refresh(user)

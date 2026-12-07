@@ -46,7 +46,7 @@ export default function VendorPortal() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
         <div className="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-10 rounded-3xl shadow-xl space-y-4 text-center">
           <span className="px-3 py-1 rounded-full bg-brand-500/30 text-brand-300 text-xs font-bold uppercase tracking-wider">Vendor Control Center</span>
-          <h1 className="text-3xl font-extrabold">Grow your salon with Salon Assist</h1>
+          <h1 className="text-3xl font-extrabold">Grow your business with Salon Assist</h1>
           <p className="text-gray-400 text-sm">Sign in with a partner account to manage services, bookings and revenue. Demo: partner@luxeglow.com / partner123</p>
           <Link to="/login?role=business" className="inline-block px-6 py-3 bg-brand-500 hover:bg-brand-600 font-bold text-sm rounded-xl shadow-lg transition">Partner Sign In / Register</Link>
         </div>

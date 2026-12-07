@@ -2,7 +2,7 @@ import { Search, SlidersHorizontal, X } from '../icons';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from '../router';
 import { api } from '../api/client';
-import { EmptyState, SkeletonCards, VendorCard } from '../components/Cards';
+import { EmptyState, MasterCard, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';
 
 export function DirectoryHeader({ title, subtitle, value, onChange, placeholder, onFilters }) {
@@ -46,6 +46,7 @@ export default function Vendors() {
   const { filters, setFilterOpen, showToast } = useApp();
   const [query, setQuery] = useState(params.get('q') || '');
   const [list, setList] = useState(null);
+  const [masters, setMasters] = useState([]);
   const q = useDebounced(query);
   const location = params.get('location') || '';
   const date = params.get('date') || '';
@@ -63,6 +64,18 @@ export default function Vendors() {
     return () => { alive = false; };
   }, [q, location, date, time, filters.sort, filters.maxPrice, showToast]);
 
+  // One search box for everything: matching independent masters are shown too
+  // (e.g. "plumber" finds no salon, but finds Ravi the plumber).
+  useEffect(() => {
+    let alive = true;
+    if (!q.trim()) {
+      setMasters([]);
+      return undefined;
+    }
+    api.get('/api/freelancers', { q }).then((rows) => alive && setMasters(rows)).catch(() => alive && setMasters([]));
+    return () => { alive = false; };
+  }, [q]);
+
   const updateQuery = (value) => {
     setQuery(value);
     const next = new URLSearchParams(params);
@@ -75,11 +88,11 @@ export default function Vendors() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
       <DirectoryHeader
-        title="Salons & Service Directory"
-        subtitle="Browse verified vendors, compare prices, and book instantly."
+        title="Salons & Service Businesses"
+        subtitle="Salons, spas, studios, garages and more: compare prices and book instantly."
         value={query}
         onChange={updateQuery}
-        placeholder="Search salon name..."
+        placeholder="Search salons, services, businesses..."
         onFilters={() => setFilterOpen(true)}
       />
 
@@ -97,12 +110,27 @@ export default function Vendors() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {!list && <SkeletonCards />}
         {list && list.length === 0 && (
-          <EmptyState text="No salons match your search yet.">
-            <Link to="/masters" className="inline-block text-xs font-bold text-brand-600 hover:underline">Try our independent masters instead →</Link>
+          <EmptyState text={masters.length ? 'No businesses match, but independent masters below do.' : 'No businesses match your search yet.'}>
+            <Link to="/masters" className="inline-block text-xs font-bold text-brand-600 hover:underline">Browse all independent masters →</Link>
           </EmptyState>
         )}
         {list && list.map((v) => <VendorCard key={v.id} v={v} />)}
       </div>
+
+      {masters.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Independent masters for “{q}”</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Freelance pros who come to you or work online. Book them directly.</p>
+            </div>
+            <Link to={`/masters?q=${encodeURIComponent(q)}`} className="shrink-0 text-xs font-bold text-brand-600 hover:underline">See all →</Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {masters.slice(0, 4).map((m) => <MasterCard key={m.id} m={m} />)}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
