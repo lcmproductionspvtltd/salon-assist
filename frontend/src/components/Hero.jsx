@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { ArrowRight, Calendar, Clock, MapPin, Search, Sparkles, Star, Zap } from '../icons';
-import { HERO_SPOTLIGHTS, SERVICE_CATEGORIES, todayISO } from '../lib/utils';
+import { HERO_SPOTLIGHTS, SERVICE_CATEGORIES, placeLabel, todayISO } from '../lib/utils';
 import { useNavigate } from '../router';
 
 // Self-hosted photos (see scripts/fetch_assets.sh).
@@ -97,71 +97,50 @@ function useSpotlightBooking(spot) {
 /* ------------------------------------------------------------------ pieces */
 
 /**
- * Background scenes: one per kind of business we list (salon first). All photos
- * are served from /images, so nothing loads from outside the app.
+ * Background photo for each featured trade, so the scene always matches the
+ * word in the headline and the provider card. All photos are served locally.
  */
-const HERO_SCENES = [
-  { label: 'Salons & barbers', src: HERO_BG, position: '65% center' },
-  { label: 'Spa & massage', src: '/images/photo-1540555700478-4be289fbecef.jpg', position: '70% center' },
-  { label: 'Car care & repair', src: '/images/photo-1487754180451-c456f719a1fc.jpg', position: '70% center' },
-  { label: 'Home services', src: '/images/photo-1621905251189-08b45d6a269e.jpg', position: '70% center' },
-  { label: 'Pet grooming', src: '/images/photo-1516734212186-a967f81ad0d7.jpg', position: '70% center' },
-  { label: 'Nails & beauty', src: '/images/photo-1604654894610-df63bc536371.jpg', position: 'center 35%' },
-];
-const SCENE_MS = 6500;
+const SCENE_FOR = {
+  'Hair Stylists': HERO_BG,
+  'Makeup Artists': '/images/photo-1560066984-138dadb4c035.jpg',
+  'Spa Therapists': '/images/photo-1540555700478-4be289fbecef.jpg',
+  'Nail Artists': '/images/photo-1604654894610-df63bc536371.jpg',
+  Barbers: '/images/photo-1521590832167-7bcbfaa6381f.jpg',
+  'Car Detailers': '/images/photo-1487754180451-c456f719a1fc.jpg',
+  Mechanics: '/images/photo-1619642751034-765dfdf7c58e.jpg',
+  Plumbers: '/images/photo-1585704032915-c3400ca199e7.jpg',
+  Electricians: '/images/photo-1621905251189-08b45d6a269e.jpg',
+  'Home Cleaners': '/images/photo-1581578731548-c64695cc6952.jpg',
+  'Pet Groomers': '/images/photo-1516734212186-a967f81ad0d7.jpg',
+};
 
-function useScene() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    // Respect "reduce motion": keep the salon scene still.
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % HERO_SCENES.length);
-    }, SCENE_MS);
-    return () => clearInterval(id);
-  }, []);
-  return index;
-}
-
-function HeroBackground() {
-  const active = useScene();
-  // Only mount a scene once it's needed, so the first paint loads one photo.
-  const [seen, setSeen] = useState(() => new Set([0, 1]));
-  useEffect(() => {
-    setSeen((prev) => (prev.has(active + 1) ? prev : new Set([...prev, active, (active + 1) % HERO_SCENES.length])));
-  }, [active]);
+function HeroBackground({ word }) {
+  const src = SCENE_FOR[word] || HERO_BG;
+  // Keep every photo shown so far mounted, so going back to one is an instant cross-fade.
+  const [shown, setShown] = useState([HERO_BG]);
+  useEffect(() => setShown((list) => (list.includes(src) ? list : [...list, src])), [src]);
 
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-slate-950">
-      {HERO_SCENES.map((scene, i) => seen.has(i) && (
+      {shown.map((url) => (
         <img
-          key={scene.src}
-          src={scene.src}
-          onError={i === 0 ? (e) => { if (!e.currentTarget.src.endsWith(HERO_BG_FALLBACK)) e.currentTarget.src = HERO_BG_FALLBACK; } : undefined}
+          key={url}
+          src={url}
+          onError={url === HERO_BG ? (e) => { if (!e.currentTarget.src.endsWith(HERO_BG_FALLBACK)) e.currentTarget.src = HERO_BG_FALLBACK; } : undefined}
           alt=""
-          fetchpriority={i === 0 ? 'high' : 'low'}
+          fetchpriority={url === HERO_BG ? 'high' : 'low'}
           decoding="async"
-          style={{ objectPosition: scene.position, opacity: i === active ? 1 : 0, transition: 'opacity 1600ms ease-in-out' }}
-          className={`absolute inset-0 w-full h-full object-cover ${i === active ? 'hero-kenburns' : ''}`}
+          style={{ opacity: url === src ? 1 : 0, transition: 'opacity 1200ms ease-in-out' }}
+          className={`absolute inset-0 w-full h-full object-cover object-[65%_center] ${url === src ? 'hero-kenburns' : ''}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950/40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-transparent" />
+      {/* Deeper base so the search bar reads as resting on the hero's edge */}
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-slate-950/80 to-transparent" />
       <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-600/30 blur-3xl animate-glow" />
       <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
       <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
-
-      {/* Which business the background is showing, with progress dots */}
-      <div className="hidden lg:flex absolute bottom-24 right-10 items-center gap-3 px-4 py-2 rounded-full bg-black/30 backdrop-blur-md border border-white/15">
-        <span key={active} className="text-[11px] font-black uppercase tracking-widest text-white/90 slider-text-animate">
-          {HERO_SCENES[active].label}
-        </span>
-        <span className="flex items-center gap-1.5">
-          {HERO_SCENES.map((scene, i) => (
-            <span key={scene.src} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}`} />
-          ))}
-        </span>
-      </div>
     </div>
   );
 }
@@ -267,7 +246,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
 
   return (
     <div
-      className="hidden lg:block lg:col-span-5 relative h-[460px]"
+      className="hidden lg:block lg:col-span-5 relative h-[480px] w-full max-w-[470px] ml-auto"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -276,7 +255,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
       ) : (
         <div key={`${spot.word}-${p.id}`} className="absolute inset-0 slider-text-animate">
           {/* Rating badge */}
-          <div className="absolute left-0 top-14 z-20 flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 px-4 py-3 shadow-2xl animate-float-delayed">
+          <div className="absolute -left-2 top-16 z-20 flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 px-4 py-3 shadow-2xl animate-float-delayed">
             <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 flex items-center justify-center">
               <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
             </div>
@@ -320,7 +299,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
               <div className="min-w-0">
                 <p className="text-base font-extrabold text-white truncate">{p.name}</p>
                 <p className="text-xs font-semibold text-white/60 flex items-center gap-1 truncate">
-                  <MapPin className="w-3.5 h-3.5 shrink-0" /> {isVendor ? p.address : `${p.role} · ${p.service_place}`}
+                  <MapPin className="w-3.5 h-3.5 shrink-0" /> {isVendor ? p.address : `${p.role} · ${placeLabel(p.service_place)}`}
                 </p>
               </div>
               <div className="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-widest text-white/50">
@@ -336,13 +315,14 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
             <button
               type="button"
               onClick={() => onBook(spot, booking)}
-              className="absolute left-6 bottom-0 z-20 w-64 flex items-center gap-3 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-2xl text-left animate-float-delayed [animation-delay:2.4s] hover:scale-[1.02] transition"
+              className="absolute -left-2 bottom-4 z-20 w-72 flex items-center gap-3 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-2xl text-left animate-float-delayed [animation-delay:2.4s] hover:scale-[1.02] transition"
             >
-              <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-full bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center shrink-0">
                 <Calendar className="w-5 h-5 text-emerald-500" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-black text-gray-900 dark:text-white truncate">Next free · {booking.day} {booking.times[0]}</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Next free slot</p>
+                <p className="text-sm font-black text-gray-900 dark:text-white whitespace-nowrap">{booking.day}, {booking.times[0]}</p>
                 <p className="text-[11px] font-semibold text-gray-500 truncate">{booking.service?.name} · AED {booking.service?.price}</p>
               </div>
               <ArrowRight className="w-4 h-4 text-brand-600 shrink-0" />
@@ -353,7 +333,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
 
       {/* Spotlight dots */}
       {spotlights.length > 1 && (
-        <div className="absolute right-0 -bottom-6 w-[340px] flex items-center justify-center gap-1.5" aria-label="Featured services">
+        <div className="absolute right-0 -bottom-2 w-[340px] flex items-center justify-center gap-1.5" aria-label="Featured services">
           {spotlights.map((s, i) => (
             <button
               key={s.word}
@@ -436,8 +416,8 @@ export default function Hero({ vendors, masters }) {
 
   return (
     <div className="relative">
-      <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] pt-32 sm:pt-44 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-10 shadow-2xl shadow-slate-900/20">
-        <HeroBackground />
+      <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] pt-32 sm:pt-44 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-10 shadow-2xl shadow-slate-900/20">
+        <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-7 text-left">

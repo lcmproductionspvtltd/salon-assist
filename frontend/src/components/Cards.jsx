@@ -1,3 +1,4 @@
+import { placeLabel } from '../lib/utils';
 import { ArrowRight, Heart, MapPin, ShoppingBag, Sparkles, Star, Zap } from '../icons';
 import { useNavigate } from '../router';
 import { useApp } from '../context/AppContext';
@@ -189,7 +190,7 @@ export function MasterCard({ m, slider = false }) {
           </div>
           <div>
             <span className="text-[9px] text-gray-400 uppercase font-bold block">Service place</span>
-            <span className="text-xs font-extrabold text-gray-900 dark:text-white">{m.service_place}</span>
+            <span className="text-xs font-extrabold text-gray-900 dark:text-white">{placeLabel(m.service_place)}</span>
           </div>
         </div>
       </div>

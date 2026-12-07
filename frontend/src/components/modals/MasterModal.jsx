@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from '../../router';
 import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';
-import { todayISO } from '../../lib/utils';
+import { todayISO, placeLabel } from '../../lib/utils';
 import Modal from './Modal';
 import SlotPicker from './SlotPicker';
 
@@ -81,7 +81,7 @@ export default function MasterModal() {
             <div>
               <span className="px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 text-[10px] font-bold uppercase tracking-wider">Independent Freelancer</span>
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">{m.name}</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400">{m.role} · {m.service_place}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{m.role} · {placeLabel(m.service_place)}</p>
             </div>
           </div>
           <div className="space-y-3 pt-2 text-sm text-gray-600 dark:text-gray-300">

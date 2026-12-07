@@ -141,3 +141,12 @@ export function printReceipt(rec) {
     setTimeout(() => frame.remove(), 1000);
   }, 250);
 }
+
+/** Human wording for a master's service place ("Offline Out" -> "Comes to you"). */
+export function placeLabel(place) {
+  const key = String(place || '').toLowerCase();
+  if (key === 'offline out') return 'Comes to you';
+  if (key === 'offline in') return 'At their studio';
+  if (key === 'online') return 'Online';
+  return place || '';
+}
