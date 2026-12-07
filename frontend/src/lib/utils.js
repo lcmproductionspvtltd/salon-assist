@@ -17,8 +17,8 @@ export const HERO_SPOTLIGHTS = [
   { word: 'Nail Artists', kind: 'vendor', category: 'Nails & Beauty', name: /nail/i, chip: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
   { word: 'Barbers', kind: 'master', role: /barber/i },
   { word: 'Car Detailers', kind: 'vendor', category: 'Car Care', chip: 'Car Care', to: '/salons?q=Car%20Care' },
-  { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, chip: 'Home Cleaning', to: '/masters?q=clean' },
-  { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pet Grooming', to: '/salons?q=Pet' },
+  { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, chip: 'Cleaning', to: '/masters?q=clean' },
+  { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pets', to: '/salons?q=Pet' },
 ];
 
 export const PRODUCT_CATEGORIES = ['all', 'Hair Care', 'Skincare', 'Styling Tools', 'Nails'];

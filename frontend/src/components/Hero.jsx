@@ -126,7 +126,7 @@ function ServiceChips({ spotlights, onGo }) {
             disabled={soon}
             onClick={() => onGo(s.to)}
             title={soon ? 'Providers joining soon' : `${s.count ?? ''} providers`}
-            className={`inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
+            className={`inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
               s.primary
                 ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
                 : soon
@@ -221,7 +221,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
       {!p ? (
         <div className="absolute right-0 top-8 w-[340px] h-[380px] rounded-[2rem] bg-white/10 border border-white/20 animate-pulse" />
       ) : (
-        <div key={`${spot.word}-${p.id}`} className="slider-text-animate">
+        <div key={`${spot.word}-${p.id}`} className="absolute inset-0 slider-text-animate">
           {/* Rating badge */}
           <div className="absolute left-0 top-14 z-20 flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 px-4 py-3 shadow-2xl animate-float-delayed">
             <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 flex items-center justify-center">
