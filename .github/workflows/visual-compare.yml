@@ -12,6 +12,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +31,7 @@ jobs:
         working-directory: frontend
         run: (npx vite preview --port 5173 --strictPort &) && sleep 5
       - name: Screenshot + measure
+        timeout-minutes: 12
         run: |
           npm init -y >/dev/null && npm install playwright@latest >/dev/null
           npx playwright install --with-deps chromium webkit >/dev/null

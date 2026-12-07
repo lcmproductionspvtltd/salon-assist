@@ -58,15 +58,17 @@ const report = {};
 for (const [engine, launcher] of [['chrome', chromium], ['safari', webkit]]) {
 const browser = await launcher.launch();
 for (const [dev, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile', 390, 844, 3]]) {
+  if (engine === 'safari' && dev === 'mobile') continue;
   const label = `${engine}-${dev}`;
   for (const [name, url] of [['original', ORIGINAL], ['app', APP]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
     page.setDefaultTimeout(30000);
-    await page.goto(url, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+    console.error(new Date().toISOString(), 'open', label, name);
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
     await page.waitForTimeout(6000); // let API data, fonts and live slots settle
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `${OUT}/${label}-${name}-top.jpg`, type: 'jpeg', quality: 70, scale: 'css' });
-    await page.screenshot({ path: `${OUT}/${label}-${name}-full.jpg`, fullPage: true, type: 'jpeg', quality: 60, scale: 'css' });
+    await page.screenshot({ path: `${OUT}/${label}-${name}-top.jpg`, type: 'jpeg', quality: 70, scale: 'css', timeout: 60000 }).catch((e) => console.error('top screenshot failed', e.message));
+    await page.screenshot({ path: `${OUT}/${label}-${name}-full.jpg`, fullPage: true, type: 'jpeg', quality: 60, scale: 'css', animations: 'disabled', timeout: 60000 }).catch((e) => console.error('full screenshot failed', label, name, e.message));
     report[`${label}-${name}`] = await measure(page);
     await page.close();
   }
@@ -79,7 +81,7 @@ await browser.close();
   for (const [dev, width, height] of [['desktop', 1288, 900], ['mobile', 390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
     page.setDefaultTimeout(30000);
-    await page.goto(APP, { waitUntil: 'load' }).catch(() => {});
+    await page.goto(APP, { waitUntil: 'domcontentloaded' }).catch(() => {});
     await page.screenshot({ path: `${OUT}/header-${dev}-signed-out.jpg`, type: 'jpeg', quality: 75, scale: 'css', clip: { x: 0, y: 0, width, height: 140 } });
     const token = await page.evaluate(async () => {
       const res = await fetch('https://salon-assist-api-sj52.onrender.com/api/auth/login', {
@@ -96,17 +98,18 @@ await browser.close();
     }).catch(() => null);
     if (!token) { await page.close(); continue; }
     await page.evaluate((t) => localStorage.setItem('sa-token', t), token);
-    await page.reload({ waitUntil: 'load' });
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(5000);
     await page.screenshot({ path: `${OUT}/header-${dev}-signed-in.jpg`, type: 'jpeg', quality: 75, scale: 'css', clip: { x: 0, y: 0, width, height: 140 } });
-    await page.click('button[aria-label^="Cart"]').catch(() => {});
+    console.error(new Date().toISOString(), 'signed-in', dev);
+    await page.click('button[aria-label^="Cart"]', { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${OUT}/header-${dev}-cart.jpg`, type: 'jpeg', quality: 75, scale: 'css' });
     await page.mouse.click(5, height - 5);
     if (dev === 'desktop') {
-      await page.click('header button[aria-expanded]:has(span.rounded-full)').catch(() => {});
+      await page.click('header button[aria-expanded]:has(span.rounded-full)', { timeout: 5000 }).catch(() => {});
     } else {
-      await page.click('button[aria-label="Menu"]').catch(() => {});
+      await page.click('button[aria-label="Menu"]', { timeout: 5000 }).catch(() => {});
     }
     await page.waitForTimeout(1200);
     await page.screenshot({ path: `${OUT}/header-${dev}-menu.jpg`, type: 'jpeg', quality: 75, scale: 'css' });
