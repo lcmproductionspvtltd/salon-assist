@@ -131,16 +131,9 @@ function HeroBackground({ word }) {
           fetchpriority={url === HERO_BG ? 'high' : 'low'}
           decoding="async"
           style={{ opacity: url === src ? 1 : 0, transition: 'opacity 1200ms ease-in-out' }}
-          className={`absolute inset-0 w-full h-full object-cover object-[65%_center] ${url === src ? 'hero-kenburns' : ''}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center ${url === src ? 'hero-kenburns' : ''}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/5 dark:from-slate-950/95 dark:via-slate-950/75 dark:to-slate-950/20" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-transparent dark:from-slate-950/50" />
-      {/* Deeper base so the search bar reads as resting on the hero's edge */}
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-rose-50 via-rose-50/70 to-transparent dark:from-slate-950/80 dark:via-transparent" />
-      <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-500/15 dark:bg-brand-600/30 blur-3xl animate-glow" />
-      <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-500/15 dark:bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
-      <div className="absolute inset-0 opacity-[0.25] dark:opacity-[0.06] bg-[radial-gradient(#fda4af_1px,transparent_1px)] dark:bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
     </div>
   );
 }
@@ -246,7 +239,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
 
   return (
     <div
-      className="hidden lg:block lg:col-span-5 relative h-[480px] w-full max-w-[470px] ml-auto"
+      className="hidden lg:block lg:col-span-5 xl:col-start-8 relative h-[480px] w-full max-w-[470px] ml-auto"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -444,7 +437,7 @@ export default function Hero({ vendors, masters }) {
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
+          <div className="lg:col-span-7 xl:col-span-6 space-y-5 sm:space-y-6 text-left min-w-0 rounded-[2rem] sm:rounded-[2.5rem] bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl border border-white dark:border-slate-700/60 shadow-[0_30px_80px_rgba(15,23,42,0.18)] p-5 sm:p-8 lg:p-10">
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-white/10 border border-rose-100 dark:border-white/20 backdrop-blur-md shadow-sm dark:shadow-none text-[10px] sm:text-xs font-black text-brand-700 dark:text-white/90 uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5 text-brand-500 dark:text-rose-300" /> Salons &amp; services on demand
             </div>
@@ -482,7 +475,7 @@ export default function Hero({ vendors, masters }) {
       {/* Search panel inside the hero */}
       <form
         onSubmit={(e) => { e.preventDefault(); search(); }}
-        className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/55 dark:bg-slate-900/40 backdrop-blur-2xl border border-white dark:border-white/20 shadow-[0_30px_80px_rgba(190,18,60,0.14)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.35)]"
+        className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/80 dark:bg-slate-900/70 backdrop-blur-2xl border border-white dark:border-white/20 shadow-[0_30px_80px_rgba(190,18,60,0.14)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.35)]"
       >
         {/* Who to book */}
         <div className="flex items-center justify-between gap-3 px-1.5 sm:px-2 pt-0.5 pb-2">
