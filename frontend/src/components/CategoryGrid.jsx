@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Car, Flower2, PawPrint, Scissors, Sparkles, Users, Wrench } from '../icons';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Car, Flower2, PawPrint, Scissors, Sparkles, Users, Wrench } from '../icons';
 import { CATEGORIES } from '../lib/utils';
 import { useNavigate } from '../router';
 
@@ -15,8 +15,7 @@ function countFor(cat, vendors, masters) {
   return { places, masters: pros, ready: Boolean(vendors && masters) };
 }
 
-function countLabel({ places, masters, ready }) {
-  if (!ready) return '…';
+function countLabel({ places, masters }) {
   const parts = [places ? `${places} ${places === 1 ? 'place' : 'places'}` : null, masters ? `${masters} ${masters === 1 ? 'master' : 'masters'}` : null];
   return parts.filter(Boolean).join(' · ') || 'Coming soon';
 }
@@ -30,52 +29,61 @@ function CategoryCard({ cat, count, index }) {
     <button
       type="button"
       onClick={() => !soon && navigate(cat.to)}
-      aria-label={`${cat.name}: ${countLabel(count)}`}
-      className={`group relative shrink-0 snap-start overflow-hidden rounded-[2rem] text-left w-[15.5rem] sm:w-[17rem] h-[21rem] bg-slate-900 shadow-lg hover:shadow-2xl hover:shadow-brand-500/20 hover:-translate-y-1 transition-all duration-300 ring-1 ring-black/5 dark:ring-white/10 ${soon ? 'cursor-default' : ''}`}
+      aria-label={count.ready ? `${cat.name}: ${countLabel(count)}` : cat.name}
+      className={`group relative shrink-0 snap-start overflow-hidden rounded-[2rem] text-left w-[16rem] sm:w-[18rem] h-[24rem] bg-slate-900 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-brand-500/25 hover:-translate-y-1.5 transition-all duration-500 ${soon ? 'cursor-default' : ''}`}
     >
       <img
         src={cat.image}
         alt=""
         loading={index < 4 ? 'eager' : 'lazy'}
-        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[900ms] ease-out"
       />
-      {/* One consistent treatment for every card (no per-category colours) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/5" />
-      <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-600 to-accent-600 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
+      {/* Same treatment for every card: photo stays visible, text sits on glass */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" />
+      <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10 group-hover:ring-2 group-hover:ring-brand-500/70 transition" />
 
-      <div className="relative h-full flex flex-col justify-between p-5">
-        <div className="flex items-start justify-between gap-2">
-          <span className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white transition group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-accent-600 group-hover:border-transparent">
+      {/* Top row: index + badge */}
+      <div className="absolute top-4 inset-x-4 flex items-center justify-between">
+        <span className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/20 text-[11px] font-black tracking-widest text-white/90">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        {cat.featured && (
+          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-brand-500/40">
+            Most booked
+          </span>
+        )}
+      </div>
+
+      {/* Glass info panel */}
+      <div className="absolute inset-x-3 bottom-3 rounded-[1.5rem] bg-white/10 backdrop-blur-xl border border-white/20 p-4 shadow-2xl">
+        <div className="flex items-center gap-3">
+          <span className="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
             <Icon className="w-5 h-5 stroke-[2.25]" />
           </span>
-          {cat.featured && (
-            <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-[9px] font-black uppercase tracking-widest text-white shadow-lg shadow-brand-500/30">
-              Most booked
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-black tracking-tight text-white truncate">{cat.name}</h3>
+            <p className={`text-[11px] font-bold truncate transition-opacity ${count.ready ? 'opacity-100' : 'opacity-0'} ${soon ? 'text-white/50' : 'text-white/75'}`}>
+              {count.ready ? countLabel(count) : 'Loading'}
+            </p>
+          </div>
+          {!soon && (
+            <span className="w-9 h-9 shrink-0 rounded-full bg-white text-gray-900 flex items-center justify-center transition group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-accent-600 group-hover:text-white group-hover:rotate-45">
+              <ArrowUpRight className="w-4 h-4" />
             </span>
           )}
         </div>
-
-        <div className="space-y-2">
-          <span className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${soon ? 'bg-white/10 text-white/60' : 'bg-white/90 text-gray-900'}`}>
-            {countLabel(count)}
-          </span>
-          <h3 className="text-xl font-black tracking-tight text-white">{cat.name}</h3>
-          <p className="text-xs font-semibold text-white/75 leading-snug line-clamp-2 min-h-[2rem]">{cat.blurb}</p>
-          {!soon && (
-            <span className="flex items-center gap-1.5 pt-1 text-xs font-extrabold text-rose-300 group-hover:text-white transition">
-              Explore <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </span>
-          )}
+        {/* Description slides open on hover (always shown on touch screens) */}
+        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
+          <p className="overflow-hidden text-xs font-medium text-white/80 leading-snug">
+            <span className="block pt-3">{cat.blurb}</span>
+          </p>
         </div>
       </div>
     </button>
   );
 }
 
-/**
- * Horizontal, snap-scrolling category row (salon first). Arrow buttons on
- * desktop, swipe on touch; edges fade to hint there is more to scroll.
- */
+/** Horizontal snap-scrolling category row (salon first), arrows on desktop, swipe on touch. */
 export default function CategoryGrid({ vendors, masters }) {
   const track = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -94,38 +102,30 @@ export default function CategoryGrid({ vendors, masters }) {
 
   const scrollBy = (dir) => {
     const el = track.current;
-    if (el) el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 280), behavior: 'smooth' });
+    if (el) el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 300), behavior: 'smooth' });
   };
 
-    // Uses only utility classes that already exist in the compiled stylesheet;
-  // vertical centring is an inline style so it never depends on a CSS rebuild.
-  const arrow = 'w-11 h-11 rounded-full items-center justify-center bg-white/95 dark:bg-slate-800 backdrop-blur-md border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white shadow-lg hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white transition';
-  const arrowStyle = { top: 'calc(50% - 0.5rem)', transform: 'translateY(-50%)' };
+  const arrow = 'w-12 h-12 rounded-full items-center justify-center bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-xl ring-1 ring-black/5 hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white transition';
+  const arrowStyle = { top: '50%', transform: 'translateY(-50%)' };
 
   return (
-    <div className="relative group/scroller">
-      <div className="relative">
-        <div
-          ref={track}
-          onScroll={update}
-          className="flex gap-4 sm:gap-5 overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth pb-4"
-        >
-          {CATEGORIES.map((cat, i) => (
-            <CategoryCard key={cat.name} cat={cat} index={i} count={countFor(cat, vendors, masters)} />
-          ))}
-        </div>
-        {/* Edge fades hint that the row scrolls */}
-        <div className={`pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-gray-50 dark:from-slate-950 to-transparent transition-opacity ${edges.start ? 'opacity-0' : 'opacity-100'}`} />
-        <div className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-gray-50 dark:from-slate-950 to-transparent transition-opacity ${edges.end ? 'opacity-0' : 'opacity-100'}`} />
-
-        {/* Floating arrows (desktop) */}
-        <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Previous categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute left-3 z-10 ${edges.start ? 'opacity-0 pointer-events-none' : ''}`}>
-          <ArrowLeft className="w-4 h-4" />
-        </button>
-        <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="More categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute right-3 z-10 ${edges.end ? 'opacity-0 pointer-events-none' : ''}`}>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+    <div className="relative">
+      <div
+        ref={track}
+        onScroll={update}
+        className="flex gap-4 sm:gap-5 overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth py-2"
+      >
+        {CATEGORIES.map((cat, i) => (
+          <CategoryCard key={cat.name} cat={cat} index={i} count={countFor(cat, vendors, masters)} />
+        ))}
       </div>
+
+      <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Previous categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute -left-5 z-10 ${edges.start ? 'opacity-0 pointer-events-none' : ''}`}>
+        <ArrowLeft className="w-5 h-5" />
+      </button>
+      <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="More categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute -right-5 z-10 ${edges.end ? 'opacity-0 pointer-events-none' : ''}`}>
+        <ArrowRight className="w-5 h-5" />
+      </button>
     </div>
   );
 }

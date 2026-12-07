@@ -88,3 +88,4 @@ export const LogIn = make('LogIn');
 export const Receipt = make('Receipt');
 export const Wrench = make('Wrench');
 export const PawPrint = make('PawPrint');
+export const ArrowUpRight = make('ArrowUpRight');

@@ -33,7 +33,9 @@ services:
     name: salon-assist-web
     runtime: static
     rootDir: frontend
-    buildCommand: npm install && npm run build
+    # Recompile the utility CSS from source on every deploy (build-time only; the
+    # shipped site is plain HTML/CSS/JS with no CDN or runtime dependencies).
+    buildCommand: npm install && npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/styles/tailwind.src.css -o src/styles/app.css --minify && npm run build
     staticPublishPath: dist
     routes:
       - type: rewrite

@@ -111,7 +111,6 @@ function HeroBackground() {
       <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-600/30 blur-3xl animate-glow" />
       <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
       <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
-      <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-gray-50 dark:from-slate-950 to-transparent" />
     </div>
   );
 }
@@ -371,7 +370,7 @@ export default function Hero({ vendors, masters }) {
   const input = 'w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none placeholder:text-gray-400';
 
   return (
-    <section className="relative isolate overflow-hidden pt-32 sm:pt-44 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8">
+    <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] pt-32 sm:pt-44 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 shadow-2xl shadow-slate-900/20">
       <HeroBackground />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
