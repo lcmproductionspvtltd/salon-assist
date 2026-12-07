@@ -64,17 +64,20 @@ export default function Vendors() {
     return () => { alive = false; };
   }, [q, location, date, time, filters.sort, filters.maxPrice, showToast]);
 
-  // One search box for everything: matching independent masters are shown too
-  // (e.g. "plumber" finds no salon, but finds Ravi the plumber).
+  // One search box for everything: matching independent masters are shown under
+  // the businesses ("plumber" finds AquaFix Plumbing Co. and Ravi the plumber).
+  // Category links pass ?masters=<trade> to list that whole trade.
+  const masterCategory = params.get('masters') || '';
   useEffect(() => {
     let alive = true;
-    if (!q.trim()) {
+    if (!q.trim() && !masterCategory) {
       setMasters([]);
       return undefined;
     }
-    api.get('/api/freelancers', { q }).then((rows) => alive && setMasters(rows)).catch(() => alive && setMasters([]));
+    const query = masterCategory ? { category: masterCategory } : { q };
+    api.get('/api/freelancers', query).then((rows) => alive && setMasters(rows)).catch(() => alive && setMasters([]));
     return () => { alive = false; };
-  }, [q]);
+  }, [q, masterCategory]);
 
   const updateQuery = (value) => {
     setQuery(value);
@@ -121,10 +124,10 @@ export default function Vendors() {
         <section className="space-y-4">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Independent masters for “{q}”</h2>
+              <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Independent masters for “{masterCategory || q}”</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Freelance pros who come to you or work online. Book them directly.</p>
             </div>
-            <Link to={`/masters?q=${encodeURIComponent(q)}`} className="shrink-0 text-xs font-bold text-brand-600 hover:underline">See all →</Link>
+            <Link to={masterCategory ? `/masters?category=${encodeURIComponent(masterCategory)}` : `/masters?q=${encodeURIComponent(q)}`} className="shrink-0 text-xs font-bold text-brand-600 hover:underline">See all →</Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {masters.slice(0, 4).map((m) => <MasterCard key={m.id} m={m} />)}

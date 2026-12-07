@@ -17,6 +17,10 @@ from ..services.hours import now_local, open_during
 
 router = APIRouter(prefix="/api", tags=["catalog"])
 
+# Salon & beauty is the core business: these categories get a small ranking boost.
+PRIORITY_CATEGORIES = {"Hair Styling", "Nails & Beauty", "Skincare", "Spa & Massage"}
+PRIORITY_BOOST = 0.25
+
 
 def _all_vendors(db: Session) -> list[Vendor]:
     return list(db.scalars(select(Vendor).options(selectinload(Vendor.services), selectinload(Vendor.team))))
@@ -57,6 +61,8 @@ def list_vendors(
             continue
         quality = ranking.bayesian_rating(v.rating, v.reviews_count, mean)
         score = quality + ranking.location_boost(location, v) + (relevance * 0.25 if q else 0)
+        if PRIORITY_CATEGORIES & set(card["categories"]):
+            score += PRIORITY_BOOST
         scored.append((score, card))
 
     sorters = {

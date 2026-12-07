@@ -6,6 +6,13 @@ const ICONS = { Scissors, Flower2, Car, Sparkles, Wrench, PawPrint, Users };
 
 /** Live number of businesses offering a category, or masters working in it. */
 function countFor(cat, vendors, masters) {
+  if (cat.kind === 'both') {
+    if (!vendors || !masters) return null;
+    return {
+      places: vendors.filter((v) => (v.categories || []).includes(cat.category)).length,
+      masters: masters.filter((m) => m.category === cat.masterCategory).length,
+    };
+  }
   if (cat.kind === 'vendor') {
     if (!vendors) return null;
     return vendors.filter((v) => (v.categories || []).includes(cat.category)).length;
@@ -16,6 +23,10 @@ function countFor(cat, vendors, masters) {
 
 function countLabel(cat, n) {
   if (n === null) return '…';
+  if (typeof n === 'object') {
+    const parts = [n.places && `${n.places} ${n.places === 1 ? 'place' : 'places'}`, n.masters && `${n.masters} ${n.masters === 1 ? 'master' : 'masters'}`];
+    return parts.filter(Boolean).join(' · ') || 'Coming soon';
+  }
   if (n === 0) return 'Coming soon';
   if (cat.kind === 'master') return `${n} ${n === 1 ? 'master' : 'masters'}`;
   return `${n} ${n === 1 ? 'place' : 'places'}`;
@@ -24,7 +35,7 @@ function countLabel(cat, n) {
 function Tile({ cat, count }) {
   const navigate = useNavigate();
   const Icon = ICONS[cat.icon] || Sparkles;
-  const soon = count === 0;
+  const soon = count === 0 || (count && typeof count === 'object' && !count.places && !count.masters);
 
   return (
     <button
@@ -66,7 +77,7 @@ function Tile({ cat, count }) {
           <p className={`${cat.featured ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'} font-semibold text-white/85 max-w-xs leading-snug`}>{cat.blurb}</p>
           {!soon && (
             <span className="inline-flex items-center gap-1.5 pt-1.5 text-xs font-extrabold text-white opacity-90 group-hover:opacity-100">
-              {cat.kind === 'master' ? 'Find a master' : 'Book now'}
+              {cat.kind === 'master' ? 'Find a master' : cat.kind === 'both' ? 'Book a company or master' : 'Book now'}
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
             </span>
           )}

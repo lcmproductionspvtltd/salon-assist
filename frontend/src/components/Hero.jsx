@@ -38,12 +38,14 @@ function resolveSpotlights(vendors, masters) {
     let count;
     if (spot.kind === 'vendor') {
       const inCategory = (vendors || []).filter((v) => (v.categories || []).includes(spot.category));
-      count = vendors ? inCategory.length : null;
+      const extra = spot.alsoMasters ? (masters || []).filter((m) => m.category === spot.alsoMasters).length : 0;
+      count = vendors && masters ? inCategory.length + extra : null;
       pool = inCategory.filter((v) => !spot.name || spot.name.test(v.name)).sort((a, b) => quality(b) - quality(a));
     } else {
       pool = (masters || []).filter((m) => spot.role.test(m.role)).sort((a, b) => b.rating - a.rating);
       const inTrade = spot.category ? (masters || []).filter((m) => m.category === spot.category) : pool;
-      count = masters ? inTrade.length : null;
+      const companies = spot.alsoVendors ? (vendors || []).filter((v) => (v.categories || []).includes(spot.alsoVendors)).length : 0;
+      count = vendors && masters ? inTrade.length + companies : null;
     }
     // Prefer a provider not already featured by an earlier spotlight.
     const provider = pool.find((p) => !used.has(`${spot.kind}:${p.id}`)) || pool[0] || null;

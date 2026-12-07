@@ -133,6 +133,108 @@ VENDORS = [
             ("Puppy Spa & Nail Trim", "Pet Grooming", 45, 70),
             ("De-shedding Treatment", "Pet Grooming", 60, 110),
         ],
+    ),    # ---- Service companies (not freelancers): plumbing, electrical, AC, cleaning, garage, carpentry
+    dict(
+        name="AquaFix Plumbing Co.", type="Home Services", rating=4.8, reviews_count=187, address="21 Industrial Area 3, Al Quoz",
+        image=img("photo-1585704032915-c3400ca199e7"), badge="Verified Company",
+        images=[img("photo-1585704032915-c3400ca199e7"), img("photo-1607472586893-edb57bdc0e39")],
+        hours=week("07:00 AM - 10:00 PM", "07:00 AM - 10:00 PM", "08:00 AM - 08:00 PM"),
+        team=[
+            ("Hassan Ali", "Master Plumber", "photo-1472099645785-5658abf4ff4e", "Male", ["Home Services"]),
+            ("Joseph Mendes", "Plumbing Technician", "photo-1535713875002-d1d0cf377fde", "Male", ["Home Services"]),
+            ("Vikram Rao", "Drainage Specialist", "photo-1500648767791-00dcc994a43e", "Male", ["Home Services"]),
+        ],
+        reviews=[("Fatima R.", 5, 1, "Burst pipe fixed within the hour. Clean, polite and fairly priced."),
+                 ("Tom W.", 5, 9, "Booked a 7 AM slot online, the plumber arrived on time.")],
+        services=[
+            ("Emergency Plumber Call-out", "Home Services", 60, 150),
+            ("Leak Detection & Repair", "Home Services", 90, 220),
+            ("Water Heater Installation", "Home Services", 120, 350),
+            ("Drain & Sewer Cleaning", "Home Services", 90, 240),
+        ],
+    ),
+    dict(
+        name="BrightSpark Electrical Services", type="Home Services", rating=4.7, reviews_count=142, address="8 Tech Park Road, Dubai Investments Park",
+        image=img("photo-1621905252507-b35492cc74b4"), badge="New Addition",
+        images=[img("photo-1621905252507-b35492cc74b4"), img("photo-1621905251918-48416bd8575a")],
+        hours=week("08:00 AM - 08:00 PM", "08:00 AM - 06:00 PM"),
+        team=[
+            ("Samuel Okafor", "Licensed Electrician", "photo-1507003211169-0a1dd7228f2d", "Male", ["Home Services"]),
+            ("Leena Thomas", "Electrical Engineer", "photo-1573496359142-b8d87734a5a2", "Female", ["Home Services"]),
+        ],
+        reviews=[("Ahmed K.", 5, 3, "Found the fault that two others missed. Very professional.")],
+        services=[
+            ("Electrician Visit & Fault Finding", "Home Services", 60, 130),
+            ("Rewiring (per room)", "Home Services", 180, 450),
+            ("Smart Lighting Installation", "Home Services", 90, 260),
+        ],
+    ),
+    dict(
+        name="CoolBreeze AC & Appliance Care", type="Home Services", rating=4.6, reviews_count=233, address="44 Al Khail Road, Business Bay",
+        image=img("photo-1581092160562-40aa08e78837"), badge="Same-day Service",
+        images=[img("photo-1581092160562-40aa08e78837"), img("photo-1581244277943-fe4a9c777189")],
+        hours=week("08:00 AM - 11:00 PM", "08:00 AM - 11:00 PM", "09:00 AM - 09:00 PM"),
+        team=[
+            ("Rahul Menon", "AC Technician", "photo-1535713875002-d1d0cf377fde", "Male", ["Home Services"]),
+            ("Carlos Diaz", "Appliance Technician", "photo-1472099645785-5658abf4ff4e", "Male", ["Home Services"]),
+        ],
+        reviews=[("Priya S.", 5, 2, "AC blowing cold again the same evening. Great service.")],
+        services=[
+            ("AC Technician Visit", "Home Services", 60, 120),
+            ("Split AC Deep Cleaning", "Home Services", 90, 180),
+            ("AC Gas Refill", "Home Services", 60, 220),
+            ("Refrigerator & Washer Repair", "Home Services", 90, 190),
+        ],
+    ),
+    dict(
+        name="Sparkle Home Cleaning Co.", type="Home Services", rating=4.9, reviews_count=311, address="3 Marina Walk, Dubai Marina",
+        image=img("photo-1581578731548-c64695cc6952"), badge="New Addition",
+        images=[img("photo-1581578731548-c64695cc6952")],
+        hours=week("07:00 AM - 09:00 PM", "07:00 AM - 09:00 PM", "08:00 AM - 06:00 PM"),
+        team=[
+            ("Grace Wanjiru", "Cleaning Supervisor", "photo-1544005313-94ddf0286df2", "Female", ["Home Services"]),
+            ("Maria Santos", "Home Cleaner", "photo-1524504388940-b1c1722653e1", "Female", ["Home Services"]),
+            ("Aisha Noor", "Home Cleaner", "photo-1534528741775-53994a69daeb", "Female", ["Home Services"]),
+        ],
+        reviews=[("Daniel P.", 5, 4, "Spotless apartment before our move-out inspection.")],
+        services=[
+            ("Home Deep Cleaning (2 Bedroom)", "Home Services", 240, 380),
+            ("Hourly Cleaner Booking", "Home Services", 60, 45),
+            ("Sofa & Carpet Shampoo", "Home Services", 120, 220),
+        ],
+    ),
+    dict(
+        name="Precision Auto Garage", type="Automotive", rating=4.8, reviews_count=176, address="12 Garage Street, Al Quoz Industrial",
+        image=img("photo-1530046339160-ce3e530c7d2f"), badge="Top Garage",
+        images=[img("photo-1530046339160-ce3e530c7d2f"), img("photo-1619642751034-765dfdf7c58e"), img("photo-1487754180451-c456f719a1fc")],
+        hours=week("08:00 AM - 08:00 PM", "08:00 AM - 06:00 PM"),
+        team=[
+            ("Steve Morgan", "Chief Mechanic", "photo-1472099645785-5658abf4ff4e", "Male", ["Car Care"]),
+            ("Imran Shah", "Auto Electrician", "photo-1500648767791-00dcc994a43e", "Male", ["Car Care"]),
+        ],
+        reviews=[("Nikhil J.", 5, 6, "Honest diagnosis, no upselling. Car runs perfectly.")],
+        services=[
+            ("Mechanic Inspection & Diagnostics", "Car Care", 60, 120),
+            ("Full Car Service", "Car Care", 180, 420),
+            ("Brake Pads Replacement", "Car Care", 90, 260),
+            ("Car AC Regas", "Car Care", 60, 180),
+        ],
+    ),
+    dict(
+        name="HandyPro Carpentry & Repairs", type="Home Services", rating=4.7, reviews_count=98, address="19 Workshop Lane, Ras Al Khor",
+        image=img("photo-1504148455328-c376907d081c"), badge="New Addition",
+        images=[img("photo-1504148455328-c376907d081c"), img("photo-1503387762-592deb58ef4e"), img("photo-1558618666-fcd25c85cd64")],
+        hours=week("08:00 AM - 07:00 PM", "08:00 AM - 05:00 PM"),
+        team=[
+            ("Peter Novak", "Master Carpenter", "photo-1507003211169-0a1dd7228f2d", "Male", ["Home Services"]),
+            ("Ali Rezaei", "Handyman", "photo-1535713875002-d1d0cf377fde", "Male", ["Home Services"]),
+        ],
+        reviews=[("Sara L.", 5, 5, "Built-in wardrobe fitted perfectly. Tidy workers.")],
+        services=[
+            ("Carpenter Visit", "Home Services", 60, 110),
+            ("Furniture Assembly & Repair", "Home Services", 120, 200),
+            ("Kitchen Cabinet Fitting", "Home Services", 240, 650),
+        ],
     ),
 ]
 

@@ -10,7 +10,7 @@ import UserMenu, { Avatar } from './UserMenu';
 
 const NAV = [
   { to: '/', label: 'Explore', Icon: Compass, end: true },
-  { to: '/salons', label: 'Salons', Icon: Store },
+  { to: '/salons', label: 'Businesses', Icon: Store },
   { to: '/masters', label: 'Masters', Icon: Users },
   { to: '/products', label: 'Shop', Icon: Package },
   { to: '/bookings', label: 'Bookings', Icon: CalendarCheck, badge: 'bookings' },

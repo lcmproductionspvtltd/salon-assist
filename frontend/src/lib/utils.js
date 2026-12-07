@@ -1,7 +1,8 @@
 // Home-page category bento, salon & beauty first. Each tile keeps the original
 // colour identity (gradient + glow), adds a self-hosted photo, a short "what's
 // included" line, and a live count of matching businesses or masters.
-//   kind: 'vendor' counts businesses offering `category`; 'master' counts masters in it
+//   kind: 'vendor' counts businesses offering `category`; 'master' counts masters in it;
+//         'both' counts businesses in `category` plus masters in `masterCategory`
 //   layout: Tailwind grid placement for the bento (lg: 4 columns x 3 rows)
 export const CATEGORIES = [
   {
@@ -26,8 +27,8 @@ export const CATEGORIES = [
     tint: 'from-teal-700/90 via-emerald-600/40 to-transparent', bgGradient: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600', glowColor: 'shadow-emerald-500/40', borderColor: 'border-emerald-300/60',
   },
   {
-    name: 'Car Care & Repair', icon: 'Car', to: '/salons?q=Car%20Care', kind: 'vendor', category: 'Car Care',
-    blurb: 'Detailing, servicing & mechanics',
+    name: 'Car Care & Repair', icon: 'Car', to: '/salons?q=Car%20Care&masters=Auto%20Repair', kind: 'both', category: 'Car Care', masterCategory: 'Auto Repair',
+    blurb: 'Garages, detailing & mobile mechanics',
     image: '/images/photo-1487754180451-c456f719a1fc.jpg',
     layout: 'h-52 lg:h-auto',
     tint: 'from-orange-700/90 via-amber-600/40 to-transparent', bgGradient: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600', glowColor: 'shadow-amber-500/40', borderColor: 'border-amber-300/60',
@@ -40,8 +41,8 @@ export const CATEGORIES = [
     tint: 'from-rose-700/90 via-pink-500/40 to-transparent', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/40', borderColor: 'border-pink-300/60',
   },
   {
-    name: 'Home Services', icon: 'Wrench', to: '/masters?category=Home%20Services', kind: 'master', category: 'Home Services', wide: true,
-    blurb: 'Plumbers, electricians, AC, cleaning & handymen',
+    name: 'Home Services', icon: 'Wrench', to: '/salons?q=Home%20Services&masters=Home%20Services', kind: 'both', category: 'Home Services', masterCategory: 'Home Services', wide: true,
+    blurb: 'Plumbing, electrical, AC & cleaning companies, plus freelance pros',
     image: '/images/photo-1621905251189-08b45d6a269e.jpg',
     layout: 'col-span-2 h-52 lg:h-auto',
     tint: 'from-indigo-800/90 via-blue-700/50 to-transparent', bgGradient: 'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600', glowColor: 'shadow-blue-500/40', borderColor: 'border-blue-300/60',
@@ -72,9 +73,9 @@ export const HERO_SPOTLIGHTS = [
   { word: 'Spa Therapists', kind: 'vendor', category: 'Spa & Massage', chip: 'Spa', to: '/salons?q=Spa%20%26%20Massage' },
   { word: 'Nail Artists', kind: 'vendor', category: 'Nails & Beauty', name: /nail/i, chip: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
   { word: 'Barbers', kind: 'master', role: /barber/i },
-  { word: 'Car Detailers', kind: 'vendor', category: 'Car Care', chip: 'Car Care', to: '/salons?q=Car%20Care' },
+  { word: 'Car Detailers', kind: 'vendor', category: 'Car Care', chip: 'Car Care', to: '/salons?q=Car%20Care&masters=Auto%20Repair', alsoMasters: 'Auto Repair' },
   { word: 'Mechanics', kind: 'master', role: /mechanic/i, category: 'Auto Repair' },
-  { word: 'Plumbers', kind: 'master', role: /plumb/i, category: 'Home Services', chip: 'Home Pros', to: '/masters?category=Home%20Services' },
+  { word: 'Plumbers', kind: 'master', role: /plumb/i, category: 'Home Services', chip: 'Home Services', to: '/salons?q=Home%20Services&masters=Home%20Services', alsoVendors: 'Home Services' },
   { word: 'Electricians', kind: 'master', role: /electric/i, category: 'Home Services' },
   { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, category: 'Home Services' },
   { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pets', to: '/salons?q=Pet%20Grooming' },
