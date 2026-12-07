@@ -108,7 +108,7 @@ await browser.close();
     await page.screenshot({ path: `${OUT}/header-${dev}-cart.jpg`, type: 'jpeg', quality: 75, scale: 'css' });
     await page.mouse.click(5, height - 5);
     if (dev === 'desktop') {
-      await page.click('header button[aria-expanded]:has(span.rounded-full)', { timeout: 5000 }).catch(() => {});
+      await page.click('button[aria-label="Account menu"]', { timeout: 5000 }).catch(() => {});
     } else {
       await page.click('button[aria-label="Menu"]', { timeout: 5000 }).catch(() => {});
     }

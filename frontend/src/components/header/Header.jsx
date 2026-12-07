@@ -124,6 +124,7 @@ export default function Header() {
             <div className="relative" ref={userRef}>
               <button
                 onClick={() => toggle('user')}
+                aria-label="Account menu"
                 aria-expanded={menu === 'user'}
                 className={`flex items-center gap-2 pl-1 pr-1 sm:pr-3 py-1 rounded-2xl border border-white/70 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 hover:bg-white/90 dark:hover:bg-slate-800 shadow-sm transition ${menu === 'user' ? 'ring-2 ring-brand-300' : ''}`}
               >
@@ -152,7 +153,7 @@ export default function Header() {
 
       {/* Mobile / tablet menu */}
       {mobileOpen && (
-        <div className="lg:hidden mt-2 rounded-3xl border border-gray-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl px-6 py-6 space-y-4 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+        <div className="lg:hidden mt-2 rounded-3xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-6 space-y-4 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
           {user ? (
             <div className="flex items-center gap-3 pb-4 border-b border-gray-100 dark:border-slate-800/60">
               <Avatar user={user} size="w-11 h-11" text="text-sm" />
