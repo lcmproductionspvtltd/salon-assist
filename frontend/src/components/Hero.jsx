@@ -34,7 +34,7 @@ function HeroBackground() {
       <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
       <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
       {/* Melt into the page below */}
-      <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-gray-50 dark:from-slate-950 to-transparent" />
+      <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-gray-50 dark:from-slate-950 to-transparent" />
     </div>
   );
 }
@@ -63,14 +63,14 @@ function ShowcaseCards({ onOpen }) {
         <div className="relative h-52 rounded-[1.5rem] overflow-hidden">
           <img src={CARD_PHOTO} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[10px] font-extrabold text-gray-900 shadow">
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[10px] font-extrabold text-gray-900 shadow">
             <span className="relative flex w-2 h-2">
               <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
               <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
             </span>
             Live slots open
           </span>
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/90 text-xs font-extrabold text-gray-900 shadow">
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/90 text-xs font-extrabold text-gray-900 shadow">
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> 4.9
           </span>
         </div>
@@ -133,7 +133,7 @@ export default function Hero() {
   const input = 'w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none placeholder:text-gray-400';
 
   return (
-    <section className="relative isolate overflow-hidden pt-32 sm:pt-44 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <section className="relative isolate overflow-hidden pt-32 sm:pt-44 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8">
       <HeroBackground />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
