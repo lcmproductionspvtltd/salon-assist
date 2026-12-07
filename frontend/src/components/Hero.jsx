@@ -356,7 +356,7 @@ export default function Hero({ vendors, masters }) {
   const { showToast, openBooking, openMaster } = useApp();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [form, setForm] = useState({ mode: 'business', q: '', location: '', date: todayISO(), time: 'Any Time' });
+  const [form, setForm] = useState({ mode: 'business', q: '', location: '', date: todayISO(), time: 'Any Time', place: '', open: false, rating: 0, budget: 0, sort: '' });
 
   const all = useMemo(() => resolveSpotlights(vendors, masters), [vendors, masters]);
   const loaded = Boolean(vendors && masters);
@@ -389,17 +389,26 @@ export default function Hero({ vendors, masters }) {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const search = () => {
-    const { mode, ...rest } = form;
-    if (mode === 'master') {
+    const params = new URLSearchParams();
+    const add = (key, value) => value && params.set(key, value);
+    add('q', form.q);
+    add('rating', form.rating);
+    add('max_price', form.budget);
+    add('sort', form.sort);
+    if (form.mode === 'master') {
+      add('place', form.place);
       showToast(`Finding masters for "${form.q || 'any job'}"...`);
-      navigate(form.q ? `/masters?q=${encodeURIComponent(form.q)}` : '/masters');
+      navigate(params.toString() ? `/masters?${params}` : '/masters');
       return;
     }
+    add('location', form.location);
+    add('date', form.date);
+    if (form.time !== 'Any Time') add('time', form.time);
+    if (form.open) add('open', '1');
     showToast(`Searching for "${form.q || 'All services'}" in ${form.location || 'all areas'}...`);
-    const params = new URLSearchParams();
-    Object.entries(rest).forEach(([k, v]) => v && params.set(k, v));
     navigate(`/salons?${params}`);
   };
+  const pick = (key, value) => setForm((f) => ({ ...f, [key]: f[key] === value ? (typeof value === 'boolean' ? false : typeof value === 'number' ? 0 : '') : value }));
   const tomorrow = addDays(todayISO(), 1);
   const isMaster = form.mode === 'master';
 
@@ -416,7 +425,7 @@ export default function Hero({ vendors, masters }) {
     return [...found];
   }, [vendors]);
 
-  const cell = 'group flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-gray-50/80 lg:bg-transparent dark:bg-slate-800/60 lg:dark:bg-transparent hover:bg-gray-50 dark:hover:bg-slate-800 focus-within:bg-brand-50/70 dark:focus-within:bg-slate-800 transition min-w-0 cursor-text';
+  const cell = 'group flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-gray-50 lg:bg-transparent dark:bg-slate-800/60 lg:dark:bg-transparent hover:bg-gray-50 dark:hover:bg-slate-800 focus-within:bg-brand-50/70 dark:focus-within:bg-slate-800 transition min-w-0 cursor-text';
   const bubble = 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white lg:bg-gradient-to-br lg:from-brand-50 lg:to-accent-50 dark:bg-slate-700 lg:dark:from-slate-800 lg:dark:to-slate-800 shadow-sm lg:shadow-none flex items-center justify-center shrink-0 transition group-focus-within:bg-gradient-to-br group-focus-within:from-brand-600 group-focus-within:to-accent-600';
   const icon = 'w-4 h-4 text-brand-600 transition group-focus-within:text-white';
   const label = 'block text-[10px] font-black text-gray-400 dark:text-slate-400 uppercase tracking-widest';
@@ -424,10 +433,14 @@ export default function Hero({ vendors, masters }) {
   const divider = 'hidden lg:block w-px h-10 bg-gray-100 dark:bg-slate-700 self-center';
   const quick = (on) => `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition ${on ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900' : 'bg-white dark:bg-slate-700 text-gray-600 dark:text-gray-200 border border-gray-200 dark:border-slate-600 hover:border-gray-400'}`;
   const tab = (on) => `flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold transition ${on ? 'bg-white text-gray-900 shadow-md' : 'text-white/85 hover:text-white hover:bg-white/10'}`;
+  const refine = (on) => `shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-white text-gray-900 border-white shadow' : 'border-white/25 text-white/90 hover:bg-white/10'}`;
+  const groupLabel = 'shrink-0 text-[10px] font-black uppercase tracking-widest text-white/50';
+  const sep = 'shrink-0 w-px h-5 bg-white/15';
+  const PLACES = [['Offline Out', 'Comes to you'], ['Offline in', 'At their studio'], ['Online', 'Online']];
+  const BUDGETS = [100, 200, 400];
 
   return (
-    <div className="relative px-2 sm:px-3 pt-2 sm:pt-3">
-      <section className="relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] ring-1 ring-white/10 pt-28 sm:pt-36 lg:pt-40 pb-32 sm:pb-40 px-4 sm:px-8 lg:px-12 shadow-2xl shadow-slate-900/25">
+    <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)]">
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -465,103 +478,131 @@ export default function Hero({ vendors, masters }) {
           />
         </div>
 
-      </section>
 
-      {/* Search: glass frame across the hero's bottom edge */}
-      <div className="relative z-10 -mt-24 sm:-mt-28 px-3 sm:px-8 lg:px-12">
-        <form
-          onSubmit={(e) => { e.preventDefault(); search(); }}
-          className="max-w-[1400px] mx-auto rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/15 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/30 dark:border-slate-700/60 shadow-[0_30px_80px_rgba(2,6,23,0.30)]"
-        >
-          {/* Who to book */}
-          <div className="flex items-center justify-between gap-3 px-1.5 sm:px-2 pt-0.5 pb-2">
-            <div className="flex items-center gap-1 p-1 rounded-full bg-black/20" role="tablist" aria-label="Search type">
-              <button type="button" role="tab" aria-selected={!isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'business' }))} className={tab(!isMaster)}>
-                <Store className="w-3.5 h-3.5" /> Businesses
-              </button>
-              <button type="button" role="tab" aria-selected={isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'master' }))} className={tab(isMaster)}>
-                <Users className="w-3.5 h-3.5" /> Masters
-              </button>
-            </div>
-            <p className="hidden md:block text-xs font-semibold text-white/80 truncate">
-              {isMaster ? 'Independent pros who come to you or work from their studio' : 'Salons, spas, garages and service companies with live slots'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 lg:flex lg:items-center gap-1.5 lg:gap-1 bg-white dark:bg-slate-900 rounded-[1.4rem] sm:rounded-[1.6rem] p-1.5 sm:p-2">
-            <label className={`${cell} col-span-2 lg:flex-[1.4]`}>
-              <span className={bubble}><Search className={icon} /></span>
-              <span className="w-full min-w-0">
-                <span className={label}>{isMaster ? 'What do you need done?' : 'What are you booking?'}</span>
-                <input
-                  value={form.q}
-                  onChange={set('q')}
-                  list="hero-what"
-                  placeholder={isMaster ? 'Plumber, electrician, barber' : 'Haircut, massage, car wash'}
-                  className={input}
-                />
-                <datalist id="hero-what">{(isMaster ? trades : suggestions).map((n) => <option key={n} value={n} />)}</datalist>
-              </span>
-            </label>
-
-            {isMaster ? (
-              <div className="col-span-2 lg:flex-[1.6] flex items-center gap-2 overflow-x-auto hide-scrollbar px-3 sm:px-4 py-2.5">
-                <span className={`${label} shrink-0`}>Popular</span>
-                {trades.map((t) => (
-                  <button key={t} type="button" onClick={() => setForm((f) => ({ ...f, q: t }))} className={`${quick(form.q === t)} shrink-0 !text-xs !py-1.5 !px-3`}>
-                    {t}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <>
-                <span className={divider} />
-                <label className={`${cell} col-span-2 lg:flex-1`}>
-                  <span className={bubble}><MapPin className={icon} /></span>
-                  <span className="w-full min-w-0">
-                    <span className={label}>Where</span>
-                    <input value={form.location} onChange={set('location')} list="hero-where" placeholder="Any area" className={input} />
-                    <datalist id="hero-where">{areas.map((n) => <option key={n} value={n} />)}</datalist>
-                  </span>
-                </label>
-                <span className={divider} />
-                <div className={`${cell} col-span-2 sm:col-span-1 lg:flex-[1.15]`}>
-                  <span className={bubble}><Calendar className={icon} /></span>
-                  <span className="w-full min-w-0">
-                    <span className="flex items-center gap-1.5">
-                      <span className={label}>When</span>
-                      <button type="button" onClick={() => setForm((f) => ({ ...f, date: todayISO() }))} className={quick(form.date === todayISO())}>Today</button>
-                      <button type="button" onClick={() => setForm((f) => ({ ...f, date: tomorrow }))} className={quick(form.date === tomorrow)}>Tomorrow</button>
-                    </span>
-                    <input type="date" aria-label="Date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
-                  </span>
-                </div>
-                <span className={divider} />
-                <label className={`${cell} col-span-2 sm:col-span-1 lg:flex-[0.9]`}>
-                  <span className={bubble}><Clock className={icon} /></span>
-                  <span className="w-full min-w-0">
-                    <span className={label}>Time</span>
-                    <select value={form.time} onChange={set('time')} className={`${input} cursor-pointer -ml-1 [&>option]:bg-white [&>option]:dark:bg-slate-900`}>
-                      <option value="Any Time">Any time</option>
-                      <option value="Morning (9AM - 12PM)">Morning · 9–12</option>
-                      <option value="Afternoon (12PM - 4PM)">Afternoon · 12–4</option>
-                      <option value="Evening (4PM - 9PM)">Evening · 4–9</option>
-                    </select>
-                  </span>
-                </label>
-              </>
-            )}
-
-            <button
-              type="submit"
-              className="group col-span-2 lg:ml-1 h-12 sm:h-14 px-7 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-sm sm:text-base shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              <Search className="w-5 h-5" /> {isMaster ? 'Find masters' : 'Search'}
-              <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />
+      {/* Search panel inside the hero */}
+      <form
+        onSubmit={(e) => { e.preventDefault(); search(); }}
+        className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/10 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(2,6,23,0.35)]"
+      >
+        {/* Who to book */}
+        <div className="flex items-center justify-between gap-3 px-1.5 sm:px-2 pt-0.5 pb-2">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-black/25" role="tablist" aria-label="Search type">
+            <button type="button" role="tab" aria-selected={!isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'business' }))} className={tab(!isMaster)}>
+              <Store className="w-3.5 h-3.5" /> Businesses
+            </button>
+            <button type="button" role="tab" aria-selected={isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'master' }))} className={tab(isMaster)}>
+              <Users className="w-3.5 h-3.5" /> Masters
             </button>
           </div>
-        </form>
-      </div>
-    </div>
+          <p className="hidden md:block text-xs font-semibold text-white/75 truncate">
+            {isMaster ? 'Independent pros who come to you, host you or help online' : 'Salons, spas, garages and service companies with live slots'}
+          </p>
+        </div>
+
+        {/* Main fields */}
+        <div className="grid grid-cols-2 lg:flex lg:items-center gap-1.5 lg:gap-1 bg-white dark:bg-slate-900 rounded-[1.4rem] sm:rounded-[1.6rem] p-1.5 sm:p-2">
+          <label className={`${cell} col-span-2 lg:flex-[1.4]`}>
+            <span className={bubble}><Search className={icon} /></span>
+            <span className="w-full min-w-0">
+              <span className={label}>{isMaster ? 'What do you need done?' : 'What are you booking?'}</span>
+              <input
+                value={form.q}
+                onChange={set('q')}
+                list="hero-what"
+                placeholder={isMaster ? 'Plumber, electrician, barber' : 'Haircut, massage, car wash'}
+                className={input}
+              />
+              <datalist id="hero-what">{(isMaster ? trades : suggestions).map((n) => <option key={n} value={n} />)}</datalist>
+            </span>
+          </label>
+
+          {isMaster ? (
+            <>
+              <span className={divider} />
+              <div className={`${cell} col-span-2 lg:flex-[1.6] cursor-default`}>
+                <span className={bubble}><MapPin className={icon} /></span>
+                <span className="w-full min-w-0">
+                  <span className={label}>Where should it happen?</span>
+                  <span className="flex items-center gap-1.5 mt-1 overflow-x-auto hide-scrollbar">
+                    {PLACES.map(([value, text]) => (
+                      <button key={value} type="button" onClick={() => pick('place', value)} className={`${quick(form.place === value)} shrink-0 !py-1 !px-3`}>{text}</button>
+                    ))}
+                  </span>
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className={divider} />
+              <label className={`${cell} col-span-2 lg:flex-1`}>
+                <span className={bubble}><MapPin className={icon} /></span>
+                <span className="w-full min-w-0">
+                  <span className={label}>Where</span>
+                  <input value={form.location} onChange={set('location')} list="hero-where" placeholder="Any area" className={input} />
+                  <datalist id="hero-where">{areas.map((n) => <option key={n} value={n} />)}</datalist>
+                </span>
+              </label>
+              <span className={divider} />
+              <div className={`${cell} col-span-2 sm:col-span-1 lg:flex-[1.15]`}>
+                <span className={bubble}><Calendar className={icon} /></span>
+                <span className="w-full min-w-0">
+                  <span className="flex items-center gap-1.5">
+                    <span className={label}>When</span>
+                    <button type="button" onClick={() => setForm((f) => ({ ...f, date: todayISO() }))} className={quick(form.date === todayISO())}>Today</button>
+                    <button type="button" onClick={() => setForm((f) => ({ ...f, date: tomorrow }))} className={quick(form.date === tomorrow)}>Tomorrow</button>
+                  </span>
+                  <input type="date" aria-label="Date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
+                </span>
+              </div>
+              <span className={divider} />
+              <label className={`${cell} col-span-2 sm:col-span-1 lg:flex-[0.9]`}>
+                <span className={bubble}><Clock className={icon} /></span>
+                <span className="w-full min-w-0">
+                  <span className={label}>Time</span>
+                  <select value={form.time} onChange={set('time')} className={`${input} cursor-pointer -ml-1 [&>option]:bg-white [&>option]:dark:bg-slate-900`}>
+                    <option value="Any Time">Any time</option>
+                    <option value="Morning (9AM - 12PM)">Morning · 9–12</option>
+                    <option value="Afternoon (12PM - 4PM)">Afternoon · 12–4</option>
+                    <option value="Evening (4PM - 9PM)">Evening · 4–9</option>
+                  </select>
+                </span>
+              </label>
+            </>
+          )}
+
+          <button
+            type="submit"
+            className="group col-span-2 lg:ml-1 h-12 sm:h-14 px-7 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-sm sm:text-base shadow-lg shadow-brand-500/30 hover:shadow-xl hover:shadow-brand-500/40 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <Search className="w-5 h-5" /> {isMaster ? 'Find masters' : 'Search'}
+            <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />
+          </button>
+        </div>
+
+        {/* Refine: quick filters that the results pages understand */}
+        <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar px-2 sm:px-3 pt-2.5 pb-1">
+          {!isMaster && (
+            <>
+              <button type="button" onClick={() => pick('open', true)} className={refine(form.open)}>
+                <span className={`w-2 h-2 rounded-full ${form.open ? 'bg-emerald-500' : 'bg-emerald-400'}`} /> Open now
+              </button>
+              <span className={sep} />
+            </>
+          )}
+          <button type="button" onClick={() => pick('rating', 4.5)} className={refine(form.rating === 4.5)}>
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> 4.5+ rated
+          </button>
+          <span className={sep} />
+          <span className={groupLabel}>Budget</span>
+          {BUDGETS.map((b) => (
+            <button key={b} type="button" onClick={() => pick('budget', b)} className={refine(form.budget === b)}>Up to AED {b}</button>
+          ))}
+          <span className={sep} />
+          <span className={groupLabel}>Sort</span>
+          <button type="button" onClick={() => pick('sort', 'high-review')} className={refine(form.sort === 'high-review')}>Top rated</button>
+          <button type="button" onClick={() => pick('sort', 'low-price')} className={refine(form.sort === 'low-price')}>Lowest price</button>
+        </div>
+      </form>
+    </section>
   );
 }

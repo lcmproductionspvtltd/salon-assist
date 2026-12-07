@@ -15,6 +15,8 @@ export default function Freelancers() {
   const q = useDebounced(query);
 
   const qParam = params.get('q') || '';
+  const placeParam = params.get('place') || '';
+  const minRating = Number(params.get('rating') || 0);
   useEffect(() => setQuery(qParam), [qParam]);
 
   const pickCategory = (value) => {
@@ -26,11 +28,11 @@ export default function Freelancers() {
   useEffect(() => {
     let alive = true;
     api
-      .get('/api/freelancers', { q, category, place: filters.place, gender: filters.gender, sort: filters.sort, max_price: filters.maxPrice })
-      .then((rows) => alive && setList(rows))
+      .get('/api/freelancers', { q, category, place: placeParam || filters.place, gender: filters.gender, sort: params.get('sort') || filters.sort, max_price: params.get('max_price') || filters.maxPrice })
+      .then((rows) => alive && setList(rows.filter((m) => m.rating >= minRating)))
       .catch((e) => { showToast(e.message); alive && setList([]); });
     return () => { alive = false; };
-  }, [q, category, filters, showToast]);
+  }, [q, category, filters, placeParam, minRating, params, showToast]);
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">

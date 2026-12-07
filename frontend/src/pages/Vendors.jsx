@@ -51,6 +51,11 @@ export default function Vendors() {
   const location = params.get('location') || '';
   const date = params.get('date') || '';
   const time = params.get('time') || '';
+  // Extra filters from the home search (URL wins over the saved filter panel).
+  const maxPrice = params.get('max_price') || filters.maxPrice;
+  const sort = params.get('sort') || filters.sort;
+  const openNow = params.get('open') === '1';
+  const minRating = Number(params.get('rating') || 0);
 
   useEffect(() => setQuery(params.get('q') || ''), [params]);
 
@@ -58,11 +63,11 @@ export default function Vendors() {
     let alive = true;
     setList(null);
     api
-      .get('/api/vendors', { q, location, date, time_window: time, sort: filters.sort, max_price: filters.maxPrice })
-      .then((rows) => alive && setList(rows))
+      .get('/api/vendors', { q, location, date, time_window: time, sort, max_price: maxPrice })
+      .then((rows) => alive && setList(rows.filter((v) => (!openNow || v.is_open) && v.rating >= minRating)))
       .catch((e) => { showToast(e.message); alive && setList([]); });
     return () => { alive = false; };
-  }, [q, location, date, time, filters.sort, filters.maxPrice, showToast]);
+  }, [q, location, date, time, sort, maxPrice, openNow, minRating, showToast]);
 
   // One search box for everything: matching independent masters are shown under
   // the businesses ("plumber" finds AquaFix Plumbing Co. and Ravi the plumber).
@@ -86,7 +91,7 @@ export default function Vendors() {
     setParams(next, { replace: true });
   };
 
-  const chips = [location && `Near ${location}`, date && `On ${date}`, time && time !== 'Any Time' && time].filter(Boolean);
+  const chips = [location && `Near ${location}`, date && `On ${date}`, time && time !== 'Any Time' && time, openNow && 'Open now', minRating && `${minRating}+ rating`, params.get('max_price') && `Up to AED ${params.get('max_price')}`].filter(Boolean);
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
