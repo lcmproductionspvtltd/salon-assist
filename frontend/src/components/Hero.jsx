@@ -96,21 +96,72 @@ function useSpotlightBooking(spot) {
 
 /* ------------------------------------------------------------------ pieces */
 
+/**
+ * Background scenes: one per kind of business we list (salon first). All photos
+ * are served from /images, so nothing loads from outside the app.
+ */
+const HERO_SCENES = [
+  { label: 'Salons & barbers', src: HERO_BG, position: '65% center' },
+  { label: 'Spa & massage', src: '/images/photo-1540555700478-4be289fbecef.jpg', position: '70% center' },
+  { label: 'Car care & repair', src: '/images/photo-1487754180451-c456f719a1fc.jpg', position: '70% center' },
+  { label: 'Home services', src: '/images/photo-1621905251189-08b45d6a269e.jpg', position: '70% center' },
+  { label: 'Pet grooming', src: '/images/photo-1516734212186-a967f81ad0d7.jpg', position: '70% center' },
+  { label: 'Nails & beauty', src: '/images/photo-1604654894610-df63bc536371.jpg', position: 'center 35%' },
+];
+const SCENE_MS = 6500;
+
+function useScene() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    // Respect "reduce motion": keep the salon scene still.
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % HERO_SCENES.length);
+    }, SCENE_MS);
+    return () => clearInterval(id);
+  }, []);
+  return index;
+}
+
 function HeroBackground() {
+  const active = useScene();
+  // Only mount a scene once it's needed, so the first paint loads one photo.
+  const [seen, setSeen] = useState(() => new Set([0, 1]));
+  useEffect(() => {
+    setSeen((prev) => (prev.has(active + 1) ? prev : new Set([...prev, active, (active + 1) % HERO_SCENES.length])));
+  }, [active]);
+
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-slate-950">
-      <img
-        src={HERO_BG}
-        onError={(e) => { if (!e.currentTarget.src.endsWith(HERO_BG_FALLBACK)) e.currentTarget.src = HERO_BG_FALLBACK; }}
-        alt=""
-        fetchpriority="high"
-        className="hero-kenburns absolute inset-0 w-full h-full object-cover object-[65%_center]"
-      />
+      {HERO_SCENES.map((scene, i) => seen.has(i) && (
+        <img
+          key={scene.src}
+          src={scene.src}
+          onError={i === 0 ? (e) => { if (!e.currentTarget.src.endsWith(HERO_BG_FALLBACK)) e.currentTarget.src = HERO_BG_FALLBACK; } : undefined}
+          alt=""
+          fetchpriority={i === 0 ? 'high' : 'low'}
+          decoding="async"
+          style={{ objectPosition: scene.position, opacity: i === active ? 1 : 0, transition: 'opacity 1600ms ease-in-out' }}
+          className={`absolute inset-0 w-full h-full object-cover ${i === active ? 'hero-kenburns' : ''}`}
+        />
+      ))}
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950/40" />
       <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-600/30 blur-3xl animate-glow" />
       <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
       <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
+
+      {/* Which business the background is showing, with progress dots */}
+      <div className="hidden lg:flex absolute bottom-6 right-8 items-center gap-3 px-4 py-2 rounded-full bg-black/30 backdrop-blur-md border border-white/15">
+        <span key={active} className="text-[11px] font-black uppercase tracking-widest text-white/90 slider-text-animate">
+          {HERO_SCENES[active].label}
+        </span>
+        <span className="flex items-center gap-1.5">
+          {HERO_SCENES.map((scene, i) => (
+            <span key={scene.src} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}`} />
+          ))}
+        </span>
+      </div>
     </div>
   );
 }
