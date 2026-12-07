@@ -3,7 +3,8 @@
 import { chromium, webkit } from 'playwright';
 import fs from 'node:fs';
 
-const ORIGINAL = `file://${process.cwd()}/design/original.html`;
+const ROOT = process.env.WORKDIR || process.cwd();
+const ORIGINAL = `file://${ROOT}/design/original.html`;
 const APP = 'http://localhost:5173/';
 const OUT = 'visual-out';
 fs.mkdirSync(OUT, { recursive: true });

@@ -1,5 +1,5 @@
-# Renders the original HTML and the React app side by side and uploads
-# screenshots + measurements (artifact "visual-compare").
+# Renders the original HTML and the React app side by side and publishes
+# screenshots + measurements to the "visual-results" branch.
 name: Visual compare
 on:
   workflow_dispatch:
@@ -10,32 +10,49 @@ on:
 permissions:
   contents: write
 jobs:
-  compare:
+  capture:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Browsers (Chromium + WebKit) come preinstalled in the official image.
+    container: mcr.microsoft.com/playwright:v1.49.1-noble
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - name: Wake the API
         run: for i in $(seq 1 12); do curl -sf https://salon-assist-api-sj52.onrender.com/api/health && break; sleep 10; done
-      - name: Build app
+      - name: Build and serve app
         working-directory: frontend
         env:
           VITE_API_URL: https://salon-assist-api-sj52.onrender.com
-        run: npm install && npm run build
-      - name: Serve app
-        working-directory: frontend
-        run: (npx vite preview --port 5173 --strictPort &) && sleep 5
-      - name: Screenshot + measure
-        timeout-minutes: 12
         run: |
-          npm init -y >/dev/null && npm install playwright@latest >/dev/null
-          npx playwright install --with-deps chromium webkit >/dev/null
-          node scripts/visual_compare.mjs
+          npm install --no-audit --no-fund
+          npm run build
+          (npx vite preview --port 5173 --strictPort > /tmp/preview.log 2>&1 &)
+          sleep 5
+      - name: Screenshot + measure
+        timeout-minutes: 10
+        env:
+          HOME: /root
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.49.1 >/dev/null
+          cd "$GITHUB_WORKSPACE" && NODE_PATH=/tmp/pw/node_modules node --input-type=module -e "import('/tmp/pw/node_modules/playwright/index.mjs').then(() => console.log('playwright ready'))"
+          cp scripts/visual_compare.mjs /tmp/pw/visual_compare.mjs
+          cd /tmp/pw && WORKDIR="$GITHUB_WORKSPACE" node visual_compare.mjs
+          cp -r /tmp/pw/visual-out "$GITHUB_WORKSPACE/visual-out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-out
+          path: visual-out
+
+  publish:
+    needs: capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-out
+          path: visual-out
       - name: Publish screenshots to the visual-results branch
         run: |
           cd visual-out
