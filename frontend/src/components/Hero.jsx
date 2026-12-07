@@ -114,6 +114,32 @@ const SCENE_FOR = {
   'Pet Groomers': '/images/photo-1516734212186-a967f81ad0d7.jpg',
 };
 
+/**
+ * Brightness of each photo behind the headline (measured on its left half):
+ * light photos get dark text, dark photos get white text. No overlay needed.
+ */
+const LIGHT_SCENES = new Set(['Hair Stylists', 'Spa Therapists', 'Barbers', 'Pet Groomers']);
+export const sceneTone = (word) => (LIGHT_SCENES.has(word) ? 'light' : 'dark');
+
+const TONE = {
+  light: {
+    title: 'text-gray-900 [text-shadow:0_1px_24px_rgba(255,255,255,0.9)]',
+    word: 'from-brand-600 via-rose-500 to-accent-600 drop-shadow-[0_1px_14px_rgba(255,255,255,0.85)]',
+    body: 'text-gray-800 [text-shadow:0_1px_14px_rgba(255,255,255,0.95)]',
+    mark: 'text-brand-700',
+    meta: 'text-gray-900 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]',
+    ring: 'ring-white',
+  },
+  dark: {
+    title: 'text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]',
+    word: 'from-rose-300 via-pink-300 to-fuchsia-300 drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]',
+    body: 'text-white/90 [text-shadow:0_1px_14px_rgba(0,0,0,0.7)]',
+    mark: 'text-rose-200',
+    meta: 'text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]',
+    ring: 'ring-slate-900',
+  },
+};
+
 function HeroBackground({ word }) {
   const src = SCENE_FOR[word] || HERO_BG;
   // Keep every photo shown so far mounted, so going back to one is an instant cross-fade.
@@ -170,7 +196,7 @@ function ServiceChips({ spotlights, onGo }) {
   );
 }
 
-function TrustRow({ vendors, masters }) {
+function TrustRow({ vendors, masters, tone = TONE.light }) {
   const avatars = (masters || []).slice(0, 4).map((m) => m.image);
   const ready = vendors && masters;
   const avg = ready && vendors.length ? (vendors.reduce((sum, v) => sum + v.rating, 0) / vendors.length).toFixed(1) : null;
@@ -179,7 +205,7 @@ function TrustRow({ vendors, masters }) {
       <div className="flex -space-x-3">
         {(avatars.length ? avatars : [null, null, null, null]).map((src, i) =>
           src ? (
-            <img key={src} src={src} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white dark:ring-slate-900" />
+            <img key={src} src={src} alt="" className={`w-10 h-10 rounded-full object-cover ring-2 ${tone.ring}`} />
           ) : (
             <span key={i} className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 ring-2 ring-white dark:ring-slate-900" />
           ),
@@ -190,9 +216,9 @@ function TrustRow({ vendors, masters }) {
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
           </div>
-          {avg && <span className="text-xs font-black text-gray-900 dark:text-white">{avg} avg</span>}
+          {avg && <span className={`text-xs font-black transition-colors duration-700 ${tone.meta}`}>{avg} avg</span>}
         </div>
-        <p className="text-xs font-semibold text-gray-600 dark:text-white/70">
+        <p className={`text-xs font-bold transition-colors duration-700 ${tone.meta}`}>
           {ready ? `${vendors.length} verified businesses · ${masters.length} independent masters` : 'Verified businesses & independent masters'}
         </p>
       </div>
@@ -239,7 +265,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
 
   return (
     <div
-      className="hidden lg:block lg:col-span-5 xl:col-start-8 relative h-[480px] w-full max-w-[470px] ml-auto"
+      className="hidden lg:block lg:col-span-5 relative h-[480px] w-full max-w-[470px] ml-auto"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -357,6 +383,7 @@ export default function Hero({ vendors, masters }) {
   const spotlights = useMemo(() => (loaded ? all.filter((s) => s.provider) : all), [all, loaded]);
   const index = active % Math.max(spotlights.length, 1);
   const current = spotlights[index];
+  const tone = TONE[sceneTone(current?.word)];
 
   useEffect(() => {
     if (paused || spotlights.length < 2) return undefined;
@@ -437,27 +464,27 @@ export default function Hero({ vendors, masters }) {
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 xl:col-span-6 space-y-5 sm:space-y-6 text-left min-w-0 rounded-[2rem] sm:rounded-[2.5rem] bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl border border-white dark:border-slate-700/60 shadow-[0_30px_80px_rgba(15,23,42,0.18)] p-5 sm:p-8 lg:p-10">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-white/10 border border-rose-100 dark:border-white/20 backdrop-blur-md shadow-sm dark:shadow-none text-[10px] sm:text-xs font-black text-brand-700 dark:text-white/90 uppercase tracking-[0.2em]">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 dark:bg-slate-900/80 backdrop-blur-md shadow-sm text-[10px] sm:text-xs font-black text-brand-700 dark:text-rose-200 uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5 text-brand-500 dark:text-rose-300" /> Salons &amp; services on demand
             </div>
 
-            <h1 className="text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] text-gray-900 dark:text-white">
+            <h1 className={`text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] transition-colors duration-700 ${tone.title}`}>
               Book Top <br />
-              <span key={current?.word} className="bg-gradient-to-r from-brand-600 via-rose-500 to-accent-600 dark:from-rose-300 dark:via-pink-400 dark:to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
+              <span key={current?.word} className={`bg-gradient-to-r ${tone.word} bg-clip-text text-transparent [text-shadow:none] inline-block py-1 whitespace-nowrap slider-text-animate`}>
                 {current?.word}
               </span>
               <br />
               Near You.
             </h1>
 
-            <p className="text-gray-600 dark:text-white/80 text-[15px] sm:text-base 2xl:text-lg font-medium max-w-xl leading-relaxed">
+            <p className={`text-[15px] sm:text-base 2xl:text-lg font-semibold max-w-xl leading-relaxed transition-colors duration-700 ${tone.body}`}>
               Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians,
-              mechanics and more. Book any appointment in seconds with <span className="text-brand-600 dark:text-rose-300 font-bold">live slot scheduling.</span>
+              mechanics and more. Book any appointment in seconds with <span className={`font-extrabold ${tone.mark}`}>live slot scheduling.</span>
             </p>
 
             <ServiceChips spotlights={all} onGo={navigate} />
-            <TrustRow vendors={vendors} masters={masters} />
+            <TrustRow vendors={vendors} masters={masters} tone={tone} />
           </div>
 
           <Showcase
