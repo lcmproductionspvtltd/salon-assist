@@ -12,9 +12,9 @@ export const HERO_PHRASES = ['Hair Stylists', 'Makeup Artists', 'Spa Therapists'
 
 // Quick service chips under the hero text: salon first and highlighted.
 export const HERO_SERVICES = [
-  { label: 'Salon & Hair', to: '/salons?q=Hair%20Styling', primary: true },
-  { label: 'Spa & Massage', to: '/salons?q=Spa%20%26%20Massage' },
-  { label: 'Nails & Beauty', to: '/salons?q=Nails%20%26%20Beauty' },
+  { label: 'Salons & Hair', to: '/salons?q=Hair%20Styling', primary: true },
+  { label: 'Spa', to: '/salons?q=Spa%20%26%20Massage' },
+  { label: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
   { label: 'Car Care', to: '/salons?q=Car%20Care' },
   { label: 'Home Cleaning', to: '/masters?q=clean' },
   { label: 'Pet Grooming', to: '/salons?q=Pet' },
