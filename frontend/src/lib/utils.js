@@ -1,12 +1,58 @@
-// Home-page service tiles, salon & beauty first. `to` is where each tile leads:
-// salon-type services list businesses, trades list independent masters.
+// Home-page category bento, salon & beauty first. Each tile keeps the original
+// colour identity (gradient + glow), adds a self-hosted photo, a short "what's
+// included" line, and a live count of matching businesses or masters.
+//   kind: 'vendor' counts businesses offering `category`; 'master' counts masters in it
+//   layout: Tailwind grid placement for the bento (lg: 4 columns x 3 rows)
 export const CATEGORIES = [
-  { name: 'Hair Styling', icon: 'Scissors', to: '/salons?q=Hair%20Styling', bgGradient: 'bg-gradient-to-br from-rose-500 via-pink-600 to-red-600', glowColor: 'shadow-rose-500/50', borderColor: 'border-rose-300/60' },
-  { name: 'Nails & Beauty', icon: 'Sparkles', to: '/salons?q=Nails%20%26%20Beauty', bgGradient: 'bg-gradient-to-br from-purple-500 via-fuchsia-600 to-pink-600', glowColor: 'shadow-purple-500/50', borderColor: 'border-purple-300/60' },
-  { name: 'Spa & Massage', icon: 'Flower2', to: '/salons?q=Spa%20%26%20Massage', bgGradient: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600', glowColor: 'shadow-emerald-500/50', borderColor: 'border-emerald-300/60' },
-  { name: 'Car Care & Repair', icon: 'Car', to: '/salons?q=Car%20Care', bgGradient: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600', glowColor: 'shadow-amber-500/50', borderColor: 'border-amber-300/60' },
-  { name: 'Home Services', icon: 'Wrench', to: '/masters?category=Home%20Services', bgGradient: 'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600', glowColor: 'shadow-blue-500/50', borderColor: 'border-blue-300/60' },
-  { name: 'Pet Grooming', icon: 'PawPrint', to: '/salons?q=Pet%20Grooming', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/50', borderColor: 'border-pink-300/60' },
+  {
+    name: 'Hair Styling', icon: 'Scissors', to: '/salons?q=Hair%20Styling', kind: 'vendor', category: 'Hair Styling', featured: true,
+    blurb: 'Cuts, colour, blow-dry, bridal & barbers',
+    image: '/images/photo-1562322140-8baeececf3df.jpg',
+    layout: 'col-span-2 lg:row-span-2 h-64 lg:h-auto',
+    tint: 'from-rose-600/90 via-pink-600/50 to-transparent', bgGradient: 'bg-gradient-to-br from-rose-500 via-pink-600 to-red-600', glowColor: 'shadow-rose-500/40', borderColor: 'border-rose-300/60',
+  },
+  {
+    name: 'Nails & Beauty', icon: 'Sparkles', to: '/salons?q=Nails%20%26%20Beauty', kind: 'vendor', category: 'Nails & Beauty',
+    blurb: 'Gel, extensions, brows & lashes',
+    image: '/images/photo-1604654894610-df63bc536371.jpg',
+    layout: 'h-52 lg:h-auto',
+    tint: 'from-purple-700/90 via-fuchsia-600/40 to-transparent', bgGradient: 'bg-gradient-to-br from-purple-500 via-fuchsia-600 to-pink-600', glowColor: 'shadow-purple-500/40', borderColor: 'border-purple-300/60',
+  },
+  {
+    name: 'Spa & Massage', icon: 'Flower2', to: '/salons?q=Spa%20%26%20Massage', kind: 'vendor', category: 'Spa & Massage',
+    blurb: 'Massage, scrubs & wellness',
+    image: '/images/photo-1540555700478-4be289fbecef.jpg',
+    layout: 'h-52 lg:h-auto',
+    tint: 'from-teal-700/90 via-emerald-600/40 to-transparent', bgGradient: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600', glowColor: 'shadow-emerald-500/40', borderColor: 'border-emerald-300/60',
+  },
+  {
+    name: 'Car Care & Repair', icon: 'Car', to: '/salons?q=Car%20Care', kind: 'vendor', category: 'Car Care',
+    blurb: 'Detailing, servicing & mechanics',
+    image: '/images/photo-1487754180451-c456f719a1fc.jpg',
+    layout: 'h-52 lg:h-auto',
+    tint: 'from-orange-700/90 via-amber-600/40 to-transparent', bgGradient: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600', glowColor: 'shadow-amber-500/40', borderColor: 'border-amber-300/60',
+  },
+  {
+    name: 'Pet Grooming', icon: 'PawPrint', to: '/salons?q=Pet%20Grooming', kind: 'vendor', category: 'Pet Grooming',
+    blurb: 'Bath, cut & puppy spa',
+    image: '/images/photo-1516734212186-a967f81ad0d7.jpg',
+    layout: 'h-52 lg:h-auto',
+    tint: 'from-rose-700/90 via-pink-500/40 to-transparent', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/40', borderColor: 'border-pink-300/60',
+  },
+  {
+    name: 'Home Services', icon: 'Wrench', to: '/masters?category=Home%20Services', kind: 'master', category: 'Home Services', wide: true,
+    blurb: 'Plumbers, electricians, AC, cleaning & handymen',
+    image: '/images/photo-1621905251189-08b45d6a269e.jpg',
+    layout: 'col-span-2 h-52 lg:h-auto',
+    tint: 'from-indigo-800/90 via-blue-700/50 to-transparent', bgGradient: 'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600', glowColor: 'shadow-blue-500/40', borderColor: 'border-blue-300/60',
+  },
+  {
+    name: 'All Masters', icon: 'Users', to: '/masters', kind: 'master', category: null, wide: true,
+    blurb: 'Independent pros for any job: book them directly',
+    image: '/images/photo-1558618666-fcd25c85cd64.jpg',
+    layout: 'col-span-2 h-52 lg:h-auto',
+    tint: 'from-slate-950/90 via-slate-900/60 to-transparent', bgGradient: 'bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900', glowColor: 'shadow-slate-500/30', borderColor: 'border-slate-400/40',
+  },
 ];
 
 // Trades a master (independent freelancer) can belong to.

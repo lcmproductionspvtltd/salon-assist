@@ -1,13 +1,11 @@
-import { Car, Flower2, PawPrint, Scissors, Sparkles, Wrench } from '../icons';
 import { useEffect, useState } from 'react';
 import { useNavigate } from '../router';
 import { api } from '../api/client';
+import CategoryGrid from '../components/CategoryGrid';
 import Hero from '../components/Hero';
 import { MasterCard, ProductCard, SectionHeader, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';
-import { CATEGORIES } from '../lib/utils';
 
-const CATEGORY_ICONS = { Scissors, Flower2, Car, Sparkles, Wrench, PawPrint };
 
 function useHomeData(user) {
   const [data, setData] = useState({ vendors: null, recommended: null, masters: null, brands: null, products: null });
@@ -63,25 +61,8 @@ export default function Explore() {
       <Hero vendors={vendors} masters={masters} />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <SectionHeader big title="Explore Services" subtitle="Salons first, plus every kind of appointment: pick a category" onAction={() => navigate('/salons')} />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {CATEGORIES.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat.icon] || Sparkles;
-            return (
-              <div
-                key={cat.name}
-                onClick={() => navigate(cat.to)}
-                className={`group cursor-pointer ${cat.bgGradient} p-6 rounded-[2.5rem] shadow-xl ${cat.glowColor} border ${cat.borderColor} hover:scale-105 transition-all duration-300 transform flex flex-col items-center text-center space-y-3 text-white relative overflow-hidden`}
-              >
-                <div className="absolute -right-6 -bottom-6 w-28 h-28 bg-white/20 rounded-full blur-2xl pointer-events-none" />
-                <div className="w-16 h-16 rounded-2xl bg-white/30 backdrop-blur-md flex items-center justify-center text-white shadow-2xl transition transform group-hover:rotate-6 group-hover:scale-110">
-                  <Icon className="w-8 h-8 stroke-[2.5] text-white drop-shadow" />
-                </div>
-                <span className="text-xs sm:text-sm font-black tracking-wide text-white drop-shadow-md">{cat.name}</span>
-              </div>
-            );
-          })}
-        </div>
+        <SectionHeader big title="Explore Services" subtitle="Salons first, plus every kind of appointment. Live counts of who you can book right now." onAction={() => navigate('/salons')} />
+        <CategoryGrid vendors={vendors} masters={masters} />
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
