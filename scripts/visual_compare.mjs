@@ -61,8 +61,9 @@ for (const [dev, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile',
   const label = `${engine}-${dev}`;
   for (const [name, url] of [['original', ORIGINAL], ['app', APP]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {});
-    await page.waitForTimeout(4000);
+    page.setDefaultTimeout(30000);
+    await page.goto(url, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+    await page.waitForTimeout(6000); // let API data, fonts and live slots settle
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `${OUT}/${label}-${name}-top.jpg`, type: 'jpeg', quality: 70, scale: 'css' });
     await page.screenshot({ path: `${OUT}/${label}-${name}-full.jpg`, fullPage: true, type: 'jpeg', quality: 60, scale: 'css' });
