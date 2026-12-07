@@ -5,6 +5,8 @@ import CategoryGrid from '../components/CategoryGrid';
 import Hero from '../components/Hero';
 import { MasterCard, ProductCard, SectionHeader, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';
+import { Compass, Heart, ShoppingBag, Star, Store, TrendingUp, Users, Zap } from '../icons';
+import { CATEGORIES } from '../lib/utils';
 
 
 function useHomeData(user) {
@@ -29,7 +31,7 @@ function useHomeData(user) {
   return data;
 }
 
-function Banner({ image, title, text, cta, onClick }) {
+function Banner({ image, title, text, onClick }) {
   return (
     <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl h-80 sm:h-96 flex items-end p-8 sm:p-12 group cursor-pointer" onClick={onClick}>
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
@@ -38,7 +40,7 @@ function Banner({ image, title, text, cta, onClick }) {
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">{title}</h2>
         <p className="text-sm sm:text-base font-medium text-gray-200 leading-relaxed">{text}</p>
         <div>
-          <button className="px-6 py-3 bg-white text-gray-900 font-extrabold text-sm rounded-xl shadow-xl hover:bg-gray-100 transition">{cta}</button>
+          <button className="px-6 py-3 bg-white text-gray-900 font-extrabold text-sm rounded-2xl shadow-xl hover:bg-gray-100 transition">Download</button>
         </div>
       </div>
     </div>
@@ -60,22 +62,22 @@ export default function Explore() {
     <div className="space-y-12 pb-20">
       <Hero vendors={vendors} masters={masters} />
 
-      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
-        <SectionHeader big title="Explore services" subtitle="Salons first, plus every kind of appointment. Live counts of who you can book right now." onAction={() => navigate('/salons')} />
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-4">
+        <SectionHeader big eyebrow="Categories" icon={Compass} count={CATEGORIES.length} title="Explore services" highlight="services" subtitle="Salons first, plus every kind of appointment. Live counts of who you can book right now." onAction={() => navigate('/salons')} />
         <CategoryGrid vendors={vendors} masters={masters} />
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
-        <SectionHeader title="Top rated salons & businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Top rated" icon={Star} count={vendors?.length} title="Top rated salons & businesses" highlight="& businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
         <div className={grid}>{vendors ? vendors.slice(0, 8).map((v, i) => <div key={v.id} className={i >= 6 ? 'hidden 2xl:block' : ''}><VendorCard v={v} /></div>) : <SkeletonCards />}</div>
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
         <SectionHeader
-         
-         
+          eyebrow="For you"
+          icon={Heart}
           title="Recommended for you"
-         
+          highlight="for you"
           subtitle={user ? `Personalized picks for ${user.name.split(' ')[0]}, based on the services you book` : 'Personalized picks based on the services you book'}
           onAction={() => navigate('/salons')}
         />
@@ -83,12 +85,12 @@ export default function Explore() {
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
-        <SectionHeader title="The best masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" onAction={() => navigate('/masters')} />
+        <SectionHeader eyebrow="Masters" icon={Users} count={masters?.length} title="The best masters" highlight="masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" onAction={() => navigate('/masters')} />
         <div className={slider}>{mastersSalonFirst ? mastersSalonFirst.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
-        <SectionHeader title="Trusted brands" subtitle="Partnered with industry-leading beauty and wellness brands" onAction={() => navigate('/products')} />
+        <SectionHeader eyebrow="Partners" icon={Zap} count={brands?.length} title="Trusted brands" highlight="brands" subtitle="Partnered with industry-leading beauty and wellness brands" onAction={() => navigate('/products')} />
         <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory">
           {(brands || []).map((b) => (
             <div key={b.id} onClick={() => showToast(`Showing authorized partners for ${b.name}`)} className="shrink-0 w-60 sm:w-64 bg-white dark:bg-slate-900 rounded-[2rem] p-4 border border-gray-100 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-xl transition group cursor-pointer snap-center">
@@ -102,19 +104,19 @@ export default function Explore() {
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
-        <SectionHeader title="New on Salon Assist" subtitle="Recently joined salons and service businesses" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Just joined" icon={TrendingUp} count={vendors?.filter((v) => v.badge === 'New Addition').length} title="New on Salon Assist" highlight="Salon Assist" subtitle="Recently joined salons and service businesses" onAction={() => navigate('/salons')} />
         <div className={grid}>
-          {vendors ? vendors.filter((v) => v.badge === 'New Addition').map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}
+          {vendors ? vendors.filter((v) => v.badge === 'New Addition').map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards count={2} />}
         </div>
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
-        <SectionHeader title="Pro products" subtitle="Shop professional hair care, skincare, and beauty tools" actionLabel="Shop all" onAction={() => navigate('/products')} />
+        <SectionHeader eyebrow="Shop" icon={ShoppingBag} count={products?.length} title="Pro products" highlight="products" subtitle="Shop professional hair care, skincare, and beauty tools" actionLabel="Shop all" onAction={() => navigate('/products')} />
         <div className={slider}>{products ? products.map((p) => <ProductCard key={p.id} p={p} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6">
-        <SectionHeader title="All businesses" subtitle="Every verified salon, studio, garage and service business" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Directory" icon={Store} count={vendors?.length} title="All businesses" highlight="businesses" subtitle="Every verified salon, studio, garage and service business" onAction={() => navigate('/salons')} />
         <div className={slider}>
           {(vendors || []).map((v) => (
             <div key={v.id} className="shrink-0 w-72 sm:w-80 snap-center"><VendorCard v={v} /></div>
@@ -125,15 +127,13 @@ export default function Explore() {
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
         <Banner
           image="/images/photo-1560066984-138dadb4c035.jpg"
-          title="Your next appointment, sorted"
-          cta="Find a time"
+          title="Demand appointment"
           text="Imagine: you wake up in the morning, radiating freshness and readiness for new adventures, knowing that today you have a meeting with your personal master."
           onClick={() => navigate('/salons')}
         />
         <Banner
           image="/images/photo-1522337660859-02fbefca4702.jpg"
           title="For business"
-          cta="List your business"
           text="Salons, spas, garages, pet groomers and independent masters: take appointments online with live slots, staff scheduling and payments."
           onClick={() => navigate('/partner')}
         />
