@@ -51,6 +51,10 @@ export default function Explore() {
   const navigate = useNavigate();
   const { user, showToast } = useApp();
   const { vendors, recommended, masters, brands, products } = useHomeData(user);
+  // Salons first: hair & beauty masters lead the masters row, then the trades by rating.
+  const mastersSalonFirst = masters && [...masters].sort(
+    (a, b) => (b.category === 'Hair Styling') - (a.category === 'Hair Styling') || b.rating - a.rating,
+  );
   const grid = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
   const slider = 'flex gap-6 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory';
 
@@ -82,7 +86,7 @@ export default function Explore() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader title="Top Rated Salons & Businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
-        <div className={grid}>{vendors ? vendors.map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}</div>
+        <div className={grid}>{vendors ? vendors.slice(0, 6).map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -96,7 +100,7 @@ export default function Explore() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <SectionHeader plain title="The best masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" actionLabel="See all" onAction={() => navigate('/masters')} />
-        <div className={slider}>{masters ? masters.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
+        <div className={slider}>{mastersSalonFirst ? mastersSalonFirst.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

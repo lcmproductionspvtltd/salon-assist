@@ -416,7 +416,7 @@ export default function Hero({ vendors, masters }) {
             <div className={bubble}><Search className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
             <div className="w-full">
               <label className={label}>Service or Business</label>
-              <input value={form.q} onChange={set('q')} placeholder="Haircut, Plumber, Car service..." className={input} />
+              <input value={form.q} onChange={set('q')} placeholder="Haircut, plumber..." className={input} />
             </div>
           </div>
           <div className={field}>
