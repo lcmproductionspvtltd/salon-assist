@@ -121,7 +121,7 @@ function HeroBackground({ word }) {
   useEffect(() => setShown((list) => (list.includes(src) ? list : [...list, src])), [src]);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-slate-950">
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-rose-50 dark:bg-slate-950">
       {shown.map((url) => (
         <img
           key={url}
@@ -134,13 +134,13 @@ function HeroBackground({ word }) {
           className={`absolute inset-0 w-full h-full object-cover object-[65%_center] ${url === src ? 'hero-kenburns' : ''}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20" />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/5 dark:from-slate-950/95 dark:via-slate-950/75 dark:to-slate-950/20" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-transparent dark:from-slate-950/50" />
       {/* Deeper base so the search bar reads as resting on the hero's edge */}
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-slate-950/80 to-transparent" />
-      <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-600/30 blur-3xl animate-glow" />
-      <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-rose-50 via-rose-50/70 to-transparent dark:from-slate-950/80 dark:via-transparent" />
+      <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-500/15 dark:bg-brand-600/30 blur-3xl animate-glow" />
+      <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-500/15 dark:bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
+      <div className="absolute inset-0 opacity-[0.25] dark:opacity-[0.06] bg-[radial-gradient(#fda4af_1px,transparent_1px)] dark:bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
     </div>
   );
 }
@@ -162,12 +162,12 @@ function ServiceChips({ spotlights, onGo }) {
               s.primary
                 ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
                 : soon
-                  ? 'bg-white/5 border border-white/10 text-white/40 cursor-not-allowed'
-                  : 'bg-white/10 border border-white/20 text-white/90 hover:bg-white/20'
+                  ? 'bg-white/50 border border-gray-200 text-gray-400 dark:bg-white/5 dark:border-white/10 dark:text-white/40 cursor-not-allowed'
+                  : 'bg-white/80 border border-gray-200 text-gray-800 hover:bg-white hover:border-brand-300 shadow-sm dark:shadow-none dark:bg-white/10 dark:border-white/20 dark:text-white/90 dark:hover:bg-white/20'
             }`}
           >
             {s.chip}
-            <span className={`min-w-[1.5rem] px-1.5 py-0.5 rounded-full text-[10px] font-black text-center ${s.primary ? 'bg-white/25' : soon ? 'bg-white/10' : 'bg-white/15'}`}>
+            <span className={`min-w-[1.5rem] px-1.5 py-0.5 rounded-full text-[10px] font-black text-center ${s.primary ? 'bg-white/25' : soon ? 'bg-gray-100 dark:bg-white/10' : 'bg-gray-100 text-gray-600 dark:text-white dark:bg-white/15'}`}>
               {soon ? 'Soon' : s.count ?? '·'}
             </span>
           </button>
@@ -186,9 +186,9 @@ function TrustRow({ vendors, masters }) {
       <div className="flex -space-x-3">
         {(avatars.length ? avatars : [null, null, null, null]).map((src, i) =>
           src ? (
-            <img key={src} src={src} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-900" />
+            <img key={src} src={src} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white dark:ring-slate-900" />
           ) : (
-            <span key={i} className="w-10 h-10 rounded-full bg-white/10 ring-2 ring-slate-900" />
+            <span key={i} className="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 ring-2 ring-white dark:ring-slate-900" />
           ),
         )}
       </div>
@@ -197,9 +197,9 @@ function TrustRow({ vendors, masters }) {
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
           </div>
-          {avg && <span className="text-xs font-black text-white">{avg} avg</span>}
+          {avg && <span className="text-xs font-black text-gray-900 dark:text-white">{avg} avg</span>}
         </div>
-        <p className="text-xs font-semibold text-white/70">
+        <p className="text-xs font-semibold text-gray-600 dark:text-white/70">
           {ready ? `${vendors.length} verified businesses · ${masters.length} independent masters` : 'Verified businesses & independent masters'}
         </p>
       </div>
@@ -211,12 +211,12 @@ function SlotPills({ booking, onPick }) {
   if (booking.loading) {
     return (
       <div className="grid grid-cols-3 gap-2">
-        {[0, 1, 2].map((i) => <span key={i} className="h-8 rounded-xl bg-white/10 animate-pulse" />)}
+        {[0, 1, 2].map((i) => <span key={i} className="h-8 rounded-xl bg-gray-100 dark:bg-white/10 animate-pulse" />)}
       </div>
     );
   }
   if (!booking.times?.length) {
-    return <p className="text-xs font-semibold text-white/60 py-2">Fully booked for the next few days</p>;
+    return <p className="text-xs font-semibold text-gray-500 dark:text-white/60 py-2">Fully booked for the next few days</p>;
   }
   return (
     <div className="grid grid-cols-3 gap-2">
@@ -228,7 +228,7 @@ function SlotPills({ booking, onPick }) {
           className={`py-2 rounded-xl text-center text-[11px] font-extrabold transition ${
             i === 0
               ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
-              : 'bg-white/10 border border-white/20 text-white/90 hover:bg-white/20'
+              : 'bg-white border border-gray-200 text-gray-800 hover:border-brand-300 dark:bg-white/10 dark:border-white/20 dark:text-white/90 dark:hover:bg-white/20'
           }`}
         >
           {t}
@@ -251,7 +251,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
       onMouseLeave={() => setPaused(false)}
     >
       {!p ? (
-        <div className="absolute right-0 top-8 w-[340px] h-[380px] rounded-[2rem] bg-white/10 border border-white/20 animate-pulse" />
+        <div className="absolute right-0 top-8 w-[340px] h-[380px] rounded-[2rem] bg-white/60 dark:bg-white/10 border border-white dark:border-white/20 animate-pulse" />
       ) : (
         <div key={`${spot.word}-${p.id}`} className="absolute inset-0 slider-text-animate">
           {/* Rating badge */}
@@ -271,7 +271,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
             tabIndex={0}
             onClick={() => onOpen(spot)}
             onKeyDown={(e) => e.key === 'Enter' && onOpen(spot)}
-            className="absolute right-0 top-8 w-[340px] rounded-[2rem] bg-white/10 backdrop-blur-xl border border-white/20 p-3 shadow-[0_30px_80px_rgba(2,6,23,0.5)] text-left animate-float transition hover:bg-white/15 cursor-pointer"
+            className="absolute right-0 top-8 w-[340px] rounded-[2rem] bg-white/75 dark:bg-white/10 backdrop-blur-xl border border-white dark:border-white/20 p-3 shadow-[0_30px_80px_rgba(190,18,60,0.18)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.5)] text-left animate-float transition hover:bg-white dark:hover:bg-white/15 cursor-pointer"
           >
             <div className="relative h-48 rounded-[1.5rem] overflow-hidden">
               <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
@@ -297,14 +297,14 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
             </div>
             <div className="px-2 pt-4 pb-2 space-y-3">
               <div className="min-w-0">
-                <p className="text-base font-extrabold text-white truncate">{p.name}</p>
-                <p className="text-xs font-semibold text-white/60 flex items-center gap-1 truncate">
+                <p className="text-base font-extrabold text-gray-900 dark:text-white truncate">{p.name}</p>
+                <p className="text-xs font-semibold text-gray-500 dark:text-white/60 flex items-center gap-1 truncate">
                   <MapPin className="w-3.5 h-3.5 shrink-0" /> {isVendor ? p.address : `${p.role} · ${placeLabel(p.service_place)}`}
                 </p>
               </div>
-              <div className="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-widest text-white/50">
+              <div className="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-white/50">
                 <span className="flex items-center gap-1 shrink-0"><Clock className="w-3 h-3" /> {booking.day ? `Free · ${booking.day}` : 'Live slots'}</span>
-                {booking.service && <span className="truncate normal-case tracking-normal font-bold text-white/60">{booking.service.name}</span>}
+                {booking.service && <span className="truncate normal-case tracking-normal font-bold text-gray-500 dark:text-white/60">{booking.service.name}</span>}
               </div>
               <SlotPills booking={booking} onPick={() => onBook(spot, booking)} />
             </div>
@@ -340,7 +340,7 @@ function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, on
               type="button"
               aria-label={`Show ${s.word}`}
               onClick={() => setActive(i)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-brand-600 dark:bg-white' : 'w-1.5 bg-gray-300 hover:bg-gray-400 dark:bg-white/40 dark:hover:bg-white/70'}`}
             />
           ))}
         </div>
@@ -432,35 +432,35 @@ export default function Hero({ vendors, masters }) {
   const input = 'w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none placeholder:text-gray-400 placeholder:font-semibold';
   const divider = 'hidden lg:block w-px h-10 bg-gray-100 dark:bg-slate-700 self-center';
   const quick = (on) => `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition ${on ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900' : 'bg-white dark:bg-slate-700 text-gray-600 dark:text-gray-200 border border-gray-200 dark:border-slate-600 hover:border-gray-400'}`;
-  const tab = (on) => `flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold transition ${on ? 'bg-white text-gray-900 shadow-md' : 'text-white/85 hover:text-white hover:bg-white/10'}`;
-  const refine = (on) => `shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-white text-gray-900 border-white shadow' : 'border-white/25 text-white/90 hover:bg-white/10'}`;
-  const groupLabel = 'shrink-0 text-[10px] font-black uppercase tracking-widest text-white/50';
-  const sep = 'shrink-0 w-px h-5 bg-white/15';
+  const tab = (on) => `flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-extrabold transition ${on ? 'bg-gray-900 text-white shadow-md dark:bg-white dark:text-gray-900' : 'text-gray-600 hover:text-gray-900 hover:bg-white/80 dark:text-white/85 dark:hover:text-white dark:hover:bg-white/10'}`;
+  const refine = (on) => `shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${on ? 'bg-gray-900 text-white border-gray-900 shadow dark:bg-white dark:text-gray-900 dark:border-white' : 'bg-white/70 border-gray-200 text-gray-700 hover:border-gray-400 dark:bg-transparent dark:border-white/25 dark:text-white/90 dark:hover:bg-white/10'}`;
+  const groupLabel = 'shrink-0 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-white/50';
+  const sep = 'shrink-0 w-px h-5 bg-gray-200 dark:bg-white/15';
   const PLACES = [['Offline Out', 'Comes to you'], ['Offline in', 'At their studio'], ['Online', 'Online']];
   const BUDGETS = [100, 200, 400];
 
   return (
-    <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)]">
+    <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_30px_60px_-28px_rgba(190,18,60,0.35)] dark:shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] border-b border-rose-100/80 dark:border-transparent">
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-black text-white/90 uppercase tracking-[0.2em]">
-              <Sparkles className="w-3.5 h-3.5 text-rose-300" /> Salons &amp; services on demand
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-white/10 border border-rose-100 dark:border-white/20 backdrop-blur-md shadow-sm dark:shadow-none text-[10px] sm:text-xs font-black text-brand-700 dark:text-white/90 uppercase tracking-[0.2em]">
+              <Sparkles className="w-3.5 h-3.5 text-brand-500 dark:text-rose-300" /> Salons &amp; services on demand
             </div>
 
-            <h1 className="text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+            <h1 className="text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] text-gray-900 dark:text-white">
               Book Top <br />
-              <span key={current?.word} className="bg-gradient-to-r from-rose-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
+              <span key={current?.word} className="bg-gradient-to-r from-brand-600 via-rose-500 to-accent-600 dark:from-rose-300 dark:via-pink-400 dark:to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
                 {current?.word}
               </span>
               <br />
               Near You.
             </h1>
 
-            <p className="text-white/80 text-[15px] sm:text-base 2xl:text-lg font-medium max-w-xl leading-relaxed">
+            <p className="text-gray-600 dark:text-white/80 text-[15px] sm:text-base 2xl:text-lg font-medium max-w-xl leading-relaxed">
               Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians,
-              mechanics and more. Book any appointment in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
+              mechanics and more. Book any appointment in seconds with <span className="text-brand-600 dark:text-rose-300 font-bold">live slot scheduling.</span>
             </p>
 
             <ServiceChips spotlights={all} onGo={navigate} />
@@ -482,11 +482,11 @@ export default function Hero({ vendors, masters }) {
       {/* Search panel inside the hero */}
       <form
         onSubmit={(e) => { e.preventDefault(); search(); }}
-        className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/10 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(2,6,23,0.35)]"
+        className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-1.5 sm:p-2 bg-white/55 dark:bg-slate-900/40 backdrop-blur-2xl border border-white dark:border-white/20 shadow-[0_30px_80px_rgba(190,18,60,0.14)] dark:shadow-[0_30px_80px_rgba(2,6,23,0.35)]"
       >
         {/* Who to book */}
         <div className="flex items-center justify-between gap-3 px-1.5 sm:px-2 pt-0.5 pb-2">
-          <div className="flex items-center gap-1 p-1 rounded-full bg-black/25" role="tablist" aria-label="Search type">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-gray-900/5 dark:bg-black/25" role="tablist" aria-label="Search type">
             <button type="button" role="tab" aria-selected={!isMaster} onClick={() => setForm((f) => ({ ...f, mode: 'business' }))} className={tab(!isMaster)}>
               <Store className="w-3.5 h-3.5" /> Businesses
             </button>
@@ -494,13 +494,13 @@ export default function Hero({ vendors, masters }) {
               <Users className="w-3.5 h-3.5" /> Masters
             </button>
           </div>
-          <p className="hidden md:block text-xs font-semibold text-white/75 truncate">
+          <p className="hidden md:block text-xs font-semibold text-gray-500 dark:text-white/75 truncate">
             {isMaster ? 'Independent pros who come to you, host you or help online' : 'Salons, spas, garages and service companies with live slots'}
           </p>
         </div>
 
         {/* Main fields */}
-        <div className="grid grid-cols-2 lg:flex lg:items-center gap-1.5 lg:gap-1 bg-white dark:bg-slate-900 rounded-[1.4rem] sm:rounded-[1.6rem] p-1.5 sm:p-2">
+        <div className="grid grid-cols-2 lg:flex lg:items-center gap-1.5 lg:gap-1 bg-white dark:bg-slate-900 rounded-[1.4rem] sm:rounded-[1.6rem] p-1.5 sm:p-2 border border-gray-100 dark:border-transparent shadow-sm">
           <label className={`${cell} col-span-2 lg:flex-[1.4]`}>
             <span className={bubble}><Search className={icon} /></span>
             <span className="w-full min-w-0">
