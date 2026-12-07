@@ -97,7 +97,10 @@ export default function CategoryGrid({ vendors, masters }) {
     if (el) el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 280), behavior: 'smooth' });
   };
 
-  const arrow = 'w-11 h-11 rounded-full items-center justify-center bg-white/95 dark:bg-slate-800/95 backdrop-blur border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white shadow-md hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white hover:border-transparent transition disabled:opacity-0 disabled:pointer-events-none';
+    // Uses only utility classes that already exist in the compiled stylesheet;
+  // vertical centring is an inline style so it never depends on a CSS rebuild.
+  const arrow = 'w-11 h-11 rounded-full items-center justify-center bg-white/95 dark:bg-slate-800 backdrop-blur-md border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white shadow-lg hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white transition';
+  const arrowStyle = { top: 'calc(50% - 0.5rem)', transform: 'translateY(-50%)' };
 
   return (
     <div className="relative group/scroller">
@@ -116,10 +119,10 @@ export default function CategoryGrid({ vendors, masters }) {
         <div className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-gray-50 dark:from-slate-950 to-transparent transition-opacity ${edges.end ? 'opacity-0' : 'opacity-100'}`} />
 
         {/* Floating arrows (desktop) */}
-        <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Previous categories" className={`${arrow} hidden md:flex absolute left-3 top-[calc(50%-0.5rem)] -translate-y-1/2 z-10`}>
+        <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Previous categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute left-3 z-10 ${edges.start ? 'opacity-0 pointer-events-none' : ''}`}>
           <ArrowLeft className="w-4 h-4" />
         </button>
-        <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="More categories" className={`${arrow} hidden md:flex absolute right-3 top-[calc(50%-0.5rem)] -translate-y-1/2 z-10`}>
+        <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="More categories" style={arrowStyle} className={`${arrow} hidden md:flex absolute right-3 z-10 ${edges.end ? 'opacity-0 pointer-events-none' : ''}`}>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
