@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from './router';
 import Footer from './components/Footer';
-import Header from './components/Header';
+import Header from './components/header/Header';
 import Toast from './components/Toast';
 import AiTryOnModal from './components/modals/AiTryOnModal';
 import BookingModal from './components/modals/BookingModal';

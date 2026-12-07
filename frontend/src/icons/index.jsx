@@ -83,3 +83,6 @@ export const User = make('User');
 export const UserPlus = make('UserPlus');
 export const X = make('X');
 export const Zap = make('Zap');
+export const Users = make('Users');
+export const LogIn = make('LogIn');
+export const Receipt = make('Receipt');

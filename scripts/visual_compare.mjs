@@ -73,5 +73,46 @@ for (const [dev, width, height, scale] of [['desktop', 1288, 900, 2], ['mobile',
 }
 await browser.close();
 }
+// Signed-in header states (demo customer), desktop + mobile, Chrome only.
+{
+  const browser = await chromium.launch();
+  for (const [dev, width, height] of [['desktop', 1288, 900], ['mobile', 390, 844]]) {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 });
+    page.setDefaultTimeout(30000);
+    await page.goto(APP, { waitUntil: 'load' }).catch(() => {});
+    await page.screenshot({ path: `${OUT}/header-${dev}-signed-out.jpg`, type: 'jpeg', quality: 75, scale: 'css', clip: { x: 0, y: 0, width, height: 140 } });
+    const token = await page.evaluate(async () => {
+      const res = await fetch('https://salon-assist-api-sj52.onrender.com/api/auth/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'name@example.com', password: 'password123', role: 'customer' }),
+      });
+      const data = await res.json();
+      const auth = { Authorization: `Bearer ${data.token}`, 'Content-Type': 'application/json' };
+      const cart = await (await fetch('https://salon-assist-api-sj52.onrender.com/api/cart', { headers: auth })).json();
+      if (!cart.count) {
+        await fetch('https://salon-assist-api-sj52.onrender.com/api/cart', { method: 'POST', headers: auth, body: JSON.stringify({ product_id: 1, quantity: 1 }) });
+      }
+      return data.token;
+    }).catch(() => null);
+    if (!token) { await page.close(); continue; }
+    await page.evaluate((t) => localStorage.setItem('sa-token', t), token);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(5000);
+    await page.screenshot({ path: `${OUT}/header-${dev}-signed-in.jpg`, type: 'jpeg', quality: 75, scale: 'css', clip: { x: 0, y: 0, width, height: 140 } });
+    await page.click('button[aria-label^="Cart"]').catch(() => {});
+    await page.waitForTimeout(2500);
+    await page.screenshot({ path: `${OUT}/header-${dev}-cart.jpg`, type: 'jpeg', quality: 75, scale: 'css' });
+    await page.mouse.click(5, height - 5);
+    if (dev === 'desktop') {
+      await page.click('header button[aria-expanded]:has(span.rounded-full)').catch(() => {});
+    } else {
+      await page.click('button[aria-label="Menu"]').catch(() => {});
+    }
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: `${OUT}/header-${dev}-menu.jpg`, type: 'jpeg', quality: 75, scale: 'css' });
+    await page.close();
+  }
+  await browser.close();
+}
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));

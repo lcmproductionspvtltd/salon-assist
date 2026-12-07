@@ -404,10 +404,21 @@ export default function Login() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { signIn, showToast } = useApp();
-  const [role, setRole] = useState(params.get('role') === 'business' ? 'business' : 'customer');
-  const [mode, setMode] = useState('login');
+  const roleParam = params.get('role') === 'business' ? 'business' : 'customer';
+  const modeParam = params.get('mode') === 'register' ? 'register' : 'login';
+  const [role, setRole] = useState(roleParam);
+  const [mode, setMode] = useState(modeParam);
 
-  useEffect(() => setMode('login'), [role]);
+  // Header "Sign in" / "Sign up" links set ?mode=; follow them even when already on this page.
+  useEffect(() => {
+    setRole(roleParam);
+    setMode(modeParam);
+  }, [roleParam, modeParam]);
+
+  const pickRole = (next) => {
+    setRole(next);
+    setMode('login');
+  };
 
   const onDone = (session, message) => {
     signIn(session);
@@ -430,8 +441,8 @@ export default function Login() {
             <ArrowLeft className="w-4 h-4" /> Back to Explore
           </button>
           <div className="flex items-center bg-gray-100/80 dark:bg-slate-800/80 p-1.5 rounded-2xl backdrop-blur-md border border-gray-200/50 dark:border-slate-700/50 shadow-inner">
-            <button type="button" onClick={() => setRole('customer')} className={roleBtn(role === 'customer')}>Customer Portal</button>
-            <button type="button" onClick={() => setRole('business')} className={roleBtn(role === 'business')}>For Business</button>
+            <button type="button" onClick={() => pickRole('customer')} className={roleBtn(role === 'customer')}>Customer Portal</button>
+            <button type="button" onClick={() => pickRole('business')} className={roleBtn(role === 'business')}>For Business</button>
           </div>
         </div>
 
