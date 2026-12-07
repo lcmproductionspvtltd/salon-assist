@@ -97,19 +97,10 @@ export default function CategoryGrid({ vendors, masters }) {
     if (el) el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 280), behavior: 'smooth' });
   };
 
-  const arrow = 'w-11 h-11 rounded-full flex items-center justify-center bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white shadow-md hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white hover:border-transparent transition disabled:opacity-30 disabled:pointer-events-none';
+  const arrow = 'w-11 h-11 rounded-full items-center justify-center bg-white/95 dark:bg-slate-800/95 backdrop-blur border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white shadow-md hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white hover:border-transparent transition disabled:opacity-0 disabled:pointer-events-none';
 
   return (
-    <div className="relative">
-      <div className="hidden md:flex justify-end gap-2 -mt-2 mb-4">
-        <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} className={arrow} aria-label="Previous categories">
-          <ArrowLeft className="w-4 h-4" />
-        </button>
-        <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} className={arrow} aria-label="More categories">
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-
+    <div className="relative group/scroller">
       <div className="relative">
         <div
           ref={track}
@@ -123,6 +114,14 @@ export default function CategoryGrid({ vendors, masters }) {
         {/* Edge fades hint that the row scrolls */}
         <div className={`pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-gray-50 dark:from-slate-950 to-transparent transition-opacity ${edges.start ? 'opacity-0' : 'opacity-100'}`} />
         <div className={`pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-gray-50 dark:from-slate-950 to-transparent transition-opacity ${edges.end ? 'opacity-0' : 'opacity-100'}`} />
+
+        {/* Floating arrows (desktop) */}
+        <button type="button" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Previous categories" className={`${arrow} hidden md:flex absolute left-3 top-[calc(50%-0.5rem)] -translate-y-1/2 z-10`}>
+          <ArrowLeft className="w-4 h-4" />
+        </button>
+        <button type="button" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="More categories" className={`${arrow} hidden md:flex absolute right-3 top-[calc(50%-0.5rem)] -translate-y-1/2 z-10`}>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );
