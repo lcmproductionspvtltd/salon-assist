@@ -7,17 +7,18 @@ export const CATEGORIES = [
   { name: 'Pet Grooming', icon: 'Heart', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/50', borderColor: 'border-pink-300/60' },
 ];
 
-// Rotating hero word. Salon & beauty roles come first (core business), then other services.
-export const HERO_PHRASES = ['Hair Stylists', 'Makeup Artists', 'Spa Therapists', 'Nail Artists', 'Barbers', 'Car Detailers', 'Home Cleaners', 'Pet Groomers'];
-
-// Quick service chips under the hero text: salon first and highlighted.
-export const HERO_SERVICES = [
-  { label: 'Salons & Hair', to: '/salons?q=Hair%20Styling', primary: true },
-  { label: 'Spa', to: '/salons?q=Spa%20%26%20Massage' },
-  { label: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
-  { label: 'Car Care', to: '/salons?q=Car%20Care' },
-  { label: 'Home Cleaning', to: '/masters?q=clean' },
-  { label: 'Pet Grooming', to: '/salons?q=Pet' },
+// Hero spotlights: the rotating headline word, the provider card shown beside it
+// and the quick-service chips all come from this one list, in priority order
+// (salon & beauty first). `match` picks real providers from the API data.
+export const HERO_SPOTLIGHTS = [
+  { word: 'Hair Stylists', kind: 'vendor', category: 'Hair Styling', chip: 'Salons & Hair', to: '/salons?q=Hair%20Styling', primary: true },
+  { word: 'Makeup Artists', kind: 'vendor', category: 'Hair Styling', name: /makeup|bridal/i, service: /makeup|bridal/i },
+  { word: 'Spa Therapists', kind: 'vendor', category: 'Spa & Massage', chip: 'Spa', to: '/salons?q=Spa%20%26%20Massage' },
+  { word: 'Nail Artists', kind: 'vendor', category: 'Nails & Beauty', name: /nail/i, chip: 'Nails', to: '/salons?q=Nails%20%26%20Beauty' },
+  { word: 'Barbers', kind: 'master', role: /barber/i },
+  { word: 'Car Detailers', kind: 'vendor', category: 'Car Care', chip: 'Car Care', to: '/salons?q=Car%20Care' },
+  { word: 'Home Cleaners', kind: 'master', role: /clean|housekeep/i, chip: 'Home Cleaning', to: '/masters?q=clean' },
+  { word: 'Pet Groomers', kind: 'vendor', category: 'Pet Grooming', chip: 'Pet Grooming', to: '/salons?q=Pet' },
 ];
 
 export const PRODUCT_CATEGORIES = ['all', 'Hair Care', 'Skincare', 'Styling Tools', 'Nails'];

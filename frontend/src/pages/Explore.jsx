@@ -56,7 +56,7 @@ export default function Explore() {
 
   return (
     <div className="space-y-12 pb-20">
-      <Hero />
+      <Hero vendors={vendors} masters={masters} />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <SectionHeader big title="Explore Services" subtitle="Select a category to find top professionals" onAction={() => navigate('/salons')} />
