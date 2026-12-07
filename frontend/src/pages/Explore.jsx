@@ -5,6 +5,8 @@ import CategoryGrid from '../components/CategoryGrid';
 import Hero from '../components/Hero';
 import { MasterCard, ProductCard, SectionHeader, SkeletonCards, VendorCard } from '../components/Cards';
 import { useApp } from '../context/AppContext';
+import { Compass, Heart, ShoppingBag, Star, Store, TrendingUp, Users, Zap } from '../icons';
+import { CATEGORIES } from '../lib/utils';
 
 
 function useHomeData(user) {
@@ -61,18 +63,21 @@ export default function Explore() {
       <Hero vendors={vendors} masters={masters} />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <SectionHeader big title="Explore Services" subtitle="Salons first, plus every kind of appointment. Live counts of who you can book right now." onAction={() => navigate('/salons')} />
+        <SectionHeader big eyebrow="Categories" icon={Compass} count={CATEGORIES.length} title="Explore services" highlight="services" subtitle="Salons first, plus every kind of appointment. Live counts of who you can book right now." onAction={() => navigate('/salons')} />
         <CategoryGrid vendors={vendors} masters={masters} />
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader title="Top Rated Salons & Businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Top rated" icon={Star} count={vendors?.length} title="Top rated salons & businesses" highlight="& businesses" subtitle="Salons, spas, studios and garages with live slot scheduling" onAction={() => navigate('/salons')} />
         <div className={grid}>{vendors ? vendors.slice(0, 6).map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Recommended For You"
+          eyebrow="For you"
+          icon={Heart}
+          title="Recommended for you"
+          highlight="for you"
           subtitle={user ? `Personalized picks for ${user.name.split(' ')[0]}, based on the services you book` : 'Personalized picks based on the services you book'}
           onAction={() => navigate('/salons')}
         />
@@ -80,12 +85,12 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader plain title="The best masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" actionLabel="See all" onAction={() => navigate('/masters')} />
+        <SectionHeader eyebrow="Masters" icon={Users} count={masters?.length} title="The best masters" highlight="masters" subtitle="Independent pros for any job: stylists, barbers, plumbers, electricians, mechanics" onAction={() => navigate('/masters')} />
         <div className={slider}>{mastersSalonFirst ? mastersSalonFirst.map((m) => <MasterCard key={m.id} m={m} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader plain title="Brands" subtitle="Partnered with industry-leading beauty and wellness brands" actionLabel="See all" onAction={() => navigate('/products')} />
+        <SectionHeader eyebrow="Partners" icon={Zap} count={brands?.length} title="Trusted brands" highlight="brands" subtitle="Partnered with industry-leading beauty and wellness brands" onAction={() => navigate('/products')} />
         <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory">
           {(brands || []).map((b) => (
             <div key={b.id} onClick={() => showToast(`Showing authorized partners for ${b.name}`)} className="shrink-0 w-60 sm:w-64 bg-white dark:bg-slate-900 rounded-[2rem] p-4 border border-gray-100 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:shadow-xl transition group cursor-pointer snap-center">
@@ -99,19 +104,19 @@ export default function Explore() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="New on Salon Assist" subtitle="Recently joined salons and service businesses" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Just joined" icon={TrendingUp} count={vendors?.filter((v) => v.badge === 'New Addition').length} title="New on Salon Assist" highlight="Salon Assist" subtitle="Recently joined salons and service businesses" onAction={() => navigate('/salons')} />
         <div className={grid}>
           {vendors ? vendors.filter((v) => v.badge === 'New Addition').map((v) => <VendorCard key={v.id} v={v} />) : <SkeletonCards count={2} />}
         </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="Products" subtitle="Shop professional hair care, skincare, and beauty tools" onAction={() => navigate('/products')} />
+        <SectionHeader eyebrow="Shop" icon={ShoppingBag} count={products?.length} title="Pro products" highlight="products" subtitle="Shop professional hair care, skincare, and beauty tools" actionLabel="Shop all" onAction={() => navigate('/products')} />
         <div className={slider}>{products ? products.map((p) => <ProductCard key={p.id} p={p} slider />) : <SkeletonCards className="h-96 w-72 shrink-0" />}</div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <SectionHeader title="All Businesses" subtitle="Every verified salon, studio, garage and service business" onAction={() => navigate('/salons')} />
+        <SectionHeader eyebrow="Directory" icon={Store} count={vendors?.length} title="All businesses" highlight="businesses" subtitle="Every verified salon, studio, garage and service business" onAction={() => navigate('/salons')} />
         <div className={slider}>
           {(vendors || []).map((v) => (
             <div key={v.id} className="shrink-0 w-72 sm:w-80 snap-center"><VendorCard v={v} /></div>

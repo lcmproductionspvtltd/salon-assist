@@ -1,22 +1,46 @@
-import { ArrowRight, Heart, MapPin, ShoppingBag, Star, Zap } from '../icons';
+import { ArrowRight, Heart, MapPin, ShoppingBag, Sparkles, Star, Zap } from '../icons';
 import { useNavigate } from '../router';
 import { useApp } from '../context/AppContext';
 
-// `plain` reproduces the simpler header markup the original used for the
-// "best masters" and "Brands" rows (no gap, title block not forced to shrink).
-export function SectionHeader({ title, subtitle, actionLabel = 'View All', onAction, big = false, plain = false }) {
+/**
+ * Home-page section header: eyebrow pill (icon + label + optional live count),
+ * a large title whose last words get the brand gradient, a subtitle, and a
+ * "View all" pill whose arrow fills with the gradient on hover.
+ */
+export function SectionHeader({ title, highlight, subtitle, eyebrow, icon: Icon = Sparkles, count, actionLabel = 'View all', onAction, big = false }) {
+  // Split "Top Rated Salons" + highlight "Salons" -> plain part + gradient part.
+  const hi = highlight && title.endsWith(highlight) ? highlight : null;
+  const lead = hi ? title.slice(0, title.length - hi.length) : title;
   return (
-    <div className={plain ? 'flex items-center justify-between mb-6' : `flex items-center justify-between ${big ? 'mb-8' : 'mb-6'} gap-4`}>
-      <div className={plain ? undefined : 'flex-1 min-w-0'}>
-        <h2 className={`${big ? 'text-2xl sm:text-4xl' : 'text-2xl sm:text-3xl'} font-black bg-gradient-to-r from-rose-600 via-pink-600 to-accent-600 bg-clip-text text-transparent pb-1 inline-block animate-gradient max-w-full leading-tight`}>
-          {title}
+    <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 ${big ? 'mb-8' : 'mb-7'}`}>
+      <div className="min-w-0 max-w-2xl">
+        {eyebrow && (
+          <div className="inline-flex items-center gap-2 mb-3 pl-1 pr-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
+            <span className="w-6 h-6 rounded-full bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center text-white">
+              <Icon className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-gray-700 dark:text-gray-200">{eyebrow}</span>
+            {count != null && (
+              <span className="ml-0.5 px-2 py-0.5 rounded-full bg-brand-50 dark:bg-slate-800 text-[10px] font-black text-brand-600">{count}</span>
+            )}
+          </div>
+        )}
+        <h2 className={`${big ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-4xl'} font-black tracking-tight leading-tight text-gray-900 dark:text-white`}>
+          {lead}
+          {hi && <span className="bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent">{hi}</span>}
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1">{subtitle}</p>
+        {subtitle && <p className="mt-2 text-sm sm:text-base text-gray-500 dark:text-gray-400 font-medium leading-relaxed">{subtitle}</p>}
       </div>
       {onAction && (
-        <button onClick={onAction} className="shrink-0 px-4 sm:px-5 py-2.5 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white text-xs font-extrabold shadow-lg shadow-brand-500/25 hover:scale-105 transition transform active:scale-95 flex items-center gap-1.5 animate-gradient">
+        <button
+          type="button"
+          onClick={onAction}
+          className="group self-start sm:self-auto shrink-0 inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-sm font-extrabold text-gray-900 dark:text-white shadow-sm hover:shadow-lg hover:border-brand-500 transition"
+        >
           <span>{actionLabel}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span className="w-8 h-8 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 flex items-center justify-center transition group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-accent-600 group-hover:text-white">
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
+          </span>
         </button>
       )}
     </div>
