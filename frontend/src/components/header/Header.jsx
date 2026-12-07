@@ -68,7 +68,7 @@ export default function Header() {
   const mobileItem = 'flex items-center gap-3 w-full text-left py-2.5 font-bold text-gray-800 dark:text-white hover:text-brand-600 border-b border-gray-100 dark:border-slate-800/60';
 
   return (
-    <header className="fixed top-3 left-2 right-2 sm:left-6 sm:right-6 max-w-7xl mx-auto z-40">
+    <header className="fixed top-3 left-2 right-2 sm:left-6 sm:right-6 max-w-[1600px] mx-auto z-40">
       <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/90 dark:border-slate-800/90 rounded-[2.5rem] shadow-2xl px-3 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2 transition-all duration-300">
         {/* Brand */}
         <button type="button" className="flex items-center gap-1.5 shrink-0 min-w-0 text-left" onClick={() => go('/')} aria-label="Salon Assist home">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Car, Flower2, PawPrint, Scissors, Sparkles, Users, Wrench } from '../icons';
+import { ArrowLeft, ArrowRight, Car, Flower2, PawPrint, Scissors, Sparkles, Users, Wrench } from '../icons';
 import { CATEGORIES } from '../lib/utils';
 import { useNavigate } from '../router';
 
@@ -30,52 +30,27 @@ function CategoryCard({ cat, count, index }) {
       type="button"
       onClick={() => !soon && navigate(cat.to)}
       aria-label={count.ready ? `${cat.name}: ${countLabel(count)}` : cat.name}
-      className={`group relative shrink-0 snap-start overflow-hidden rounded-[2rem] text-left w-[16rem] sm:w-[18rem] h-[24rem] bg-slate-900 shadow-xl shadow-slate-900/10 hover:shadow-2xl hover:shadow-brand-500/25 hover:-translate-y-1.5 transition-all duration-500 ${soon ? 'cursor-default' : ''}`}
+      className={`group shrink-0 snap-start text-left w-[15rem] sm:w-[18rem] ${soon ? 'cursor-default' : ''}`}
     >
-      <img
-        src={cat.image}
-        alt=""
-        loading={index < 4 ? 'eager' : 'lazy'}
-        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[900ms] ease-out"
-      />
-      {/* Same treatment for every card: photo stays visible, text sits on glass */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" />
-      <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10 group-hover:ring-2 group-hover:ring-brand-500/70 transition" />
-
-      {/* Top row: index + badge */}
-      <div className="absolute top-4 inset-x-4 flex items-center justify-between">
-        <span className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/20 text-[11px] font-black tracking-widest text-white/90">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+      <div className="relative h-[17rem] sm:h-[20rem] rounded-2xl overflow-hidden bg-gray-200 dark:bg-slate-800">
+        <img
+          src={cat.image}
+          alt=""
+          loading={index < 4 ? 'eager' : 'lazy'}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
         {cat.featured && (
-          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-brand-500/40">
-            Most booked
-          </span>
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white text-xs font-bold text-gray-900 shadow-sm">Most booked</span>
         )}
       </div>
-
-      {/* Glass info panel */}
-      <div className="absolute inset-x-3 bottom-3 rounded-[1.5rem] bg-white/10 backdrop-blur-xl border border-white/20 p-4 shadow-2xl">
-        <div className="flex items-center gap-3">
-          <span className="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
-            <Icon className="w-5 h-5 stroke-[2.25]" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-black tracking-tight text-white truncate">{cat.name}</h3>
-            <p className={`text-[11px] font-bold truncate transition-opacity ${count.ready ? 'opacity-100' : 'opacity-0'} ${soon ? 'text-white/50' : 'text-white/75'}`}>
-              {count.ready ? countLabel(count) : 'Loading'}
-            </p>
-          </div>
-          {!soon && (
-            <span className="w-9 h-9 shrink-0 rounded-full bg-white text-gray-900 flex items-center justify-center transition group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-accent-600 group-hover:text-white group-hover:rotate-45">
-              <ArrowUpRight className="w-4 h-4" />
-            </span>
-          )}
-        </div>
-        {/* Description slides open on hover (always shown on touch screens) */}
-        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
-          <p className="overflow-hidden text-xs font-medium text-white/80 leading-snug">
-            <span className="block pt-3">{cat.blurb}</span>
+      <div className="flex items-start gap-3 pt-3.5 px-0.5">
+        <span className="w-9 h-9 shrink-0 rounded-lg bg-brand-50 dark:bg-slate-800 text-brand-600 flex items-center justify-center">
+          <Icon className="w-[18px] h-[18px]" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-bold text-gray-900 dark:text-white truncate group-hover:text-brand-600 transition">{cat.name}</h3>
+          <p className={`text-sm text-gray-500 dark:text-gray-400 truncate ${count.ready ? '' : 'invisible'}`}>
+            {count.ready ? countLabel(count) : 'Loading'}
           </p>
         </div>
       </div>
@@ -105,8 +80,8 @@ export default function CategoryGrid({ vendors, masters }) {
     if (el) el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 300), behavior: 'smooth' });
   };
 
-  const arrow = 'w-12 h-12 rounded-full items-center justify-center bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-xl ring-1 ring-black/5 hover:bg-gradient-to-r hover:from-brand-600 hover:to-accent-600 hover:text-white transition';
-  const arrowStyle = { top: '50%', transform: 'translateY(-50%)' };
+  const arrow = 'w-11 h-11 rounded-full items-center justify-center bg-white dark:bg-slate-800 text-gray-900 dark:text-white shadow-lg border border-gray-200 dark:border-slate-700 hover:bg-gray-900 hover:text-white transition';
+  const arrowStyle = { top: 'calc(0.5rem + 10rem)', transform: 'translateY(-50%)' };
 
   return (
     <div className="relative">

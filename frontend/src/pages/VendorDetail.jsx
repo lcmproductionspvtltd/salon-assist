@@ -77,7 +77,7 @@ export default function VendorDetail() {
   const onReviewSaved = useCallback((fresh) => setV(fresh), []);
 
   if (!v) {
-    return <div className="max-w-7xl mx-auto px-4 py-28"><div className="h-96 rounded-[2.5rem] bg-white dark:bg-slate-900 animate-pulse" /></div>;
+    return <div className="max-w-[1600px] mx-auto px-4 py-28"><div className="h-96 rounded-[2.5rem] bg-white dark:bg-slate-900 animate-pulse" /></div>;
   }
 
   const services = category === 'all' ? v.services : v.services.filter((s) => s.category === category);
@@ -87,7 +87,7 @@ export default function VendorDetail() {
   const card = 'bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-xl space-y-4';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
       <Link to="/salons" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-600 transition">
         <ArrowLeft className="w-4 h-4" /> Back to Directory
       </Link>

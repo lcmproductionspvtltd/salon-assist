@@ -89,7 +89,7 @@ export default function Vendors() {
   const chips = [location && `Near ${location}`, date && `On ${date}`, time && time !== 'Any Time' && time].filter(Boolean);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-28 space-y-8">
       <DirectoryHeader
         title="Salons & Service Businesses"
         subtitle="Salons, spas, studios, garages and more: compare prices and book instantly."

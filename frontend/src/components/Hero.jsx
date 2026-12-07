@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
-import { ArrowRight, Calendar, Clock, MapPin, Search, Sparkles, Star, Zap } from '../icons';
-import { HERO_SPOTLIGHTS, todayISO } from '../lib/utils';
+import { Calendar, Clock, MapPin, Search, Star } from '../icons';
+import { HERO_SPOTLIGHTS, SERVICE_CATEGORIES, todayISO } from '../lib/utils';
 import { useNavigate } from '../router';
 
 // Self-hosted photos (see scripts/fetch_assets.sh).
@@ -145,23 +145,8 @@ function HeroBackground() {
           className={`absolute inset-0 w-full h-full object-cover ${i === active ? 'hero-kenburns' : ''}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20" />
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950/40" />
-      <div className="absolute -top-40 -left-32 w-[36rem] h-[36rem] rounded-full bg-brand-600/30 blur-3xl animate-glow" />
-      <div className="absolute -bottom-48 right-0 w-[32rem] h-[32rem] rounded-full bg-accent-600/25 blur-3xl animate-glow [animation-delay:2s]" />
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]" />
-
-      {/* Which business the background is showing, with progress dots */}
-      <div className="hidden lg:flex absolute bottom-6 right-8 items-center gap-3 px-4 py-2 rounded-full bg-black/30 backdrop-blur-md border border-white/15">
-        <span key={active} className="text-[11px] font-black uppercase tracking-widest text-white/90 slider-text-animate">
-          {HERO_SCENES[active].label}
-        </span>
-        <span className="flex items-center gap-1.5">
-          {HERO_SCENES.map((scene, i) => (
-            <span key={scene.src} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}`} />
-          ))}
-        </span>
-      </div>
     </div>
   );
 }
@@ -169,7 +154,8 @@ function HeroBackground() {
 function ServiceChips({ spotlights, onGo }) {
   const chips = spotlights.filter((s) => s.chip);
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-semibold text-white/60 mr-1">Popular:</span>
       {chips.map((s) => {
         const soon = s.count === 0;
         return (
@@ -179,18 +165,12 @@ function ServiceChips({ spotlights, onGo }) {
             disabled={soon}
             onClick={() => onGo(s.to)}
             title={soon ? 'Providers joining soon' : `${s.count ?? ''} providers`}
-            className={`inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
-              s.primary
-                ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
-                : soon
-                  ? 'bg-white/5 border border-white/10 text-white/40 cursor-not-allowed'
-                  : 'bg-white/10 border border-white/20 text-white/90 hover:bg-white/20'
+            className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition ${
+              soon ? 'border-white/10 text-white/35 cursor-not-allowed' : 'border-white/25 text-white hover:bg-white hover:text-gray-900'
             }`}
           >
             {s.chip}
-            <span className={`min-w-[1.5rem] px-1.5 py-0.5 rounded-full text-[10px] font-black text-center ${s.primary ? 'bg-white/25' : soon ? 'bg-white/10' : 'bg-white/15'}`}>
-              {soon ? 'Soon' : s.count ?? '·'}
-            </span>
+            {s.count > 0 && <span className="ml-1.5 text-white/50">{s.count}</span>}
           </button>
         );
       })}
@@ -232,12 +212,12 @@ function SlotPills({ booking, onPick }) {
   if (booking.loading) {
     return (
       <div className="grid grid-cols-3 gap-2">
-        {[0, 1, 2].map((i) => <span key={i} className="h-8 rounded-xl bg-white/10 animate-pulse" />)}
+        {[0, 1, 2].map((i) => <span key={i} className="h-9 rounded-lg bg-gray-100 dark:bg-slate-800 animate-pulse" />)}
       </div>
     );
   }
   if (!booking.times?.length) {
-    return <p className="text-xs font-semibold text-white/60 py-2">Fully booked for the next few days</p>;
+    return <p className="text-sm text-gray-500 py-2">Fully booked for the next few days</p>;
   }
   return (
     <div className="grid grid-cols-3 gap-2">
@@ -246,10 +226,10 @@ function SlotPills({ booking, onPick }) {
           key={t}
           type="button"
           onClick={(e) => { e.stopPropagation(); onPick(); }}
-          className={`py-2 rounded-xl text-center text-[11px] font-extrabold transition ${
+          className={`py-2 rounded-lg text-center text-sm font-bold border transition ${
             i === 0
-              ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
-              : 'bg-white/10 border border-white/20 text-white/90 hover:bg-white/20'
+              ? 'bg-brand-600 border-brand-600 text-white hover:bg-brand-700'
+              : 'border-gray-200 dark:border-slate-700 text-gray-800 dark:text-gray-100 hover:border-gray-900 dark:hover:border-white'
           }`}
         >
           {t}
@@ -259,101 +239,62 @@ function SlotPills({ booking, onPick }) {
   );
 }
 
-function Showcase({ spotlights, active, setActive, paused, setPaused, onOpen, onBook }) {
+function Showcase({ spotlights, active, setActive, setPaused, onOpen, onBook }) {
   const spot = spotlights[active];
   const booking = useSpotlightBooking(spot);
   const p = spot?.provider;
   const isVendor = spot?.kind === 'vendor';
 
   return (
-    <div
-      className="hidden lg:block lg:col-span-5 relative h-[460px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div className="hidden lg:flex lg:col-span-5 flex-col items-end" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {!p ? (
-        <div className="absolute right-0 top-8 w-[340px] h-[380px] rounded-[2rem] bg-white/10 border border-white/20 animate-pulse" />
+        <div className="w-[380px] h-[430px] rounded-2xl bg-white/10 animate-pulse" />
       ) : (
-        <div key={`${spot.word}-${p.id}`} className="absolute inset-0 slider-text-animate">
-          {/* Rating badge */}
-          <div className="absolute left-0 top-14 z-20 flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 px-4 py-3 shadow-2xl animate-float-delayed">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 flex items-center justify-center">
-              <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
-            </div>
-            <div>
-              <p className="text-sm font-black text-gray-900 dark:text-white leading-tight">{Number(p.rating).toFixed(1)} rating</p>
-              <p className="text-[11px] font-semibold text-gray-500">{isVendor ? `${p.reviews_count} reviews` : 'Top-rated pro'}</p>
-            </div>
+        <div
+          key={`${spot.word}-${p.id}`}
+          role="button"
+          tabIndex={0}
+          onClick={() => onOpen(spot)}
+          onKeyDown={(e) => e.key === 'Enter' && onOpen(spot)}
+          className="w-[380px] rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-2xl text-left cursor-pointer slider-text-animate"
+        >
+          <div className="relative h-52 rounded-xl overflow-hidden">
+            <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white text-xs font-bold text-gray-900">{spot.word}</span>
+            {isVendor && (
+              <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-xs font-bold text-gray-900">
+                <span className={`w-2 h-2 rounded-full ${p.is_open ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                {p.is_open ? 'Open now' : 'Closed'}
+              </span>
+            )}
           </div>
-
-          {/* Provider card */}
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => onOpen(spot)}
-            onKeyDown={(e) => e.key === 'Enter' && onOpen(spot)}
-            className="absolute right-0 top-8 w-[340px] rounded-[2rem] bg-white/10 backdrop-blur-xl border border-white/20 p-3 shadow-[0_30px_80px_rgba(2,6,23,0.5)] text-left animate-float transition hover:bg-white/15 cursor-pointer"
-          >
-            <div className="relative h-48 rounded-[1.5rem] overflow-hidden">
-              <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[10px] font-extrabold text-gray-900 shadow">
-                {isVendor ? (
-                  <>
-                    <span className={`w-2 h-2 rounded-full ${p.is_open ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-                    {p.is_open ? 'Open now' : 'Closed now'}
-                  </>
-                ) : (
-                  <>
-                    <Zap className="w-3 h-3 text-brand-600" /> Independent pro
-                  </>
-                )}
-              </span>
-              <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-xl bg-white/90 text-[10px] font-black text-brand-600 uppercase tracking-wider shadow">
-                {spot.word}
-              </span>
-              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-xl bg-black/50 backdrop-blur text-[11px] font-extrabold text-white">
-                From AED {isVendor ? p.price_from : p.price}
-              </span>
-            </div>
-            <div className="px-2 pt-4 pb-2 space-y-3">
+          <div className="px-2 pt-4 pb-2 space-y-4">
+            <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-base font-extrabold text-white truncate">{p.name}</p>
-                <p className="text-xs font-semibold text-white/60 flex items-center gap-1 truncate">
+                <p className="text-lg font-extrabold text-gray-900 dark:text-white truncate">{p.name}</p>
+                <p className="text-sm text-gray-500 flex items-center gap-1 truncate">
                   <MapPin className="w-3.5 h-3.5 shrink-0" /> {isVendor ? p.address : `${p.role} · ${p.service_place}`}
                 </p>
               </div>
-              <div className="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-widest text-white/50">
-                <span className="flex items-center gap-1 shrink-0"><Clock className="w-3 h-3" /> {booking.day ? `Free · ${booking.day}` : 'Live slots'}</span>
-                {booking.service && <span className="truncate normal-case tracking-normal font-bold text-white/60">{booking.service.name}</span>}
-              </div>
-              <SlotPills booking={booking} onPick={() => onBook(spot, booking)} />
+              <span className="shrink-0 inline-flex items-center gap-1 text-sm font-bold text-gray-900 dark:text-white">
+                <Star className="w-4 h-4 fill-amber-400 text-amber-400" /> {Number(p.rating).toFixed(1)}
+              </span>
             </div>
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-gray-100 dark:border-slate-800 text-sm">
+              <span className="flex items-center gap-1.5 font-semibold text-gray-700 dark:text-gray-200 shrink-0">
+                <Clock className="w-4 h-4 text-gray-400" /> {booking.day ? `Free ${booking.day.toLowerCase()}` : 'Live slots'}
+              </span>
+              {booking.service && (
+                <span className="truncate text-gray-500">{booking.service.name} · AED {booking.service.price}</span>
+              )}
+            </div>
+            <SlotPills booking={booking} onPick={() => onBook(spot, booking)} />
           </div>
-
-          {/* Next free slot */}
-          {booking.times?.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onBook(spot, booking)}
-              className="absolute left-6 bottom-0 z-20 w-64 flex items-center gap-3 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-2xl text-left animate-float-delayed [animation-delay:2.4s] hover:scale-[1.02] transition"
-            >
-              <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center shrink-0">
-                <Calendar className="w-5 h-5 text-emerald-500" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-black text-gray-900 dark:text-white truncate">Next free · {booking.day} {booking.times[0]}</p>
-                <p className="text-[11px] font-semibold text-gray-500 truncate">{booking.service?.name} · AED {booking.service?.price}</p>
-              </div>
-              <ArrowRight className="w-4 h-4 text-brand-600 shrink-0" />
-            </button>
-          )}
         </div>
       )}
 
-      {/* Spotlight dots */}
       {spotlights.length > 1 && (
-        <div className="absolute right-0 -bottom-6 w-[340px] flex items-center justify-center gap-1.5" aria-label="Featured services">
+        <div className="w-[380px] mt-4 flex items-center justify-center gap-1.5" aria-label="Featured services">
           {spotlights.map((s, i) => (
             <button
               key={s.word}
@@ -415,96 +356,108 @@ export default function Hero({ vendors, masters }) {
     navigate(`/salons?${params}`);
   };
 
-  const field = 'flex items-center gap-3 px-3 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-500 transition group shadow-sm';
-  const bubble = 'w-10 h-10 rounded-full bg-brand-50 dark:bg-slate-700 flex items-center justify-center shrink-0';
-  const label = 'block text-[9px] font-black text-gray-500 dark:text-slate-400 uppercase tracking-widest';
-  const input = 'w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none placeholder:text-gray-400';
+  const suggestions = useMemo(() => {
+    const names = new Set(SERVICE_CATEGORIES);
+    (vendors || []).forEach((v) => names.add(v.name));
+    (masters || []).forEach((m) => names.add(m.role));
+    return [...names];
+  }, [vendors, masters]);
+  const areas = useMemo(() => {
+    const set = new Set();
+    (vendors || []).forEach((v) => { const area = (v.address || '').split(',')[0].trim(); if (area) set.add(area); });
+    return [...set];
+  }, [vendors]);
+
+  const cell = 'flex items-center gap-3 px-5 py-3.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 focus-within:bg-gray-50 dark:focus-within:bg-slate-800 transition min-w-0';
+  const label = 'block text-xs font-bold text-gray-900 dark:text-white';
+  const input = 'w-full bg-transparent text-sm text-gray-600 dark:text-gray-300 focus:outline-none placeholder:text-gray-400';
+  const divider = 'hidden lg:block w-px h-10 bg-gray-200 dark:bg-slate-700 self-center';
 
   return (
-    <section className="relative isolate overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] pt-32 sm:pt-44 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 shadow-2xl shadow-slate-900/20">
-      <HeroBackground />
+    <div className="relative">
+      <section className="relative isolate overflow-hidden pt-32 sm:pt-40 pb-28 sm:pb-32 px-4 sm:px-6 lg:px-10">
+        <HeroBackground />
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-7 space-y-7 text-left">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-black text-white/90 uppercase tracking-[0.2em]">
-            <Sparkles className="w-3.5 h-3.5 text-rose-300" /> Salons &amp; services on demand
+        <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-7 space-y-7 text-left">
+            <p className="text-sm sm:text-base font-semibold text-white/70">Salons, spas, garages, groomers and home pros in one place</p>
+
+            <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
+              Book top <br />
+              <span key={current?.word} className="text-rose-300 inline-block py-1 whitespace-nowrap slider-text-animate">
+                {current?.word}
+              </span>
+              <br />
+              near you.
+            </h1>
+
+            <p className="text-white/75 text-base sm:text-lg max-w-xl leading-relaxed">
+              Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians
+              and mechanics. See real free slots and book in seconds.
+            </p>
+
+            <ServiceChips spotlights={all} onGo={navigate} />
+            <TrustRow vendors={vendors} masters={masters} />
           </div>
 
-          <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
-            Book Top <br />
-            <span key={current?.word} className="bg-gradient-to-r from-rose-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
-              {current?.word}
-            </span>
-            <br />
-            Near You.
-          </h1>
-
-          <p className="text-white/80 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
-            Salons and beauty first, plus spas, car care, pet grooming and trusted freelance masters: plumbers, electricians,
-            mechanics and more. Book any appointment in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
-          </p>
-
-          <ServiceChips spotlights={all} onGo={navigate} />
-          <TrustRow vendors={vendors} masters={masters} />
+          <Showcase spotlights={spotlights} active={index} setActive={setActive} setPaused={setPaused} onOpen={openSpot} onBook={bookSpot} />
         </div>
+      </section>
 
-        <Showcase
-          spotlights={spotlights}
-          active={index}
-          setActive={setActive}
-          paused={paused}
-          setPaused={setPaused}
-          onOpen={openSpot}
-          onBook={bookSpot}
-        />
+      {/* Search bar sits across the hero's bottom edge */}
+      <div className="relative z-10 -mt-14 sm:-mt-16 px-4 sm:px-6 lg:px-10">
+        <form
+          onSubmit={(e) => { e.preventDefault(); search(); }}
+          className="max-w-[1600px] mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.18)] border border-gray-100 dark:border-slate-800 p-2"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-stretch gap-1">
+            <label className={`${cell} lg:flex-[1.6]`}>
+              <Search className="w-5 h-5 text-gray-400 shrink-0" />
+              <span className="w-full min-w-0">
+                <span className={label}>What</span>
+                <input value={form.q} onChange={set('q')} list="hero-what" placeholder="Haircut, massage, plumber, car wash" className={input} />
+                <datalist id="hero-what">{suggestions.map((n) => <option key={n} value={n} />)}</datalist>
+              </span>
+            </label>
+            <span className={divider} />
+            <label className={`${cell} lg:flex-1`}>
+              <MapPin className="w-5 h-5 text-gray-400 shrink-0" />
+              <span className="w-full min-w-0">
+                <span className={label}>Where</span>
+                <input value={form.location} onChange={set('location')} list="hero-where" placeholder="Area or city" className={input} />
+                <datalist id="hero-where">{areas.map((n) => <option key={n} value={n} />)}</datalist>
+              </span>
+            </label>
+            <span className={divider} />
+            <label className={`${cell} lg:flex-1`}>
+              <Calendar className="w-5 h-5 text-gray-400 shrink-0" />
+              <span className="w-full min-w-0">
+                <span className={label}>Date</span>
+                <input type="date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
+              </span>
+            </label>
+            <span className={divider} />
+            <label className={`${cell} lg:flex-1`}>
+              <Clock className="w-5 h-5 text-gray-400 shrink-0" />
+              <span className="w-full min-w-0">
+                <span className={label}>Time</span>
+                <select value={form.time} onChange={set('time')} className={`${input} cursor-pointer -ml-1 [&>option]:bg-white [&>option]:dark:bg-slate-900`}>
+                  <option>Any Time</option>
+                  <option>Morning (9AM - 12PM)</option>
+                  <option>Afternoon (12PM - 4PM)</option>
+                  <option>Evening (4PM - 9PM)</option>
+                </select>
+              </span>
+            </label>
+            <button
+              type="submit"
+              className="lg:ml-1 px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition flex items-center justify-center gap-2 text-base whitespace-nowrap"
+            >
+              <Search className="w-5 h-5" /> Search
+            </button>
+          </div>
+        </form>
       </div>
-
-      <form
-        onSubmit={(e) => { e.preventDefault(); search(); }}
-        className="max-w-7xl mx-auto mt-14 bg-white/95 dark:bg-slate-900/90 backdrop-blur-2xl rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_30px_80px_rgba(2,6,23,0.35)] p-4 sm:p-5 border border-white/70 dark:border-slate-700/60"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] gap-3">
-          <div className={field}>
-            <div className={bubble}><Search className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
-            <div className="w-full">
-              <label className={label}>Service or Business</label>
-              <input value={form.q} onChange={set('q')} placeholder="Haircut, plumber..." className={input} />
-            </div>
-          </div>
-          <div className={field}>
-            <div className={bubble}><MapPin className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
-            <div className="w-full">
-              <label className={label}>Location</label>
-              <input value={form.location} onChange={set('location')} placeholder="City or Zip Code" className={input} />
-            </div>
-          </div>
-          <div className={field}>
-            <div className={bubble}><Calendar className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
-            <div className="w-full">
-              <label className={label}>Date</label>
-              <input type="date" min={todayISO()} value={form.date} onChange={set('date')} className={`${input} cursor-pointer`} />
-            </div>
-          </div>
-          <div className={field}>
-            <div className={bubble}><Clock className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
-            <div className="w-full">
-              <label className={label}>Time Slot</label>
-              <select value={form.time} onChange={set('time')} className="w-full bg-transparent text-sm font-bold text-gray-900 dark:text-white focus:outline-none cursor-pointer [&>option]:bg-white [&>option]:dark:bg-slate-900">
-                <option>Any Time</option>
-                <option>Morning (9AM - 12PM)</option>
-                <option>Afternoon (12PM - 4PM)</option>
-                <option>Evening (4PM - 9PM)</option>
-              </select>
-            </div>
-          </div>
-          <button
-            type="submit"
-            className="sm:col-span-2 lg:col-span-1 px-7 py-4 bg-gradient-to-r from-brand-700 via-brand-600 to-rose-500 hover:opacity-95 text-white font-black rounded-2xl shadow-lg shadow-brand-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2 group text-base whitespace-nowrap"
-          >
-            <Sparkles className="w-5 h-5 transition-transform group-hover:rotate-12" /> Explore Now
-          </button>
-        </div>
-      </form>
-    </section>
+    </div>
   );
 }

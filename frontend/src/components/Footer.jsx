@@ -23,7 +23,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0b0714] text-white py-16 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex items-center gap-2 pb-6 border-b border-white/15">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 via-rose-500 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/40">
             <Sparkles className="w-5 h-5" />
