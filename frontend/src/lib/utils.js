@@ -7,7 +7,18 @@ export const CATEGORIES = [
   { name: 'Pet Grooming', icon: 'Heart', bgGradient: 'bg-gradient-to-br from-pink-400 via-rose-500 to-amber-500', glowColor: 'shadow-pink-500/50', borderColor: 'border-pink-300/60' },
 ];
 
-export const HERO_PHRASES = ['Stylists &', 'Therapists &', 'Colorists &', 'Technicians &'];
+// Rotating hero word. Salon & beauty roles come first (core business), then other services.
+export const HERO_PHRASES = ['Hair Stylists', 'Makeup Artists', 'Spa Therapists', 'Nail Artists', 'Barbers', 'Car Detailers', 'Home Cleaners', 'Pet Groomers'];
+
+// Quick service chips under the hero text: salon first and highlighted.
+export const HERO_SERVICES = [
+  { label: 'Salon & Hair', to: '/salons?q=Hair%20Styling', primary: true },
+  { label: 'Spa & Massage', to: '/salons?q=Spa%20%26%20Massage' },
+  { label: 'Nails & Beauty', to: '/salons?q=Nails%20%26%20Beauty' },
+  { label: 'Car Care', to: '/salons?q=Car%20Care' },
+  { label: 'Home Cleaning', to: '/masters?q=clean' },
+  { label: 'Pet Grooming', to: '/salons?q=Pet' },
+];
 
 export const PRODUCT_CATEGORIES = ['all', 'Hair Care', 'Skincare', 'Styling Tools', 'Nails'];
 

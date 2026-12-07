@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Calendar, Check, CheckCircle2, Clock, MapPin, Search, Sparkles, Star } from '../icons';
-import { HERO_PHRASES, todayISO } from '../lib/utils';
+import { Calendar, CheckCircle2, Clock, MapPin, Search, Sparkles, Star } from '../icons';
+import { HERO_PHRASES, HERO_SERVICES, todayISO } from '../lib/utils';
 import { useNavigate } from '../router';
 
 // Self-hosted photos (see scripts/fetch_assets.sh).
@@ -14,7 +14,6 @@ const AVATARS = [
   '/images/photo-1544005313-94ddf0286df2.jpg',
   '/images/photo-1524504388940-b1c1722653e1.jpg',
 ];
-const PERKS = ['Instant confirmation', 'Verified salons', 'Pay online or at venue'];
 
 function HeroBackground() {
   return (
@@ -139,22 +138,39 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-7 text-left">
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-black text-white/90 uppercase tracking-[0.2em]">
-            <Sparkles className="w-3.5 h-3.5 text-rose-300" /> Beauty on demand
+            <Sparkles className="w-3.5 h-3.5 text-rose-300" /> Salons &amp; services on demand
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+          <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
             Book Top <br />
-            <span key={phrase} className="bg-gradient-to-r from-rose-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 slider-text-animate">
+            <span key={phrase} className="bg-gradient-to-r from-rose-300 via-pink-400 to-fuchsia-400 bg-clip-text text-transparent inline-block py-1 whitespace-nowrap slider-text-animate">
               {HERO_PHRASES[phrase]}
             </span>
             <br />
-            Beauty Experts
+            Near You.
           </h1>
 
           <p className="text-white/80 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
-            Book top-tier hair stylists, rejuvenating spa treatments, and professional beauty experts instantly with{' '}
-            <span className="text-rose-300 font-bold">live slot scheduling.</span>
+            Salons and beauty experts first, plus spa, nails, car care, home cleaning and pet grooming. Compare verified
+            providers and book in seconds with <span className="text-rose-300 font-bold">live slot scheduling.</span>
           </p>
+
+          <div className="flex flex-wrap gap-2">
+            {HERO_SERVICES.map((svc) => (
+              <button
+                key={svc.label}
+                type="button"
+                onClick={() => navigate(svc.to)}
+                className={`px-4 py-2 rounded-full text-xs font-extrabold transition backdrop-blur-md ${
+                  svc.primary
+                    ? 'bg-gradient-to-r from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40 hover:opacity-95'
+                    : 'bg-white/10 border border-white/20 text-white/90 hover:bg-white/20'
+                }`}
+              >
+                {svc.label}
+              </button>
+            ))}
+          </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div className="flex items-center gap-3">
@@ -167,19 +183,9 @@ export default function Hero() {
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
                 </div>
-                <p className="text-xs font-semibold text-white/70">Loved by clients across the city</p>
+                <p className="text-xs font-semibold text-white/70">Verified salons &amp; pros · instant confirmation</p>
               </div>
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {PERKS.map((perk) => (
-                <li key={perk} className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white/80">
-                  <span className="w-5 h-5 rounded-full bg-emerald-400/20 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-emerald-300" strokeWidth={3} />
-                  </span>
-                  {perk}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
@@ -195,7 +201,7 @@ export default function Hero() {
             <div className={bubble}><Search className="w-4 h-4 text-brand-500 group-hover:scale-110 transition" /></div>
             <div className="w-full">
               <label className={label}>Service or Salon</label>
-              <input value={form.q} onChange={set('q')} placeholder="Haircut, Spa, Nails..." className={input} />
+              <input value={form.q} onChange={set('q')} placeholder="Haircut, Spa, Car wash..." className={input} />
             </div>
           </div>
           <div className={field}>
