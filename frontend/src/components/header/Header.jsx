@@ -87,7 +87,7 @@ export default function Header() {
   return (
     <header className="fixed top-3 left-2 right-2 sm:left-6 sm:right-6 max-w-[1600px] mx-auto z-40">
       <div
-        className={`h-16 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 sm:px-4 rounded-full border backdrop-blur-2xl transition-all duration-300 ${
+        className={`h-16 grid grid-cols-[auto_1fr_auto] items-center gap-3 px-3 sm:px-4 rounded-full border backdrop-blur-2xl transition-all duration-300 ${
           scrolled
             ? 'bg-white/95 dark:bg-slate-900/95 border-gray-200/70 dark:border-slate-800 shadow-[0_10px_40px_rgba(15,23,42,0.12)]'
             : 'bg-white/85 dark:bg-slate-900/85 border-white/80 dark:border-slate-800/80 shadow-[0_10px_40px_rgba(15,23,42,0.18)]'
@@ -126,11 +126,13 @@ export default function Header() {
           {!isBusiness && (
             <NavLink
               to="/partner"
-              className={({ isActive }) => `hidden xl:flex h-10 items-center gap-1.5 px-4 mr-1 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
+              title="For Business"
+              aria-label="For Business"
+              className={({ isActive }) => `hidden lg:flex h-10 items-center gap-1.5 px-3 2xl:px-4 mr-0.5 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
                 isActive ? 'text-brand-600 bg-brand-50 dark:bg-slate-800' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800'
               }`}
             >
-              <Briefcase className="w-4 h-4" /> For Business
+              <Briefcase className="w-[18px] h-[18px] 2xl:w-4 2xl:h-4" /> <span className="hidden 2xl:inline">For Business</span>
             </NavLink>
           )}
 
@@ -178,10 +180,10 @@ export default function Header() {
             </div>
           ) : (
             <div className="hidden sm:flex items-center gap-1">
-              <button type="button" onClick={() => go('/login')} className="h-10 flex items-center gap-1.5 px-4 rounded-full text-[13px] font-bold text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+              <button type="button" onClick={() => go('/login')} className="h-10 flex items-center gap-1.5 px-4 rounded-full whitespace-nowrap text-[13px] font-bold text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
                 <LogIn className="w-4 h-4" /> Sign in
               </button>
-              <button type="button" onClick={() => go('/login?mode=register')} className="h-10 flex items-center gap-1.5 px-5 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white text-[13px] font-bold shadow-md shadow-brand-500/30 hover:shadow-lg hover:shadow-brand-500/40 transition">
+              <button type="button" onClick={() => go('/login?mode=register')} className="h-10 flex items-center gap-1.5 px-5 rounded-full whitespace-nowrap bg-gradient-to-r from-brand-600 to-accent-600 text-white text-[13px] font-bold shadow-md shadow-brand-500/30 hover:shadow-lg hover:shadow-brand-500/40 transition">
                 <UserPlus className="w-4 h-4" /> Sign up
               </button>
             </div>
