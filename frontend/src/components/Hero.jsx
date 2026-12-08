@@ -7,7 +7,7 @@ import { useNavigate } from '../router';
 import HeroSearch from './HeroSearch';
 
 // Self-hosted photos (see scripts/fetch_assets.sh).
-const HERO_BG = '/images/hero-salon-2400.jpg';
+const HERO_BG = '/images/hero/salon.jpg'; // warm-graded copies live in /images/hero
 const HERO_BG_FALLBACK = '/images/photo-1521590832167-7bcbfaa6381f.jpg';
 const ROTATE_MS = 4500;
 
@@ -103,16 +103,16 @@ function useSpotlightBooking(spot) {
  */
 const SCENE_FOR = {
   'Hair Stylists': HERO_BG,
-  'Makeup Artists': '/images/photo-1560066984-138dadb4c035.jpg',
-  'Spa Therapists': '/images/photo-1540555700478-4be289fbecef.jpg',
-  'Nail Artists': '/images/photo-1604654894610-df63bc536371.jpg',
-  Barbers: '/images/photo-1521590832167-7bcbfaa6381f.jpg',
-  'Car Detailers': '/images/photo-1487754180451-c456f719a1fc.jpg',
-  Mechanics: '/images/photo-1619642751034-765dfdf7c58e.jpg',
-  Plumbers: '/images/photo-1585704032915-c3400ca199e7.jpg',
-  Electricians: '/images/photo-1621905251189-08b45d6a269e.jpg',
-  'Home Cleaners': '/images/photo-1581578731548-c64695cc6952.jpg',
-  'Pet Groomers': '/images/photo-1516734212186-a967f81ad0d7.jpg',
+  'Makeup Artists': '/images/hero/makeup.jpg',
+  'Spa Therapists': '/images/hero/spa.jpg',
+  'Nail Artists': '/images/hero/nails.jpg',
+  Barbers: '/images/hero/barber.jpg',
+  'Car Detailers': '/images/hero/car.jpg',
+  Mechanics: '/images/hero/mechanic.jpg',
+  Plumbers: '/images/hero/plumber.jpg',
+  Electricians: '/images/hero/electrician.jpg',
+  'Home Cleaners': '/images/hero/cleaning.jpg',
+  'Pet Groomers': '/images/hero/pets.jpg',
 };
 
 /**
@@ -132,9 +132,9 @@ const TONE = {
     ring: 'ring-white',
   },
   dark: {
-    title: 'text-[#fffaf5] [text-shadow:0_2px_20px_rgba(60,20,20,0.45)]',
+    title: 'text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.4)]',
     word: 'from-amber-200 via-rose-300 to-pink-300 drop-shadow-[0_2px_16px_rgba(60,20,20,0.55)]',
-    body: 'text-[#fdeee6] [text-shadow:0_1px_10px_rgba(60,20,20,0.6)]',
+    body: 'text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]',
     mark: 'text-amber-200',
     meta: 'text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]',
     ring: 'ring-slate-900',
@@ -150,7 +150,7 @@ function HeroBackground({ word }) {
   }, [src]);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] bg-[#2a1416]">
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] bg-stone-900">
       {shown.map((url) => (
         <img
           key={url}
@@ -164,10 +164,9 @@ function HeroBackground({ word }) {
         />
       ))}
       {/* Readability: darken only the text side; the right side stays clear */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/25 via-rose-400/10 to-orange-300/20 mix-blend-soft-light" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2a1416]/85 via-[#3a1a1c]/55 to-[#3a1a1c]/25 lg:via-[#3a1a1c]/45 lg:to-transparent lg:w-[72%]" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#2a1416]/55 to-transparent" />
-      <div className="absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full bg-amber-400/15 blur-3xl" />
+      {/* Readability only: a neutral fade behind the text; the photos carry the warmth */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/15 lg:via-black/30 lg:to-transparent lg:w-[70%]" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
     </div>
   );
 }
