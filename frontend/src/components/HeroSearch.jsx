@@ -106,21 +106,21 @@ function Field({ id, open, setOpen, Icon, label, value, placeholder, className =
         type="button"
         onClick={() => setOpen(active ? null : id)}
         aria-expanded={active}
-        className={`group w-full h-full flex items-center gap-3 px-3 sm:px-4 py-2.5 rounded-2xl text-left transition ${
-          active ? 'bg-white/15 ring-1 ring-white/30' : 'hover:bg-white/10'
+        className={`group w-full h-full flex items-center gap-3 px-3 lg:px-5 py-2.5 lg:py-3 rounded-2xl lg:rounded-full text-left transition ${
+          active ? 'bg-white dark:bg-slate-800 shadow-[0_10px_30px_rgba(15,23,42,0.16)]' : 'hover:bg-gray-100 dark:hover:bg-slate-800/70'
         }`}
       >
-        <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition ${
-          active ? 'bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/40' : 'bg-white/10 text-white/80 group-hover:text-white'
+        <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition ${
+          active ? 'bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-md shadow-brand-500/40' : 'bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-rose-300'
         }`}
         >
           <Icon className="w-4 h-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[10px] font-black uppercase tracking-widest text-white/50">{label}</span>
-          <span className={`block truncate text-sm font-bold ${value ? 'text-white' : 'text-white/55'}`}>{value || placeholder}</span>
+          <span className="block text-xs font-extrabold text-gray-900 dark:text-white truncate">{label}</span>
+          <span className={`block truncate text-sm ${value ? 'font-semibold text-gray-700 dark:text-gray-200' : 'text-gray-400'}`}>{value || placeholder}</span>
         </span>
-        <ChevronDown className={`w-4 h-4 text-white/50 shrink-0 transition-transform ${active ? 'rotate-180 text-white' : ''}`} />
+        <ChevronDown className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${active ? 'rotate-180 text-gray-700 dark:text-white' : ''}`} />
       </button>
 
       {active && (
@@ -159,6 +159,14 @@ export default function HeroSearch({ vendors, masters }) {
   const [locating, setLocating] = useState(false);
   const [typed, setTyped] = useState('');
   const filtersPop = useRef(null);
+  useEffect(() => {
+    const openWhat = () => {
+      ref.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setOpen('what');
+    };
+    window.addEventListener('hero-search:open', openWhat);
+    return () => window.removeEventListener('hero-search:open', openWhat);
+  }, []);
   useRevealOnPhone(filtersPop, open === 'filters');
 
   /* Options built from live data */
@@ -260,7 +268,7 @@ export default function HeroSearch({ vendors, masters }) {
     <form
       ref={ref}
       onSubmit={submit}
-      className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[1.75rem] sm:rounded-[2rem] p-2 sm:p-2.5 bg-slate-950/45 backdrop-blur-2xl border border-white/15 shadow-[0_30px_80px_rgba(2,6,23,0.45)]"
+      className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3 bg-white/10 dark:bg-slate-950/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(2,6,23,0.40)]"
     >
       {/* Who to book */}
       <div className="flex items-center justify-between gap-3 px-1 pb-2">
@@ -278,7 +286,7 @@ export default function HeroSearch({ vendors, masters }) {
       </div>
 
       {/* Fields */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-stretch gap-1 rounded-[1.5rem] bg-white/[0.06] border border-white/10 p-1.5">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-1 lg:gap-0 p-1.5 lg:p-2 rounded-[1.6rem] lg:rounded-full shadow-[0_20px_50px_rgba(2,6,23,0.25)] transition-colors ${open && open !== 'filters' ? 'bg-gray-100 dark:bg-slate-950' : 'bg-white dark:bg-slate-900'}`}>
         <Field
           id="what" open={open} setOpen={setOpen} Icon={Search}
           label={isMaster ? 'What do you need done?' : 'What are you booking?'}
@@ -337,6 +345,8 @@ export default function HeroSearch({ vendors, masters }) {
         </Field>
 
         {isMaster ? (
+          <>
+          <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
           <Field
             id="place" open={open} setOpen={setOpen} Icon={MapPin} label="Where should it happen?"
             value={PLACES.find((p) => p.value === form.place)?.label} placeholder="Anywhere" className="sm:col-span-2 lg:flex-1"
@@ -351,8 +361,11 @@ export default function HeroSearch({ vendors, masters }) {
               </button>
             ))}
           </Field>
+          </>
         ) : (
           <>
+
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="lg:flex-1">
               <button type="button" onClick={locate} disabled={locating} className={`${optionClass(false)} bg-gradient-to-r from-brand-50 to-accent-50 dark:from-slate-800 dark:to-slate-800`}>
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white flex items-center justify-center">
@@ -380,6 +393,8 @@ export default function HeroSearch({ vendors, masters }) {
               </div>
             </Field>
 
+
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field id="when" open={open} setOpen={setOpen} Icon={Calendar} label="When" value={prettyDate(form.date)} className="lg:flex-1" width="w-[24rem]">
               <p className={groupTitle}>Next 7 days</p>
               <div className="grid grid-cols-4 gap-1.5 px-1">
@@ -404,6 +419,8 @@ export default function HeroSearch({ vendors, masters }) {
               </label>
             </Field>
 
+
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field
               id="time" open={open} setOpen={setOpen} Icon={Clock} label="Time"
               value={TIMES.find((t) => t.value === form.time)?.label} className="lg:flex-[0.85]" align="right" width="w-[18rem]"
@@ -424,7 +441,7 @@ export default function HeroSearch({ vendors, masters }) {
 
         <button
           type="submit"
-          className="group sm:col-span-2 lg:ml-1 h-14 px-8 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-base shadow-lg shadow-brand-500/40 hover:shadow-xl hover:shadow-brand-500/50 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
+          className="group sm:col-span-2 lg:ml-2 h-12 lg:h-14 px-7 rounded-2xl lg:rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-base shadow-lg shadow-brand-500/40 hover:shadow-xl hover:shadow-brand-500/50 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
         >
           <Search className="w-5 h-5" /> {isMaster ? 'Find masters' : 'Search'}
           <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />

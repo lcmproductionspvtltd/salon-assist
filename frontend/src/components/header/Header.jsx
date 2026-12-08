@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
-  Briefcase, CalendarCheck, ChevronDown, Compass, Heart, LogIn, LogOut, Menu, Moon, Package, ShoppingBag, Sparkles, Store, Sun,
+  Briefcase, CalendarCheck, ChevronDown, Compass, Heart, LogIn, LogOut, Menu, Moon, Package, Search, ShoppingBag, Sparkles, Store, Sun,
   UserPlus, Users, X,
 } from '../../icons';
 import { NavLink, useLocation, useNavigate } from '../../router';
@@ -16,20 +16,22 @@ const NAV = [
   { to: '/bookings', label: 'Bookings', Icon: CalendarCheck, badge: 'bookings' },
 ];
 
+/* One size for every control in the bar: 40px tall, fully rounded. */
 const navClass = ({ isActive }) =>
-  `relative flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl transition ${
+  `relative h-9 flex items-center gap-1.5 px-3 xl:px-3.5 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
     isActive
-      ? 'text-brand-600 dark:text-brand-400 bg-brand-50/80 dark:bg-brand-500/10'
-      : 'text-gray-800 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-gray-50/80 dark:hover:bg-slate-800/60'
+      ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-[0_2px_10px_rgba(15,23,42,0.08)]'
+      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
   }`;
 
-const iconBtn = 'relative p-2 rounded-xl border border-white/70 dark:border-slate-700 text-gray-800 dark:text-gray-200 bg-white/70 dark:bg-slate-800/70 hover:bg-white/90 dark:hover:bg-slate-800 transition shrink-0 shadow-sm';
+const iconBtn = 'relative w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition';
+const divider = 'hidden sm:block w-px h-6 bg-gray-200 dark:bg-slate-700 mx-1';
 
 /** Count bubble that "pops" whenever the number changes. */
-function Badge({ count, color }) {
+function Badge({ count }) {
   if (!count) return null;
   return (
-    <span key={count} className={`badge-pop absolute -top-1.5 -right-1.5 min-w-[1.1rem] h-[1.1rem] px-1 ${color} text-white text-[9px] rounded-full flex items-center justify-center font-black ring-2 ring-white dark:ring-slate-900`}>
+    <span key={count} className="badge-pop absolute top-0.5 right-0.5 min-w-[1.05rem] h-[1.05rem] px-1 bg-gradient-to-r from-brand-600 to-accent-600 text-white text-[9px] rounded-full flex items-center justify-center font-black ring-2 ring-white dark:ring-slate-900">
       {count > 99 ? '99+' : count}
     </span>
   );
@@ -48,6 +50,7 @@ export default function Header() {
   const { user, counts, wishKeys, setWishlistOpen, dark, toggleDark, signOut } = useApp();
   const [menu, setMenu] = useState(null); // 'cart' | 'user' | null
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const cartRef = useRef(null);
@@ -58,6 +61,13 @@ export default function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useOutside(cartRef, () => setMenu((m) => (m === 'cart' ? null : m)));
   useOutside(userRef, () => setMenu((m) => (m === 'user' ? null : m)));
 
@@ -65,131 +75,163 @@ export default function Header() {
   const go = (path) => { setMobileOpen(false); navigate(path); };
   const isBusiness = user?.role === 'business';
 
-  const mobileItem = 'flex items-center gap-3 w-full text-left py-2.5 font-bold text-gray-800 dark:text-white hover:text-brand-600 border-b border-gray-100 dark:border-slate-800/60';
+  /* Search button: on the home page jump to the hero search, elsewhere open Businesses. */
+  const openSearch = () => {
+    setMobileOpen(false);
+    if (pathname === '/') window.dispatchEvent(new CustomEvent('hero-search:open'));
+    else navigate('/salons');
+  };
+
+  const mobileItem = 'flex items-center gap-3 w-full text-left px-3 py-3 rounded-2xl font-bold text-gray-800 dark:text-white hover:bg-gray-50 dark:hover:bg-slate-800 transition';
 
   return (
     <header className="fixed top-3 left-2 right-2 sm:left-6 sm:right-6 max-w-[1600px] mx-auto z-40">
-      <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/90 dark:border-slate-800/90 rounded-[1.75rem] sm:rounded-[2rem] shadow-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 transition-all duration-300">
+      <div
+        className={`h-16 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 sm:px-4 rounded-full border backdrop-blur-2xl transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 dark:bg-slate-900/95 border-gray-200/70 dark:border-slate-800 shadow-[0_10px_40px_rgba(15,23,42,0.12)]'
+            : 'bg-white/85 dark:bg-slate-900/85 border-white/80 dark:border-slate-800/80 shadow-[0_10px_40px_rgba(15,23,42,0.18)]'
+        }`}
+      >
         {/* Brand */}
-        <button type="button" className="flex items-center gap-1.5 shrink-0 min-w-0 text-left" onClick={() => go('/')} aria-label="Salon Assist home">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[0.9rem] bg-gradient-to-tr from-brand-600 via-rose-500 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/40 shrink-0">
-            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-          </div>
-          <div className="truncate">
-            <span className="text-sm sm:text-[15px] font-extrabold bg-gradient-to-r from-gray-900 via-brand-600 to-accent-600 dark:from-white dark:via-brand-400 dark:to-accent-400 bg-clip-text text-transparent truncate block">Salon Assist</span>
-            <span className="block text-[8px] sm:text-[9px] font-extrabold text-gray-500 dark:text-gray-400 tracking-wider uppercase truncate">Salons &amp; Services</span>
-          </div>
+        <button type="button" className="flex items-center gap-2.5 min-w-0 text-left justify-self-start" onClick={() => go('/')} aria-label="Salon Assist home">
+          <span className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-600 via-rose-500 to-accent-600 flex items-center justify-center text-white shadow-md shadow-brand-500/40 shrink-0">
+            <Sparkles className="w-[18px] h-[18px]" />
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block text-[15px] font-black tracking-tight text-gray-900 dark:text-white truncate">
+              Salon<span className="bg-gradient-to-r from-brand-600 to-accent-600 bg-clip-text text-transparent"> Assist</span>
+            </span>
+            <span className="hidden sm:block text-[10px] font-bold text-gray-500 dark:text-gray-400 truncate">Book any service, salon first</span>
+          </span>
         </button>
 
-        {/* Primary navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 font-semibold text-[13px] 2xl:text-sm" aria-label="Main">
+        {/* Primary navigation: one segmented pill, centred */}
+        <nav className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-gray-100/80 dark:bg-slate-800/80 justify-self-center" aria-label="Main">
           {NAV.map(({ to, label, Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end} className={navClass}>
               <Icon className="w-4 h-4" /> {label}
               {badge && counts[badge] > 0 && (
-                <span className="ml-0.5 px-1.5 py-px rounded-full bg-brand-500 text-white text-[9px] font-black">{counts[badge]}</span>
+                <span className="min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-brand-600 text-white text-[9px] font-black flex items-center justify-center">{counts[badge]}</span>
               )}
             </NavLink>
           ))}
-          {!isBusiness && (
-            <NavLink to="/partner" className={({ isActive }) => `ml-1 hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold transition ${isActive ? 'border-brand-500 text-brand-600' : 'border-gray-200 dark:border-slate-700 text-gray-600 dark:text-gray-300 hover:border-brand-300 hover:text-brand-600'}`}>
-              <Briefcase className="w-3.5 h-3.5" /> For Business
-            </NavLink>
-          )}
           {isBusiness && (
             <NavLink to="/partner" className={navClass}><Briefcase className="w-4 h-4" /> Dashboard</NavLink>
           )}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button onClick={toggleDark} className={`${iconBtn} hidden sm:block`} title={dark ? 'Light mode' : 'Dark mode'} aria-label="Toggle theme">
-            {dark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-accent-500" />}
-          </button>
+        {/* Actions: same-size round buttons, then account */}
+        <div className="flex items-center justify-self-end gap-0.5 sm:gap-1">
+          {!isBusiness && (
+            <NavLink
+              to="/partner"
+              className={({ isActive }) => `hidden xl:flex h-10 items-center gap-1.5 px-4 mr-1 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
+                isActive ? 'text-brand-600 bg-brand-50 dark:bg-slate-800' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Briefcase className="w-4 h-4" /> For Business
+            </NavLink>
+          )}
 
-          <button onClick={() => setWishlistOpen(true)} className={iconBtn} title="Favorites" aria-label={`Favorites (${wishKeys.size})`}>
-            <Heart className={`w-4 h-4 text-rose-500 ${wishKeys.size ? 'fill-rose-500' : ''}`} />
-            <Badge count={wishKeys.size} color="bg-rose-500" />
+          <button type="button" onClick={openSearch} className={iconBtn} title="Search" aria-label="Search">
+            <Search className="w-[18px] h-[18px]" />
           </button>
-
+          <button type="button" onClick={toggleDark} className={`${iconBtn} hidden sm:flex`} title={dark ? 'Light mode' : 'Dark mode'} aria-label="Toggle theme">
+            {dark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+          </button>
+          <button type="button" onClick={() => setWishlistOpen(true)} className={iconBtn} title="Favorites" aria-label={`Favorites (${wishKeys.size})`}>
+            <Heart className={`w-[18px] h-[18px] ${wishKeys.size ? 'fill-rose-500 text-rose-500' : ''}`} />
+            <Badge count={wishKeys.size} />
+          </button>
           <div className="relative" ref={cartRef}>
-            <button onClick={() => toggle('cart')} className={`${iconBtn} ${menu === 'cart' ? 'ring-2 ring-amber-300' : ''}`} title="Cart" aria-label={`Cart (${counts.cart})`} aria-expanded={menu === 'cart'}>
-              <ShoppingBag className="w-4 h-4 text-amber-500" />
-              <Badge count={counts.cart} color="bg-amber-500" />
+            <button
+              type="button"
+              onClick={() => toggle('cart')}
+              className={`${iconBtn} ${menu === 'cart' ? 'bg-gray-100 dark:bg-slate-800' : ''}`}
+              title="Cart"
+              aria-label={`Cart (${counts.cart})`}
+              aria-expanded={menu === 'cart'}
+            >
+              <ShoppingBag className="w-[18px] h-[18px]" />
+              <Badge count={counts.cart} />
             </button>
             {menu === 'cart' && <CartMenu onClose={() => setMenu(null)} />}
           </div>
 
+          <span className={divider} />
+
           {user ? (
             <div className="relative" ref={userRef}>
               <button
+                type="button"
                 onClick={() => toggle('user')}
                 aria-label="Account menu"
                 aria-expanded={menu === 'user'}
-                className={`flex items-center gap-2 pl-1 pr-1 sm:pr-3 py-1 rounded-2xl border border-white/70 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 hover:bg-white/90 dark:hover:bg-slate-800 shadow-sm transition ${menu === 'user' ? 'ring-2 ring-brand-300' : ''}`}
+                className={`h-10 flex items-center gap-2 pl-1 pr-1 sm:pr-3 rounded-full border border-gray-200 dark:border-slate-700 hover:shadow-md transition ${menu === 'user' ? 'shadow-md' : ''}`}
               >
                 <Avatar user={user} />
-                <span className="hidden sm:block text-xs font-extrabold text-gray-900 dark:text-white max-w-[6rem] truncate">{user.name.split(' ')[0]}</span>
+                <span className="hidden sm:block text-[13px] font-bold text-gray-900 dark:text-white max-w-[6rem] truncate">{user.name.split(' ')[0]}</span>
                 <ChevronDown className={`hidden sm:block w-3.5 h-3.5 text-gray-400 transition-transform ${menu === 'user' ? 'rotate-180' : ''}`} />
               </button>
               {menu === 'user' && <UserMenu onClose={() => setMenu(null)} />}
             </div>
           ) : (
-            <>
-              <button onClick={() => go('/login')} className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-bold text-gray-800 dark:text-gray-100 hover:text-brand-600 hover:bg-gray-50/80 dark:hover:bg-slate-800/60 transition">
+            <div className="hidden sm:flex items-center gap-1">
+              <button type="button" onClick={() => go('/login')} className="h-10 flex items-center gap-1.5 px-4 rounded-full text-[13px] font-bold text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
                 <LogIn className="w-4 h-4" /> Sign in
               </button>
-              <button onClick={() => go('/login?mode=register')} className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 via-rose-500 to-accent-600 animate-gradient text-white text-[13px] font-bold shadow-lg shadow-brand-500/30 hover:opacity-95 transition">
-                <UserPlus className="w-4 h-4" /> <span className="hidden sm:inline">Sign up</span>
+              <button type="button" onClick={() => go('/login?mode=register')} className="h-10 flex items-center gap-1.5 px-5 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white text-[13px] font-bold shadow-md shadow-brand-500/30 hover:shadow-lg hover:shadow-brand-500/40 transition">
+                <UserPlus className="w-4 h-4" /> Sign up
               </button>
-            </>
+            </div>
           )}
 
-          <button onClick={() => setMobileOpen((o) => !o)} className={`${iconBtn} lg:hidden`} aria-label="Menu" aria-expanded={mobileOpen}>
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          <button type="button" onClick={() => setMobileOpen((o) => !o)} className={`${iconBtn} lg:hidden ${mobileOpen ? 'bg-gray-100 dark:bg-slate-800' : ''}`} aria-label="Menu" aria-expanded={mobileOpen}>
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile / tablet menu */}
       {mobileOpen && (
-        <div className="lg:hidden mt-2 rounded-3xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-6 space-y-4 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+        <div className="lg:hidden mt-2 rounded-[1.75rem] border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
           {user ? (
-            <div className="flex items-center gap-3 pb-4 border-b border-gray-100 dark:border-slate-800/60">
+            <div className="flex items-center gap-3 p-3 mb-2 rounded-2xl bg-gray-50 dark:bg-slate-800">
               <Avatar user={user} size="w-11 h-11" text="text-sm" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-extrabold text-gray-900 dark:text-white truncate">{user.name}</p>
                 <p className="text-xs text-gray-500 truncate">{user.email}</p>
               </div>
-              <button onClick={() => { setMobileOpen(false); signOut(); }} className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600" aria-label="Sign out">
+              <button type="button" onClick={() => { setMobileOpen(false); signOut(); }} className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-600 flex items-center justify-center" aria-label="Sign out">
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2 pb-4 border-b border-gray-100 dark:border-slate-800/60">
-              <button onClick={() => go('/login')} className="flex items-center justify-center gap-1.5 py-3 rounded-2xl border border-gray-200 dark:border-slate-700 text-sm font-extrabold text-gray-900 dark:text-white">
+            <div className="grid grid-cols-2 gap-2 mb-2">
+              <button type="button" onClick={() => go('/login')} className="h-12 flex items-center justify-center gap-1.5 rounded-full border border-gray-200 dark:border-slate-700 text-sm font-bold text-gray-900 dark:text-white">
                 <LogIn className="w-4 h-4" /> Sign in
               </button>
-              <button onClick={() => go('/login?mode=register')} className="flex items-center justify-center gap-1.5 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-600 text-white text-sm font-extrabold shadow-lg">
+              <button type="button" onClick={() => go('/login?mode=register')} className="h-12 flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white text-sm font-bold shadow-lg shadow-brand-500/30">
                 <UserPlus className="w-4 h-4" /> Sign up
               </button>
             </div>
           )}
 
           {NAV.map(({ to, label, Icon, badge }) => (
-            <button key={to} onClick={() => go(to)} className={`${mobileItem} ${pathname === to ? 'text-brand-600 dark:text-brand-400' : ''}`}>
-              <Icon className="w-5 h-5 text-brand-500" /> {label}
-              {badge && counts[badge] > 0 && <span className="ml-auto px-2 py-0.5 rounded-full bg-brand-500 text-white text-[10px] font-black">{counts[badge]}</span>}
+            <button key={to} type="button" onClick={() => go(to)} className={`${mobileItem} ${pathname === to ? 'bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-brand-400' : ''}`}>
+              <Icon className="w-5 h-5" /> {label}
+              {badge && counts[badge] > 0 && <span className="ml-auto px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-black">{counts[badge]}</span>}
             </button>
           ))}
-          <button onClick={() => go('/partner')} className={mobileItem}>
-            <Briefcase className="w-5 h-5 text-accent-500" /> {isBusiness ? 'Partner Dashboard' : 'For Business'}
+          <button type="button" onClick={() => go('/partner')} className={mobileItem}>
+            <Briefcase className="w-5 h-5" /> {isBusiness ? 'Partner Dashboard' : 'For Business'}
           </button>
 
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-sm font-bold text-gray-800 dark:text-white">Theme</span>
-            <button onClick={toggleDark} className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs font-extrabold text-gray-800 dark:text-gray-100">
-              {dark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-accent-500" />} {dark ? 'Light' : 'Dark'}
+          <div className="flex items-center justify-between mt-2 px-3 py-2 rounded-2xl bg-gray-50 dark:bg-slate-800">
+            <span className="text-sm font-bold text-gray-800 dark:text-white">Appearance</span>
+            <button type="button" onClick={toggleDark} className="h-9 flex items-center gap-2 px-3 rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs font-bold text-gray-800 dark:text-gray-100">
+              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />} {dark ? 'Light' : 'Dark'}
             </button>
           </div>
         </div>
