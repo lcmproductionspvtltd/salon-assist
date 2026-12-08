@@ -268,7 +268,7 @@ export default function HeroSearch({ vendors, masters }) {
     <form
       ref={ref}
       onSubmit={submit}
-      className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3 bg-white/10 dark:bg-slate-950/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+      className="relative mt-10 sm:mt-14 rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3 bg-white/10 dark:bg-slate-950/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
     >
       {/* Who to book */}
       <div className="flex items-center justify-between gap-3 px-1 pb-2">
@@ -366,7 +366,7 @@ export default function HeroSearch({ vendors, masters }) {
           <>
 
             <span aria-hidden="true" className="hidden xl:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
-            <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="xl:flex-1">
+            <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="sm:col-span-2 xl:col-span-1 xl:flex-1">
               <button type="button" onClick={locate} disabled={locating} className={`${optionClass(false)} bg-gradient-to-r from-brand-50 to-accent-50 dark:from-slate-800 dark:to-slate-800`}>
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white flex items-center justify-center">
                   {locating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Compass className="w-4 h-4" />}
