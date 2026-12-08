@@ -1,0 +1,1256 @@
+{
+  "chrome-desktop-original": {
+    "header": {
+      "x": 24,
+      "y": 12,
+      "w": 1240,
+      "h": 86,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "20px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 95,
+      "y": 36,
+      "w": 102,
+      "h": 24,
+      "font": "16px/24px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 436,
+      "y": 45,
+      "w": 72,
+      "h": 20,
+      "font": "14px/20px 600 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 1288,
+      "h": 792,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "176px 32px 80px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 196,
+      "y": 176,
+      "w": 896,
+      "h": 16,
+      "font": "12px/16px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "2.4px"
+    },
+    "h1": {
+      "x": 196,
+      "y": 208,
+      "w": 896,
+      "h": 224,
+      "font": "72px/72px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1.8px"
+    },
+    "heroP": {
+      "x": 196,
+      "y": 448,
+      "w": 576,
+      "h": 56,
+      "font": "18px/28px 500 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchCard": {
+      "x": 217,
+      "y": 557,
+      "w": 854,
+      "h": 66,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 217,
+      "y": 557,
+      "w": 205,
+      "h": 66,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "12px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 217,
+      "y": 635,
+      "w": 854,
+      "h": 56,
+      "font": "16px/24px 900 \"Plus Jakarta Sans\"",
+      "pad": "16px 0px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 36,
+      "y": 872,
+      "w": 292,
+      "h": 44,
+      "font": "36px/40px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px 0px 4px",
+      "letter": "normal"
+    },
+    "categoryCard": {
+      "x": 36,
+      "y": 972,
+      "w": 183,
+      "h": 158,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "24px",
+      "letter": "normal"
+    },
+    "vendorCard": {
+      "x": 36,
+      "y": 1266,
+      "w": 389,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 7138,
+      "w": 1288,
+      "h": 943,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book Top \n                    ",
+        "y": 0,
+        "h": 792,
+        "items": 4,
+        "itemH": 66,
+        "itemW": 205
+      },
+      {
+        "title": "Explore Services",
+        "y": 840,
+        "h": 290,
+        "items": 6,
+        "itemH": 158,
+        "itemW": 183
+      },
+      {
+        "title": "Top Rated Salons & Professiona",
+        "y": 1178,
+        "h": 892,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "Recommended For You",
+        "y": 2118,
+        "h": 478,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "The best masters",
+        "y": 2644,
+        "h": 561,
+        "items": 4,
+        "itemH": 409,
+        "itemW": 320
+      },
+      {
+        "title": "Brands",
+        "y": 3253,
+        "h": 242,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 256
+      },
+      {
+        "title": "New Salons",
+        "y": 3543,
+        "h": 526,
+        "items": 2,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "Products",
+        "y": 4117,
+        "h": 548,
+        "items": 4,
+        "itemH": 396,
+        "itemW": 320
+      },
+      {
+        "title": "All Shops",
+        "y": 4712,
+        "h": 542,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 320
+      },
+      {
+        "title": "Demand appointment",
+        "y": 5302,
+        "h": 856,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 8081,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 400",
+      "Plus Jakarta Sans 500",
+      "Plus Jakarta Sans 600",
+      "Plus Jakarta Sans 700",
+      "Plus Jakarta Sans 800"
+    ]
+  },
+  "chrome-desktop-app": {
+    "header": {
+      "x": 24,
+      "y": 12,
+      "w": 1240,
+      "h": 64,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 16px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 41,
+      "y": 24,
+      "w": 40,
+      "h": 40,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 256,
+      "y": 26,
+      "w": 98,
+      "h": 36,
+      "font": "13px/19.5px 700 \"Plus Jakarta Sans\"",
+      "pad": "0px 14px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 1288,
+      "h": 884,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "160px 0px 40px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 40,
+      "y": 420,
+      "w": 576,
+      "h": 48,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "h1": {
+      "x": 40,
+      "y": 196,
+      "w": 678,
+      "h": 204,
+      "font": "68px/68px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1.7px"
+    },
+    "heroP": null,
+    "searchCard": {
+      "x": 0,
+      "y": 160,
+      "w": 1288,
+      "h": 436,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 40px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 40,
+      "y": 160,
+      "w": 678,
+      "h": 436,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 61,
+      "y": 721,
+      "w": 327,
+      "h": 60,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "12px 20px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 40,
+      "y": 994,
+      "w": 633,
+      "h": 40,
+      "font": "36px/40px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-0.9px"
+    },
+    "categoryCard": null,
+    "vendorCard": {
+      "x": 40,
+      "y": 1689,
+      "w": 387,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 7430,
+      "w": 1288,
+      "h": 943,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book top Makeup Artistsnear yo",
+        "y": 0,
+        "h": 884,
+        "items": 21,
+        "itemH": 436,
+        "itemW": 678
+      },
+      {
+        "title": "Explore services",
+        "y": 932,
+        "h": 566,
+        "items": 14,
+        "itemH": 384,
+        "itemW": 288
+      },
+      {
+        "title": "Top rated salons & businesses",
+        "y": 1546,
+        "h": 946,
+        "items": 8,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "Recommended for you",
+        "y": 2541,
+        "h": 532,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "The best masters",
+        "y": 3121,
+        "h": 616,
+        "items": 9,
+        "itemH": 410,
+        "itemW": 320
+      },
+      {
+        "title": "Trusted brands",
+        "y": 3785,
+        "h": 296,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 256
+      },
+      {
+        "title": "New on Salon Assist",
+        "y": 4129,
+        "h": 994,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "Pro products",
+        "y": 5172,
+        "h": 602,
+        "items": 4,
+        "itemH": 396,
+        "itemW": 320
+      },
+      {
+        "title": "All businesses",
+        "y": 5822,
+        "h": 624,
+        "items": 13,
+        "itemH": 418,
+        "itemW": 320
+      },
+      {
+        "title": "Demand appointment",
+        "y": 6494,
+        "h": 856,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 8373,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 200 900"
+    ]
+  },
+  "chrome-mobile-original": {
+    "header": {
+      "x": 8,
+      "y": 12,
+      "w": 374,
+      "h": 70,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "16px 12px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 63,
+      "y": 33,
+      "w": 88,
+      "h": 16,
+      "font": "12px/16px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "font": "12px/16px 600 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 926,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "128px 16px 80px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 16,
+      "y": 128,
+      "w": 358,
+      "h": 15,
+      "font": "10px/15px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "2px"
+    },
+    "h1": {
+      "x": 16,
+      "y": 159,
+      "w": 358,
+      "h": 159,
+      "font": "48px/50.4px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1.2px"
+    },
+    "heroP": {
+      "x": 16,
+      "y": 334,
+      "w": 358,
+      "h": 78,
+      "font": "16px/26px 500 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchCard": {
+      "x": 33,
+      "y": 461,
+      "w": 324,
+      "h": 300,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 33,
+      "y": 461,
+      "w": 324,
+      "h": 66,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "12px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 33,
+      "y": 773,
+      "w": 324,
+      "h": 56,
+      "font": "16px/24px 900 \"Plus Jakarta Sans\"",
+      "pad": "16px 0px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 16,
+      "y": 1006,
+      "w": 196,
+      "h": 34,
+      "font": "24px/30px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px 0px 4px",
+      "letter": "normal"
+    },
+    "categoryCard": {
+      "x": 16,
+      "y": 1116,
+      "w": 167,
+      "h": 154,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "24px",
+      "letter": "normal"
+    },
+    "vendorCard": {
+      "x": 16,
+      "y": 1806,
+      "w": 358,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 10558,
+      "w": 390,
+      "h": 931,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book Top \n                    ",
+        "y": 0,
+        "h": 926,
+        "items": 4,
+        "itemH": 66,
+        "itemW": 324
+      },
+      {
+        "title": "Explore Services",
+        "y": 974,
+        "h": 652,
+        "items": 6,
+        "itemH": 154,
+        "itemW": 167
+      },
+      {
+        "title": "Top Rated Salons & Professiona",
+        "y": 1674,
+        "h": 2592,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "Recommended For You",
+        "y": 4314,
+        "h": 1350,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "The best masters",
+        "y": 5712,
+        "h": 575,
+        "items": 4,
+        "itemH": 409,
+        "itemW": 288
+      },
+      {
+        "title": "Brands",
+        "y": 6335,
+        "h": 256,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 240
+      },
+      {
+        "title": "New Salons",
+        "y": 6639,
+        "h": 954,
+        "items": 2,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "Products",
+        "y": 7641,
+        "h": 585,
+        "items": 4,
+        "itemH": 419,
+        "itemW": 288
+      },
+      {
+        "title": "All Shops",
+        "y": 8274,
+        "h": 584,
+        "items": 6,
+        "itemH": 418,
+        "itemW": 288
+      },
+      {
+        "title": "Demand appointment",
+        "y": 8906,
+        "h": 728,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 11488,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 400",
+      "Plus Jakarta Sans 500",
+      "Plus Jakarta Sans 600",
+      "Plus Jakarta Sans 700",
+      "Plus Jakarta Sans 800"
+    ]
+  },
+  "chrome-mobile-app": {
+    "header": {
+      "x": 8,
+      "y": 12,
+      "w": 374,
+      "h": 64,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 12px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 21,
+      "y": 24,
+      "w": 40,
+      "h": 40,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "font": "13px/19.5px 700 \"Plus Jakarta Sans\"",
+      "pad": "0px 12px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 975,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "112px 0px 20px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 16,
+      "y": 294,
+      "w": 358,
+      "h": 73,
+      "font": "15px/24.375px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "h1": {
+      "x": 16,
+      "y": 148,
+      "w": 358,
+      "h": 126,
+      "font": "40px/42px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1px"
+    },
+    "heroP": null,
+    "searchCard": {
+      "x": 0,
+      "y": 112,
+      "w": 390,
+      "h": 391,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 16px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 16,
+      "y": 112,
+      "w": 358,
+      "h": 391,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 33,
+      "y": 608,
+      "w": 324,
+      "h": 56,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "10px 12px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 16,
+      "y": 1085,
+      "w": 300,
+      "h": 34,
+      "font": "27.2px/34px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-0.68px"
+    },
+    "categoryCard": null,
+    "vendorCard": {
+      "x": 16,
+      "y": 1812,
+      "w": 358,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 11606,
+      "w": 390,
+      "h": 931,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book top Makeup Artistsnear yo",
+        "y": 0,
+        "h": 975,
+        "items": 21,
+        "itemH": 391,
+        "itemW": 358
+      },
+      {
+        "title": "Explore services",
+        "y": 1023,
+        "h": 568,
+        "items": 14,
+        "itemH": 384,
+        "itemW": 256
+      },
+      {
+        "title": "Top rated salons & businesses",
+        "y": 1639,
+        "h": 2632,
+        "items": 8,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "Recommended for you",
+        "y": 4320,
+        "h": 1361,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "The best masters",
+        "y": 5729,
+        "h": 634,
+        "items": 9,
+        "itemH": 427,
+        "itemW": 288
+      },
+      {
+        "title": "Trusted brands",
+        "y": 6411,
+        "h": 297,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 240
+      },
+      {
+        "title": "New on Salon Assist",
+        "y": 6756,
+        "h": 2630,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 358
+      },
+      {
+        "title": "Pro products",
+        "y": 9434,
+        "h": 626,
+        "items": 4,
+        "itemH": 419,
+        "itemW": 288
+      },
+      {
+        "title": "All businesses",
+        "y": 10108,
+        "h": 641,
+        "items": 13,
+        "itemH": 434,
+        "itemW": 288
+      },
+      {
+        "title": "Demand appointment",
+        "y": 10798,
+        "h": 728,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 12536,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 200 900"
+    ]
+  },
+  "safari-desktop-original": {
+    "header": {
+      "x": 24,
+      "y": 12,
+      "w": 1240,
+      "h": 86,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "20px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 95,
+      "y": 37,
+      "w": 100,
+      "h": 24,
+      "font": "16px/24px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 433,
+      "y": 45,
+      "w": 74,
+      "h": 20,
+      "font": "14px/20px 600 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 1288,
+      "h": 793,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "176px 32px 80px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 196,
+      "y": 176,
+      "w": 896,
+      "h": 16,
+      "font": "12px/16px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "2.4px"
+    },
+    "h1": {
+      "x": 196,
+      "y": 208,
+      "w": 896,
+      "h": 224,
+      "font": "72px/72px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1.8px"
+    },
+    "heroP": {
+      "x": 196,
+      "y": 448,
+      "w": 576,
+      "h": 56,
+      "font": "18px/28px 500 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchCard": {
+      "x": 217,
+      "y": 557,
+      "w": 854,
+      "h": 67,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 217,
+      "y": 557,
+      "w": 205,
+      "h": 67,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "12px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 217,
+      "y": 636,
+      "w": 854,
+      "h": 56,
+      "font": "16px/24px 900 \"Plus Jakarta Sans\"",
+      "pad": "16px 0px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 36,
+      "y": 873,
+      "w": 294,
+      "h": 44,
+      "font": "36px/40px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px 0px 4px",
+      "letter": "normal"
+    },
+    "categoryCard": {
+      "x": 36,
+      "y": 973,
+      "w": 183,
+      "h": 158,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "24px",
+      "letter": "normal"
+    },
+    "vendorCard": {
+      "x": 36,
+      "y": 1267,
+      "w": 389,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 7138,
+      "w": 1288,
+      "h": 942,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book Top \n                    ",
+        "y": 0,
+        "h": 793,
+        "items": 4,
+        "itemH": 67,
+        "itemW": 205
+      },
+      {
+        "title": "Explore Services",
+        "y": 841,
+        "h": 290,
+        "items": 6,
+        "itemH": 158,
+        "itemW": 183
+      },
+      {
+        "title": "Top Rated Salons & Professiona",
+        "y": 1179,
+        "h": 892,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "Recommended For You",
+        "y": 2119,
+        "h": 478,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "The best masters",
+        "y": 2645,
+        "h": 560,
+        "items": 4,
+        "itemH": 408,
+        "itemW": 320
+      },
+      {
+        "title": "Brands",
+        "y": 3253,
+        "h": 242,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 256
+      },
+      {
+        "title": "New Salons",
+        "y": 3543,
+        "h": 526,
+        "items": 2,
+        "itemH": 390,
+        "itemW": 389
+      },
+      {
+        "title": "Products",
+        "y": 4117,
+        "h": 547,
+        "items": 4,
+        "itemH": 395,
+        "itemW": 320
+      },
+      {
+        "title": "All Shops",
+        "y": 4712,
+        "h": 542,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 320
+      },
+      {
+        "title": "Demand appointment",
+        "y": 5302,
+        "h": 856,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 8080,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 400",
+      "Plus Jakarta Sans 500",
+      "Plus Jakarta Sans 600",
+      "Plus Jakarta Sans 700",
+      "Plus Jakarta Sans 800"
+    ]
+  },
+  "safari-desktop-app": {
+    "header": {
+      "x": 24,
+      "y": 12,
+      "w": 1240,
+      "h": 64,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 16px",
+      "letter": "normal"
+    },
+    "logoText": {
+      "x": 41,
+      "y": 24,
+      "w": 40,
+      "h": 40,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "navLink": {
+      "x": 254,
+      "y": 26,
+      "w": 98,
+      "h": 36,
+      "font": "13px/19.5px 700 \"Plus Jakarta Sans\"",
+      "pad": "0px 14px",
+      "letter": "normal"
+    },
+    "heroSection": {
+      "x": 0,
+      "y": 0,
+      "w": 1288,
+      "h": 884,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "160px 0px 40px",
+      "letter": "normal"
+    },
+    "eyebrow": {
+      "x": 40,
+      "y": 420,
+      "w": 576,
+      "h": 48,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "h1": {
+      "x": 40,
+      "y": 196,
+      "w": 678,
+      "h": 204,
+      "font": "68px/68px 800 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-1.7px"
+    },
+    "heroP": null,
+    "searchCard": {
+      "x": 0,
+      "y": 160,
+      "w": 1288,
+      "h": 436,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px 40px",
+      "letter": "normal"
+    },
+    "searchField": {
+      "x": 40,
+      "y": 160,
+      "w": 678,
+      "h": 436,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "searchButton": {
+      "x": 61,
+      "y": 721,
+      "w": 327,
+      "h": 60,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "12px 20px",
+      "letter": "normal"
+    },
+    "sectionH2": {
+      "x": 40,
+      "y": 994,
+      "w": 618,
+      "h": 40,
+      "font": "36px/40px 900 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "-0.9px"
+    },
+    "categoryCard": null,
+    "vendorCard": {
+      "x": 40,
+      "y": 1688,
+      "w": 387,
+      "h": 390,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "0px",
+      "letter": "normal"
+    },
+    "footer": {
+      "x": 0,
+      "y": 7426,
+      "w": 1288,
+      "h": 942,
+      "font": "16px/24px 400 \"Plus Jakarta Sans\"",
+      "pad": "64px 0px",
+      "letter": "normal"
+    },
+    "sections": [
+      {
+        "title": "Book top Spa Therapistsnear yo",
+        "y": 0,
+        "h": 884,
+        "items": 21,
+        "itemH": 436,
+        "itemW": 678
+      },
+      {
+        "title": "Explore services",
+        "y": 932,
+        "h": 566,
+        "items": 14,
+        "itemH": 384,
+        "itemW": 288
+      },
+      {
+        "title": "Top rated salons & businesses",
+        "y": 1546,
+        "h": 946,
+        "items": 8,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "Recommended for you",
+        "y": 2540,
+        "h": 532,
+        "items": 3,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "The best masters",
+        "y": 3120,
+        "h": 615,
+        "items": 9,
+        "itemH": 409,
+        "itemW": 320
+      },
+      {
+        "title": "Trusted brands",
+        "y": 3783,
+        "h": 296,
+        "items": 5,
+        "itemH": 90,
+        "itemW": 256
+      },
+      {
+        "title": "New on Salon Assist",
+        "y": 4127,
+        "h": 994,
+        "items": 6,
+        "itemH": 390,
+        "itemW": 387
+      },
+      {
+        "title": "Pro products",
+        "y": 5169,
+        "h": 601,
+        "items": 4,
+        "itemH": 395,
+        "itemW": 320
+      },
+      {
+        "title": "All businesses",
+        "y": 5818,
+        "h": 624,
+        "items": 13,
+        "itemH": 418,
+        "itemW": 320
+      },
+      {
+        "title": "Demand appointment",
+        "y": 6490,
+        "h": 856,
+        "items": 0,
+        "itemH": null,
+        "itemW": null
+      }
+    ],
+    "rootFontSize": "16px",
+    "docHeight": 8368,
+    "fontsLoaded": [
+      "Plus Jakarta Sans 200 900"
+    ]
+  }
+}
