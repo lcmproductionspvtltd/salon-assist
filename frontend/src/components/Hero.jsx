@@ -132,10 +132,10 @@ const TONE = {
     ring: 'ring-white',
   },
   dark: {
-    title: 'text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]',
-    word: 'from-rose-300 via-pink-300 to-fuchsia-300 drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]',
-    body: 'text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]',
-    mark: 'text-rose-200',
+    title: 'text-[#fffaf5] [text-shadow:0_2px_20px_rgba(60,20,20,0.45)]',
+    word: 'from-amber-200 via-rose-300 to-pink-300 drop-shadow-[0_2px_16px_rgba(60,20,20,0.55)]',
+    body: 'text-[#fdeee6] [text-shadow:0_1px_10px_rgba(60,20,20,0.6)]',
+    mark: 'text-amber-200',
     meta: 'text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]',
     ring: 'ring-slate-900',
   },
@@ -150,7 +150,7 @@ function HeroBackground({ word }) {
   }, [src]);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] bg-slate-900">
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[4rem] bg-[#2a1416]">
       {shown.map((url) => (
         <img
           key={url}
@@ -164,8 +164,10 @@ function HeroBackground({ word }) {
         />
       ))}
       {/* Readability: darken only the text side; the right side stays clear */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/25 lg:via-slate-950/45 lg:to-transparent lg:w-[72%]" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/25 via-rose-400/10 to-orange-300/20 mix-blend-soft-light" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2a1416]/85 via-[#3a1a1c]/55 to-[#3a1a1c]/25 lg:via-[#3a1a1c]/45 lg:to-transparent lg:w-[72%]" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#2a1416]/55 to-transparent" />
+      <div className="absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full bg-amber-400/15 blur-3xl" />
     </div>
   );
 }
@@ -415,13 +417,13 @@ export default function Hero({ vendors, masters }) {
   };
 
   return (
-    <section className="relative isolate z-20 overflow-x-clip rounded-b-[2.5rem] sm:rounded-b-[4rem] pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_30px_60px_-28px_rgba(190,18,60,0.35)] dark:shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] border-b border-rose-100/80 dark:border-transparent">
+    <section className="relative isolate z-20 overflow-x-clip rounded-b-[2.5rem] sm:rounded-b-[4rem] pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_30px_60px_-24px_rgba(120,40,30,0.45)] dark:shadow-[0_30px_60px_-20px_rgba(15,23,42,0.45)] border-b border-rose-100/80 dark:border-transparent">
         <HeroBackground word={current?.word} />
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left min-w-0">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 dark:bg-slate-900/80 backdrop-blur-md shadow-sm text-[10px] sm:text-xs font-black text-brand-700 dark:text-rose-200 uppercase tracking-[0.2em]">
-              <Sparkles className="w-3.5 h-3.5 text-brand-500 dark:text-rose-300" /> Salons &amp; services on demand
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#fff6ef]/95 dark:bg-slate-900/80 backdrop-blur-md shadow-sm text-[10px] sm:text-xs font-black text-brand-700 dark:text-rose-200 uppercase tracking-[0.2em]">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" /> Salons &amp; services on demand
             </div>
 
             <h1 className={`text-[2.4rem] sm:text-6xl lg:text-[4rem] 2xl:text-7xl font-black tracking-tight leading-[1.04] transition-colors duration-700 ${tone.title}`}>
