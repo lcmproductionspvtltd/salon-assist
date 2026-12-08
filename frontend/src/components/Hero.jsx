@@ -250,7 +250,7 @@ function Showcase({ spotlights, active, setActive, setPaused, onOpen, onBook }) 
 
   return (
     <div
-      className="hidden lg:flex lg:col-span-5 flex-col items-end justify-center"
+      className="hidden xl:flex xl:col-span-5 flex-col items-end justify-center"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -363,8 +363,8 @@ export default function Hero({ vendors, masters }) {
     <section className="relative isolate z-20 overflow-x-clip rounded-b-[2rem] sm:rounded-b-[3rem] pt-28 sm:pt-36 lg:pt-40 2xl:pt-44 pb-5 sm:pb-8 lg:pb-10 px-4 sm:px-8 lg:px-12 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.45)]">
         <HeroBackground word={current?.word} />
 
-        <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-center">
-          <div className="lg:col-span-7 min-w-0 text-left">
+        <div className="max-w-[1600px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-16 items-center">
+          <div className="xl:col-span-7 min-w-0 text-left">
             <p className="text-sm sm:text-[15px] font-semibold text-white/80">Salons first, plus every service you book</p>
 
             <h1 className={`mt-4 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem] 2xl:text-[5rem] font-extrabold tracking-tight ${TONE.title}`}>

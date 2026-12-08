@@ -87,11 +87,11 @@ function useOutside(ref, onOutside) {
 
 /** One segment of the search bar: icon, small label, value, and its dropdown. */
 /** Desktop: drop-ups into the hero (room above). Phones: drop-downs scrolled into view. */
-const POP = 'absolute z-50 top-full mt-3 lg:top-auto lg:mt-0 lg:bottom-full lg:mb-3';
+const POP = 'absolute z-50 top-full mt-3 xl:top-auto xl:mt-0 xl:bottom-full xl:mb-3';
 
 function useRevealOnPhone(ref, active) {
   useEffect(() => {
-    if (!active || !ref.current || window.innerWidth >= 1024) return;
+    if (!active || !ref.current || window.innerWidth >= 1280) return;
     ref.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [ref, active]);
 }
@@ -106,7 +106,7 @@ function Field({ id, open, setOpen, Icon, label, value, placeholder, className =
         type="button"
         onClick={() => setOpen(active ? null : id)}
         aria-expanded={active}
-        className={`group w-full h-full flex items-center gap-3 px-3 lg:px-5 py-2.5 lg:py-3 rounded-2xl lg:rounded-full text-left transition ${
+        className={`group w-full h-full flex items-center gap-3 px-3 xl:px-5 py-2.5 xl:py-3 rounded-2xl xl:rounded-full text-left transition ${
           active ? 'bg-white dark:bg-slate-800 shadow-[0_10px_30px_rgba(15,23,42,0.16)]' : 'hover:bg-gray-100 dark:hover:bg-slate-800/70'
         }`}
       >
@@ -286,12 +286,12 @@ export default function HeroSearch({ vendors, masters }) {
       </div>
 
       {/* Fields */}
-      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-1 lg:gap-0 p-1.5 lg:p-2 rounded-[1.6rem] lg:rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.22)] transition-colors ${open && open !== 'filters' ? 'bg-gray-100 dark:bg-slate-950' : 'bg-white dark:bg-slate-900'}`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-1 xl:gap-0 p-1.5 xl:p-2 rounded-[1.6rem] xl:rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.22)] transition-colors ${open && open !== 'filters' ? 'bg-gray-100 dark:bg-slate-950' : 'bg-white dark:bg-slate-900'}`}>
         <Field
           id="what" open={open} setOpen={setOpen} Icon={Search}
           label={isMaster ? 'What do you need done?' : 'What are you booking?'}
           value={form.q} placeholder={isMaster ? 'Plumber, electrician, barber' : 'Haircut, massage, car wash'}
-          className="sm:col-span-2 lg:flex-[1.4]" width="w-[26rem]"
+          className="sm:col-span-2 xl:flex-[1.4]" width="w-[26rem]"
         >
           <div className="flex items-center gap-2 px-3 py-2 m-1 rounded-2xl bg-gray-50 dark:bg-slate-800">
             <Search className="w-4 h-4 text-gray-400 shrink-0" />
@@ -346,10 +346,10 @@ export default function HeroSearch({ vendors, masters }) {
 
         {isMaster ? (
           <>
-          <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
+          <span aria-hidden="true" className="hidden xl:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
           <Field
             id="place" open={open} setOpen={setOpen} Icon={MapPin} label="Where should it happen?"
-            value={PLACES.find((p) => p.value === form.place)?.label} placeholder="Anywhere" className="sm:col-span-2 lg:flex-1"
+            value={PLACES.find((p) => p.value === form.place)?.label} placeholder="Anywhere" className="sm:col-span-2 xl:flex-1"
           >
             {PLACES.map((p) => (
               <button key={p.label} type="button" onClick={() => { set({ place: p.value }); close(); }} className={optionClass(form.place === p.value)}>
@@ -365,8 +365,8 @@ export default function HeroSearch({ vendors, masters }) {
         ) : (
           <>
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
-            <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="lg:flex-1">
+            <span aria-hidden="true" className="hidden xl:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
+            <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="xl:flex-1">
               <button type="button" onClick={locate} disabled={locating} className={`${optionClass(false)} bg-gradient-to-r from-brand-50 to-accent-50 dark:from-slate-800 dark:to-slate-800`}>
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white flex items-center justify-center">
                   {locating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Compass className="w-4 h-4" />}
@@ -394,8 +394,8 @@ export default function HeroSearch({ vendors, masters }) {
             </Field>
 
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
-            <Field id="when" open={open} setOpen={setOpen} Icon={Calendar} label="When" value={prettyDate(form.date)} className="lg:flex-1" width="w-[24rem]">
+            <span aria-hidden="true" className="hidden xl:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
+            <Field id="when" open={open} setOpen={setOpen} Icon={Calendar} label="When" value={prettyDate(form.date)} className="xl:flex-1" width="w-[24rem]">
               <p className={groupTitle}>Next 7 days</p>
               <div className="grid grid-cols-4 gap-1.5 px-1">
                 {days.map((d) => (
@@ -420,10 +420,10 @@ export default function HeroSearch({ vendors, masters }) {
             </Field>
 
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
+            <span aria-hidden="true" className="hidden xl:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field
               id="time" open={open} setOpen={setOpen} Icon={Clock} label="Time"
-              value={TIMES.find((t) => t.value === form.time)?.label} className="lg:flex-[0.85]" align="right" width="w-[18rem]"
+              value={TIMES.find((t) => t.value === form.time)?.label} className="xl:flex-[0.85]" align="right" width="w-[18rem]"
             >
               {TIMES.map(({ value, label, hint, Icon }) => (
                 <button key={value} type="button" onClick={() => { set({ time: value }); close(); }} className={optionClass(form.time === value)}>
@@ -441,7 +441,7 @@ export default function HeroSearch({ vendors, masters }) {
 
         <button
           type="submit"
-          className="group sm:col-span-2 lg:ml-2 h-12 lg:h-14 px-7 rounded-2xl lg:rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-base shadow-lg shadow-brand-500/40 hover:shadow-xl hover:shadow-brand-500/50 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
+          className="group sm:col-span-2 xl:ml-2 h-12 xl:h-14 px-7 rounded-2xl xl:rounded-full bg-gradient-to-r from-brand-600 to-accent-600 text-white font-black text-base shadow-lg shadow-brand-500/40 hover:shadow-xl hover:shadow-brand-500/50 transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
         >
           <Search className="w-5 h-5" /> {isMaster ? 'Find masters' : 'Search'}
           <ArrowRight className="w-4 h-4 transition group-hover:translate-x-1" />

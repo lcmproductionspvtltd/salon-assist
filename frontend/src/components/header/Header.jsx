@@ -107,7 +107,7 @@ export default function Header() {
         </button>
 
         {/* Primary navigation: one segmented pill, centred */}
-        <nav className="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-gray-100/80 dark:bg-slate-800/80 justify-self-center" aria-label="Main">
+        <nav className="hidden xl:flex items-center gap-0.5 p-1 rounded-full bg-gray-100/80 dark:bg-slate-800/80 justify-self-center" aria-label="Main">
           {NAV.map(({ to, label, Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end} className={navClass}>
               <Icon className="w-4 h-4" /> {label}
@@ -128,7 +128,7 @@ export default function Header() {
               to="/partner"
               title="For Business"
               aria-label="For Business"
-              className={({ isActive }) => `hidden lg:flex h-10 items-center gap-1.5 px-3 2xl:px-4 mr-0.5 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
+              className={({ isActive }) => `hidden xl:flex h-10 items-center gap-1.5 px-3 2xl:px-4 mr-0.5 rounded-full text-[13px] font-bold whitespace-nowrap transition ${
                 isActive ? 'text-brand-600 bg-brand-50 dark:bg-slate-800' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800'
               }`}
             >
@@ -189,7 +189,7 @@ export default function Header() {
             </div>
           )}
 
-          <button type="button" onClick={() => setMobileOpen((o) => !o)} className={`${iconBtn} lg:hidden ${mobileOpen ? 'bg-gray-100 dark:bg-slate-800' : ''}`} aria-label="Menu" aria-expanded={mobileOpen}>
+          <button type="button" onClick={() => setMobileOpen((o) => !o)} className={`${iconBtn} xl:hidden ${mobileOpen ? 'bg-gray-100 dark:bg-slate-800' : ''}`} aria-label="Menu" aria-expanded={mobileOpen}>
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -197,7 +197,7 @@ export default function Header() {
 
       {/* Mobile / tablet menu */}
       {mobileOpen && (
-        <div className="lg:hidden mt-2 rounded-[1.75rem] border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+        <div className="xl:hidden mt-2 rounded-[1.75rem] border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-2xl modal-in max-h-[calc(100vh-7rem)] overflow-y-auto">
           {user ? (
             <div className="flex items-center gap-3 p-3 mb-2 rounded-2xl bg-gray-50 dark:bg-slate-800">
               <Avatar user={user} size="w-11 h-11" text="text-sm" />
