@@ -107,11 +107,11 @@ function Field({ id, open, setOpen, Icon, label, value, placeholder, className =
         onClick={() => setOpen(active ? null : id)}
         aria-expanded={active}
         className={`group w-full h-full flex items-center gap-3 px-3 lg:px-5 py-2.5 lg:py-3 rounded-2xl lg:rounded-full text-left transition ${
-          active ? 'bg-white dark:bg-slate-800 shadow-[0_10px_30px_rgba(120,40,30,0.18)]' : 'hover:bg-[#f6ebe4] dark:hover:bg-slate-800/70'
+          active ? 'bg-white dark:bg-slate-800 shadow-[0_10px_30px_rgba(15,23,42,0.16)]' : 'hover:bg-gray-100 dark:hover:bg-slate-800/70'
         }`}
       >
         <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition ${
-          active ? 'bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-md shadow-brand-500/40' : 'bg-[#fde8e1] dark:bg-slate-700 text-brand-600 dark:text-rose-300'
+          active ? 'bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-md shadow-brand-500/40' : 'bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-rose-300'
         }`}
         >
           <Icon className="w-4 h-4" />
@@ -268,7 +268,7 @@ export default function HeroSearch({ vendors, masters }) {
     <form
       ref={ref}
       onSubmit={submit}
-      className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3 bg-[#fff1e6]/10 dark:bg-slate-950/40 backdrop-blur-2xl border border-[#ffe4d4]/25 shadow-[0_30px_80px_rgba(60,20,20,0.40)]"
+      className="relative max-w-[1600px] mx-auto mt-10 sm:mt-14 rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3 bg-white/10 dark:bg-slate-950/40 backdrop-blur-2xl border border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
     >
       {/* Who to book */}
       <div className="flex items-center justify-between gap-3 px-1 pb-2">
@@ -286,7 +286,7 @@ export default function HeroSearch({ vendors, masters }) {
       </div>
 
       {/* Fields */}
-      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-1 lg:gap-0 p-1.5 lg:p-2 rounded-[1.6rem] lg:rounded-full shadow-[0_20px_50px_rgba(60,20,20,0.25)] transition-colors ${open && open !== 'filters' ? 'bg-[#f6ebe4] dark:bg-slate-950' : 'bg-[#fffaf6] dark:bg-slate-900'}`}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-1 lg:gap-0 p-1.5 lg:p-2 rounded-[1.6rem] lg:rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.22)] transition-colors ${open && open !== 'filters' ? 'bg-gray-100 dark:bg-slate-950' : 'bg-white dark:bg-slate-900'}`}>
         <Field
           id="what" open={open} setOpen={setOpen} Icon={Search}
           label={isMaster ? 'What do you need done?' : 'What are you booking?'}
@@ -346,7 +346,7 @@ export default function HeroSearch({ vendors, masters }) {
 
         {isMaster ? (
           <>
-          <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-[#ecdcd2] dark:bg-slate-700 shrink-0" />
+          <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
           <Field
             id="place" open={open} setOpen={setOpen} Icon={MapPin} label="Where should it happen?"
             value={PLACES.find((p) => p.value === form.place)?.label} placeholder="Anywhere" className="sm:col-span-2 lg:flex-1"
@@ -365,7 +365,7 @@ export default function HeroSearch({ vendors, masters }) {
         ) : (
           <>
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-[#ecdcd2] dark:bg-slate-700 shrink-0" />
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field id="where" open={open} setOpen={setOpen} Icon={MapPin} label="Where" value={form.location} placeholder="Any area" className="lg:flex-1">
               <button type="button" onClick={locate} disabled={locating} className={`${optionClass(false)} bg-gradient-to-r from-brand-50 to-accent-50 dark:from-slate-800 dark:to-slate-800`}>
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white flex items-center justify-center">
@@ -394,7 +394,7 @@ export default function HeroSearch({ vendors, masters }) {
             </Field>
 
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-[#ecdcd2] dark:bg-slate-700 shrink-0" />
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field id="when" open={open} setOpen={setOpen} Icon={Calendar} label="When" value={prettyDate(form.date)} className="lg:flex-1" width="w-[24rem]">
               <p className={groupTitle}>Next 7 days</p>
               <div className="grid grid-cols-4 gap-1.5 px-1">
@@ -420,7 +420,7 @@ export default function HeroSearch({ vendors, masters }) {
             </Field>
 
 
-            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-[#ecdcd2] dark:bg-slate-700 shrink-0" />
+            <span aria-hidden="true" className="hidden lg:block w-px h-8 bg-gray-200 dark:bg-slate-700 shrink-0" />
             <Field
               id="time" open={open} setOpen={setOpen} Icon={Clock} label="Time"
               value={TIMES.find((t) => t.value === form.time)?.label} className="lg:flex-[0.85]" align="right" width="w-[18rem]"
